@@ -1,0 +1,158 @@
+DROP DATABASE IF EXISTS spotify_reto3;
+CREATE DATABASE spotify_reto3;
+USE spotify_reto3;
+
+-- =====================
+-- TABLAS
+-- =====================
+
+CREATE TABLE usuario (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    apellido VARCHAR(50),
+    idioma VARCHAR(30),
+    username VARCHAR(50) UNIQUE,
+    password VARCHAR(100),
+    fecha_nacimiento DATE,
+    edad INT,
+    fecha_registro DATE,
+    tipo ENUM('FREE','PREMIUM','ADMIN'),
+    fecha_renovacion_premium DATE
+);
+
+CREATE TABLE artista (
+    id_artista INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    imagen VARCHAR(255),
+    genero VARCHAR(50),
+    descripcion TEXT,
+    tipo ENUM('MUSICO','PODCASTER'),
+    tipo_musico ENUM('SOLISTA','GRUPO')
+);
+
+CREATE TABLE album (
+    id_album INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    genero VARCHAR(50),
+    descripcion TEXT,
+    anio_publicacion INT,
+    imagen_portada VARCHAR(255),
+    id_artista INT,
+    FOREIGN KEY (id_artista) REFERENCES artista(id_artista)
+);
+
+CREATE TABLE audio (
+    id_audio INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    duracion INT,
+    imagen VARCHAR(255),
+    tipo ENUM('CANCION','PODCAST')
+);
+
+CREATE TABLE cancion (
+    id_audio INT PRIMARY KEY,
+    id_album INT,
+    FOREIGN KEY (id_audio) REFERENCES audio(id_audio),
+    FOREIGN KEY (id_album) REFERENCES album(id_album)
+);
+
+CREATE TABLE podcast (
+    id_audio INT PRIMARY KEY,
+    id_podcaster INT,
+    colaboradores TEXT,
+    FOREIGN KEY (id_audio) REFERENCES audio(id_audio),
+    FOREIGN KEY (id_podcaster) REFERENCES artista(id_artista)
+);
+
+CREATE TABLE playlist (
+    id_playlist INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    fecha_creacion DATE,
+    id_usuario INT,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+);
+
+CREATE TABLE playlist_cancion (
+    id_playlist INT,
+    id_cancion INT,
+    PRIMARY KEY (id_playlist, id_cancion),
+    FOREIGN KEY (id_playlist) REFERENCES playlist(id_playlist),
+    FOREIGN KEY (id_cancion) REFERENCES cancion(id_audio)
+);
+
+CREATE TABLE favoritos (
+    id_usuario INT,
+    id_cancion INT,
+    PRIMARY KEY (id_usuario, id_cancion),
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_cancion) REFERENCES cancion(id_audio)
+);
+
+CREATE TABLE reproduccion (
+    id_reproduccion INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT,
+    id_audio INT,
+    fecha DATETIME,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_audio) REFERENCES audio(id_audio)
+);
+
+CREATE TABLE cancion_artista_invitado (
+    id_cancion INT,
+    id_artista INT,
+    PRIMARY KEY (id_cancion, id_artista),
+    FOREIGN KEY (id_cancion) REFERENCES cancion(id_audio),
+    FOREIGN KEY (id_artista) REFERENCES artista(id_artista)
+);
+
+-- =====================
+-- INSERTS
+-- =====================
+
+INSERT INTO usuario VALUES
+(1,'Oier','Iturralde','Euskera','oier123','1234','2000-01-01',25,'2026-04-01','PREMIUM','2026-12-01'),
+(2,'Ane','Garcia','Castellano','ane123','1234','2001-05-10',24,'2026-04-01','FREE',NULL);
+
+INSERT INTO artista VALUES
+(1,'Berri Txarrak','img1.jpg','Rock','Grupo vasco','MUSICO','GRUPO'),
+(2,'Janus Lester','img2.jpg','Pop','Solista','MUSICO','SOLISTA'),
+(3,'Tech Podcast','img3.jpg','Tech','Podcast tech','PODCASTER',NULL),
+(4,'Invitado','img4.jpg','Pop','Artista invitado','MUSICO','SOLISTA');
+
+INSERT INTO album VALUES
+(1,'Libre','Rock','Album rock',2020,'a1.jpg',1),
+(2,'Kobazuloak','Pop','Album pop',2022,'a2.jpg',2);
+
+INSERT INTO audio VALUES
+(1,'Cancion 1',200,'c1.jpg','CANCION'),
+(2,'Cancion 2',180,'c2.jpg','CANCION'),
+(3,'Podcast 1',1200,'p1.jpg','PODCAST');
+
+INSERT INTO cancion VALUES
+(1,1),
+(2,2);
+
+INSERT INTO podcast VALUES
+(3,3,'Colab1, Colab2');
+
+INSERT INTO cancion_artista_invitado VALUES
+(2,4);
+
+INSERT INTO playlist VALUES
+(1,'Playlist 1','2026-04-01',1),
+(2,'Playlist 2','2026-04-01',2);
+
+INSERT INTO playlist_cancion VALUES
+(1,1),
+(1,2),
+(2,1);
+
+INSERT INTO favoritos VALUES
+(1,1),
+(1,2),
+(2,1);
+
+INSERT INTO reproduccion VALUES
+(1,1,1,'2026-04-01 10:00:00'),
+(2,1,2,'2026-04-01 11:00:00'),
+(3,2,1,'2026-04-01 12:00:00');
