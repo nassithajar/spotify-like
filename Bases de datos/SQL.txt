@@ -107,7 +107,7 @@ CREATE TABLE cancion_artista_invitado (
 
 -- =====================
 -- INSERTS
--- =====================
+-- =====================   
 
 INSERT INTO usuario VALUES
 (1,'Oier','Iturralde','Euskera','oier123','1234','2000-01-01',25,'2026-04-01','PREMIUM','2026-12-01'),
