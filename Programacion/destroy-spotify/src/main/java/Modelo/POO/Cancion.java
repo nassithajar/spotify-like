@@ -8,6 +8,7 @@ public class Cancion extends Audio{
 
 	private Album album;
 	private ArrayList<Artista> artistasInvitados;
+	
 	public Cancion() {
 		super();
 		this.tipo=TipoAudio.CANCION;
