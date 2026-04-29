@@ -14,12 +14,10 @@ CREATE TABLE usuario (
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
     fecha_nacimiento DATE NOT NULL,
-    edad INT,
     fecha_registro DATE NOT NULL,
     tipo ENUM('FREE','PREMIUM','ADMIN') NOT NULL,
     fecha_renovacion_premium DATE,
 
-    CHECK (edad >= 0),
     CHECK (
         (tipo = 'PREMIUM' AND fecha_renovacion_premium IS NOT NULL)
         OR
@@ -102,7 +100,9 @@ CREATE TABLE playlist (
 
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
         ON DELETE CASCADE
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
+
+    UNIQUE KEY uk_playlist_usuario_titulo (id_usuario, titulo)
 );
 
 CREATE TABLE playlist_cancion (
@@ -163,11 +163,12 @@ CREATE TABLE cancion_artista_invitado (
 );
 
 -- =====================
--- TRIGGER: FREE MAX 3 PLAYLISTS
+-- TRIGGERS
 -- =====================
 
 DELIMITER //
 
+-- Limite de 3 playlists para usuarios FREE
 CREATE TRIGGER trg_free_max_3_playlists
 BEFORE INSERT ON playlist
 FOR EACH ROW
@@ -186,6 +187,114 @@ BEGIN
     IF tipo_usuario = 'FREE' AND total_playlists >= 3 THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Un usuario FREE no puede tener mas de 3 playlists';
+    END IF;
+END //
+
+-- Límite de 3 canciones por playlist para usuarios FREE (rúbrica)
+CREATE TRIGGER trg_free_max_3_canciones_por_playlist
+BEFORE INSERT ON playlist_cancion
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_usuario VARCHAR(20);
+    DECLARE total_canciones INT;
+
+    SELECT u.tipo INTO tipo_usuario
+    FROM playlist p
+    JOIN usuario u ON p.id_usuario = u.id_usuario
+    WHERE p.id_playlist = NEW.id_playlist;
+
+    SELECT COUNT(*) INTO total_canciones
+    FROM playlist_cancion
+    WHERE id_playlist = NEW.id_playlist;
+
+    IF tipo_usuario = 'FREE' AND total_canciones >= 3 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Un usuario FREE no puede tener mas de 3 canciones por playlist';
+    END IF;
+END //
+
+-- Solo un MUSICO puede ser autor de un album (INSERT)
+CREATE TRIGGER trg_album_solo_musico_ins
+BEFORE INSERT ON album
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_art VARCHAR(20);
+
+    SELECT tipo INTO tipo_art
+    FROM artista
+    WHERE id_artista = NEW.id_artista;
+
+    IF tipo_art <> 'MUSICO' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El autor de un album debe ser un MUSICO';
+    END IF;
+END //
+
+-- Solo un MUSICO puede ser autor de un album (UPDATE)
+CREATE TRIGGER trg_album_solo_musico_upd
+BEFORE UPDATE ON album
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_art VARCHAR(20);
+
+    SELECT tipo INTO tipo_art
+    FROM artista
+    WHERE id_artista = NEW.id_artista;
+
+    IF tipo_art <> 'MUSICO' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El autor de un album debe ser un MUSICO';
+    END IF;
+END //
+
+-- Solo un PODCASTER puede ser autor de un podcast (INSERT)
+CREATE TRIGGER trg_podcast_solo_podcaster_ins
+BEFORE INSERT ON podcast
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_art VARCHAR(20);
+
+    SELECT tipo INTO tipo_art
+    FROM artista
+    WHERE id_artista = NEW.id_podcaster;
+
+    IF tipo_art <> 'PODCASTER' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El autor de un podcast debe ser un PODCASTER';
+    END IF;
+END //
+
+-- Solo un PODCASTER puede ser autor de un podcast (UPDATE)
+CREATE TRIGGER trg_podcast_solo_podcaster_upd
+BEFORE UPDATE ON podcast
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_art VARCHAR(20);
+
+    SELECT tipo INTO tipo_art
+    FROM artista
+    WHERE id_artista = NEW.id_podcaster;
+
+    IF tipo_art <> 'PODCASTER' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El autor de un podcast debe ser un PODCASTER';
+    END IF;
+END //
+
+-- Los artistas invitados a una canción solo pueden ser MUSICOs
+CREATE TRIGGER trg_invitado_solo_musico
+BEFORE INSERT ON cancion_artista_invitado
+FOR EACH ROW
+BEGIN
+    DECLARE tipo_art VARCHAR(20);
+
+    SELECT tipo INTO tipo_art
+    FROM artista
+    WHERE id_artista = NEW.id_artista;
+
+    IF tipo_art <> 'MUSICO' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Un artista invitado en una cancion debe ser un MUSICO';
     END IF;
 END //
 
@@ -211,6 +320,7 @@ CREATE INDEX idx_reproduccion_fecha ON reproduccion(fecha);
 -- VIEWS
 -- =====================
 
+-- Top canciones por número de reproducciones
 CREATE VIEW vista_top_canciones AS
 SELECT 
     au.id_audio,
@@ -222,6 +332,7 @@ WHERE au.tipo = 'CANCION'
 GROUP BY au.id_audio, au.titulo
 ORDER BY reproducciones DESC;
 
+-- Top podcasts por número de reproducciones
 CREATE VIEW vista_top_podcasts AS
 SELECT 
     au.id_audio,
@@ -233,6 +344,7 @@ WHERE au.tipo = 'PODCAST'
 GROUP BY au.id_audio, au.titulo
 ORDER BY reproducciones DESC;
 
+-- Top artistas por reproducciones (suma de reproducciones de sus canciones)
 CREATE VIEW vista_top_artistas AS
 SELECT 
     ar.id_artista,
@@ -246,6 +358,20 @@ LEFT JOIN reproduccion r ON c.id_audio = r.id_audio
 GROUP BY ar.id_artista, ar.nombre, ar.tipo
 ORDER BY reproducciones DESC;
 
+-- Top playlists por número de canciones (estadística "Top PlayList" de la rúbrica)
+CREATE VIEW vista_top_playlists AS
+SELECT
+    p.id_playlist,
+    p.titulo AS playlist,
+    u.username AS propietario,
+    COUNT(pc.id_cancion) AS total_canciones
+FROM playlist p
+JOIN usuario u ON p.id_usuario = u.id_usuario
+LEFT JOIN playlist_cancion pc ON p.id_playlist = pc.id_playlist
+GROUP BY p.id_playlist, p.titulo, u.username
+ORDER BY total_canciones DESC;
+
+-- Playlists de cada usuario con su número de canciones
 CREATE VIEW vista_playlists_usuario AS
 SELECT 
     u.username,
@@ -257,6 +383,7 @@ JOIN playlist p ON u.id_usuario = p.id_usuario
 LEFT JOIN playlist_cancion pc ON p.id_playlist = pc.id_playlist
 GROUP BY u.username, p.titulo, p.fecha_creacion;
 
+-- Favoritos por usuario
 CREATE VIEW vista_favoritos_usuario AS
 SELECT 
     u.username,
@@ -271,6 +398,55 @@ JOIN audio au ON f.id_cancion = au.id_audio;
 
 DELIMITER //
 
+-- ---------- USUARIO ----------
+-- Registro de cliente FREE o PREMIUM (NUNCA ADMIN, según enunciado)
+CREATE PROCEDURE registrar_cliente(
+    IN p_nombre VARCHAR(50),
+    IN p_apellido VARCHAR(50),
+    IN p_idioma VARCHAR(30),
+    IN p_username VARCHAR(50),
+    IN p_password VARCHAR(100),
+    IN p_fecha_nacimiento DATE,
+    IN p_tipo ENUM('FREE','PREMIUM'),
+    IN p_fecha_renovacion DATE
+)
+BEGIN
+    INSERT INTO usuario(nombre, apellido, idioma, username, password,
+                        fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
+    VALUES(p_nombre, p_apellido, p_idioma, p_username, p_password,
+           p_fecha_nacimiento, CURDATE(), p_tipo, p_fecha_renovacion);
+END //
+
+-- Modificar datos de un usuario
+CREATE PROCEDURE modificar_usuario(
+    IN p_id_usuario INT,
+    IN p_nombre VARCHAR(50),
+    IN p_apellido VARCHAR(50),
+    IN p_idioma VARCHAR(30),
+    IN p_password VARCHAR(100)
+)
+BEGIN
+    UPDATE usuario
+    SET nombre = p_nombre,
+        apellido = p_apellido,
+        idioma = p_idioma,
+        password = p_password
+    WHERE id_usuario = p_id_usuario;
+END //
+
+-- Activar/renovar Premium
+CREATE PROCEDURE activar_premium(
+    IN p_id_usuario INT,
+    IN p_fecha_renovacion DATE
+)
+BEGIN
+    UPDATE usuario
+    SET tipo = 'PREMIUM',
+        fecha_renovacion_premium = p_fecha_renovacion
+    WHERE id_usuario = p_id_usuario;
+END //
+
+-- ---------- ARTISTA ----------
 CREATE PROCEDURE insertar_artista(
     IN p_nombre VARCHAR(100),
     IN p_imagen VARCHAR(255),
@@ -284,6 +460,32 @@ BEGIN
     VALUES(p_nombre, p_imagen, p_genero, p_descripcion, p_tipo, p_tipo_musico);
 END //
 
+CREATE PROCEDURE modificar_artista(
+    IN p_id_artista INT,
+    IN p_nombre VARCHAR(100),
+    IN p_imagen VARCHAR(255),
+    IN p_genero VARCHAR(50),
+    IN p_descripcion TEXT,
+    IN p_tipo_musico ENUM('SOLISTA','GRUPO')
+)
+BEGIN
+    UPDATE artista
+    SET nombre = p_nombre,
+        imagen = p_imagen,
+        genero = p_genero,
+        descripcion = p_descripcion,
+        tipo_musico = p_tipo_musico
+    WHERE id_artista = p_id_artista;
+END //
+
+CREATE PROCEDURE borrar_artista(
+    IN p_id_artista INT
+)
+BEGIN
+    DELETE FROM artista WHERE id_artista = p_id_artista;
+END //
+
+-- ---------- ALBUM ----------
 CREATE PROCEDURE insertar_album(
     IN p_titulo VARCHAR(100),
     IN p_genero VARCHAR(50),
@@ -297,6 +499,32 @@ BEGIN
     VALUES(p_titulo, p_genero, p_descripcion, p_anio, p_imagen, p_id_artista);
 END //
 
+CREATE PROCEDURE modificar_album(
+    IN p_id_album INT,
+    IN p_titulo VARCHAR(100),
+    IN p_genero VARCHAR(50),
+    IN p_descripcion TEXT,
+    IN p_anio INT,
+    IN p_imagen VARCHAR(255)
+)
+BEGIN
+    UPDATE album
+    SET titulo = p_titulo,
+        genero = p_genero,
+        descripcion = p_descripcion,
+        anio_publicacion = p_anio,
+        imagen_portada = p_imagen
+    WHERE id_album = p_id_album;
+END //
+
+CREATE PROCEDURE borrar_album(
+    IN p_id_album INT
+)
+BEGIN
+    DELETE FROM album WHERE id_album = p_id_album;
+END //
+
+-- ---------- CANCION ----------
 CREATE PROCEDURE insertar_cancion(
     IN p_titulo VARCHAR(100),
     IN p_duracion INT,
@@ -311,6 +539,33 @@ BEGIN
     VALUES(LAST_INSERT_ID(), p_id_album);
 END //
 
+CREATE PROCEDURE modificar_cancion(
+    IN p_id_audio INT,
+    IN p_titulo VARCHAR(100),
+    IN p_duracion INT,
+    IN p_imagen VARCHAR(255),
+    IN p_id_album INT
+)
+BEGIN
+    UPDATE audio
+    SET titulo = p_titulo,
+        duracion = p_duracion,
+        imagen = p_imagen
+    WHERE id_audio = p_id_audio;
+
+    UPDATE cancion
+    SET id_album = p_id_album
+    WHERE id_audio = p_id_audio;
+END //
+
+CREATE PROCEDURE borrar_cancion(
+    IN p_id_audio INT
+)
+BEGIN
+    DELETE FROM audio WHERE id_audio = p_id_audio;
+END //
+
+-- ---------- PODCAST ----------
 CREATE PROCEDURE insertar_podcast(
     IN p_titulo VARCHAR(100),
     IN p_duracion INT,
@@ -326,15 +581,35 @@ BEGIN
     VALUES(LAST_INSERT_ID(), p_id_podcaster, p_colaboradores);
 END //
 
-CREATE PROCEDURE registrar_reproduccion(
-    IN p_id_usuario INT,
+CREATE PROCEDURE modificar_podcast(
+    IN p_id_audio INT,
+    IN p_titulo VARCHAR(100),
+    IN p_duracion INT,
+    IN p_imagen VARCHAR(255),
+    IN p_id_podcaster INT,
+    IN p_colaboradores TEXT
+)
+BEGIN
+    UPDATE audio
+    SET titulo = p_titulo,
+        duracion = p_duracion,
+        imagen = p_imagen
+    WHERE id_audio = p_id_audio;
+
+    UPDATE podcast
+    SET id_podcaster = p_id_podcaster,
+        colaboradores = p_colaboradores
+    WHERE id_audio = p_id_audio;
+END //
+
+CREATE PROCEDURE borrar_podcast(
     IN p_id_audio INT
 )
 BEGIN
-    INSERT INTO reproduccion(id_usuario, id_audio, fecha)
-    VALUES(p_id_usuario, p_id_audio, NOW());
+    DELETE FROM audio WHERE id_audio = p_id_audio;
 END //
 
+-- ---------- PLAYLIST ----------
 CREATE PROCEDURE crear_playlist(
     IN p_titulo VARCHAR(100),
     IN p_id_usuario INT
@@ -342,6 +617,13 @@ CREATE PROCEDURE crear_playlist(
 BEGIN
     INSERT INTO playlist(titulo, fecha_creacion, id_usuario)
     VALUES(p_titulo, CURDATE(), p_id_usuario);
+END //
+
+CREATE PROCEDURE borrar_playlist(
+    IN p_id_playlist INT
+)
+BEGIN
+    DELETE FROM playlist WHERE id_playlist = p_id_playlist;
 END //
 
 CREATE PROCEDURE agregar_cancion_playlist(
@@ -353,25 +635,42 @@ BEGIN
     VALUES(p_id_playlist, p_id_cancion);
 END //
 
-CREATE PROCEDURE borrar_cancion(
+CREATE PROCEDURE quitar_cancion_playlist(
+    IN p_id_playlist INT,
+    IN p_id_cancion INT
+)
+BEGIN
+    DELETE FROM playlist_cancion
+    WHERE id_playlist = p_id_playlist AND id_cancion = p_id_cancion;
+END //
+
+-- ---------- FAVORITOS ----------
+CREATE PROCEDURE marcar_favorito(
+    IN p_id_usuario INT,
+    IN p_id_cancion INT
+)
+BEGIN
+    INSERT IGNORE INTO favoritos(id_usuario, id_cancion)
+    VALUES(p_id_usuario, p_id_cancion);
+END //
+
+CREATE PROCEDURE quitar_favorito(
+    IN p_id_usuario INT,
+    IN p_id_cancion INT
+)
+BEGIN
+    DELETE FROM favoritos
+    WHERE id_usuario = p_id_usuario AND id_cancion = p_id_cancion;
+END //
+
+-- ---------- REPRODUCCION ----------
+CREATE PROCEDURE registrar_reproduccion(
+    IN p_id_usuario INT,
     IN p_id_audio INT
 )
 BEGIN
-    DELETE FROM audio WHERE id_audio = p_id_audio;
-END //
-
-CREATE PROCEDURE borrar_album(
-    IN p_id_album INT
-)
-BEGIN
-    DELETE FROM album WHERE id_album = p_id_album;
-END //
-
-CREATE PROCEDURE borrar_artista(
-    IN p_id_artista INT
-)
-BEGIN
-    DELETE FROM artista WHERE id_artista = p_id_artista;
+    INSERT INTO reproduccion(id_usuario, id_audio, fecha)
+    VALUES(p_id_usuario, p_id_audio, NOW());
 END //
 
 DELIMITER ;
@@ -381,11 +680,11 @@ DELIMITER ;
 -- =====================
 
 INSERT INTO usuario 
-(nombre, apellido, idioma, username, password, fecha_nacimiento, edad, fecha_registro, tipo, fecha_renovacion_premium)
+(nombre, apellido, idioma, username, password, fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
 VALUES
-('Oier','Iturralde','Euskera','oier123','1234','2000-01-01',25,'2026-04-01','PREMIUM','2026-12-01'),
-('Ane','Garcia','Castellano','ane123','1234','2001-05-10',24,'2026-04-01','FREE',NULL),
-('Nerea','Admin','Castellano','admin','admin123','1995-02-02',31,'2026-04-01','ADMIN',NULL);
+('Oier','Iturralde','Euskera','oier123','1234','2000-01-01','2026-04-01','PREMIUM','2026-12-01'),
+('Ane','Garcia','Castellano','ane123','1234','2001-05-10','2026-04-01','FREE',NULL),
+('Nerea','Admin','Castellano','admin','admin123','1995-02-02','2026-04-01','ADMIN',NULL);
 
 INSERT INTO artista
 (nombre, imagen, genero, descripcion, tipo, tipo_musico)
@@ -468,6 +767,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON spotify_reto3.playlist TO rol_cliente;
 GRANT SELECT, INSERT, DELETE ON spotify_reto3.playlist_cancion TO rol_cliente;
 GRANT SELECT, INSERT, DELETE ON spotify_reto3.favoritos TO rol_cliente;
 GRANT INSERT ON spotify_reto3.reproduccion TO rol_cliente;
+GRANT SELECT, UPDATE ON spotify_reto3.usuario TO rol_cliente;
 
 CREATE USER IF NOT EXISTS 'admin_spotify'@'localhost' IDENTIFIED BY 'Admin1234';
 CREATE USER IF NOT EXISTS 'empleado_spotify'@'localhost' IDENTIFIED BY 'Empleado1234';
