@@ -10,15 +10,13 @@ import javax.swing.border.EmptyBorder;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import javax.swing.border.LineBorder;
-import javax.swing.border.SoftBevelBorder;
-import javax.swing.border.BevelBorder;
 import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.ImageIcon;
 import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.FlowLayout;
+import java.awt.Toolkit;
 
 public class VentanaMenu extends JFrame {
 
@@ -45,6 +43,10 @@ public class VentanaMenu extends JFrame {
 	 * Create the frame.
 	 */
 	public VentanaMenu() {
+		setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Menu Principal");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 612, 505);
 		contentPane = new JPanel();
@@ -67,13 +69,13 @@ public class VentanaMenu extends JFrame {
 		panelHeader.add(LabelTitulo);
 
 		JLabel LabeliconMusic = new JLabel("");
-		LabeliconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/musica (3).png")));
+		LabeliconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/music.png")));
 		LabeliconMusic.setHorizontalAlignment(SwingConstants.CENTER);
 		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
 		JLabel LabeliconUser = new JLabel("Hajar");
-		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/perfil (1).png")));
+		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconUser, BorderLayout.EAST);
@@ -111,7 +113,7 @@ public class VentanaMenu extends JFrame {
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
-		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/perfil (1).png")));
+		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelRight.add(btnPerfil);
 		
