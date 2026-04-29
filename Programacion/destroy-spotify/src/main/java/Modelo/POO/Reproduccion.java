@@ -1,5 +1,46 @@
 package Modelo.POO;
 
-public class Reproduccion {
+import java.time.LocalDateTime;
 
+public class Reproduccion {
+	private int idReproduccion;
+    private Cliente cliente;
+    private Audio audio;
+    private LocalDateTime fecha;
+	public Reproduccion() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	public Reproduccion(int idReproduccion, Cliente cliente, Audio audio, LocalDateTime fecha) {
+		this.idReproduccion = idReproduccion;
+		this.cliente = cliente;
+		this.audio = audio;
+		this.fecha = fecha;
+	}
+	public int getIdReproduccion() {
+		return idReproduccion;
+	}
+	public void setIdReproduccion(int idReproduccion) {
+		this.idReproduccion = idReproduccion;
+	}
+	public Cliente getCliente() {
+		return cliente;
+	}
+	public void setCliente(Cliente cliente) {
+		this.cliente = cliente;
+	}
+	public Audio getAudio() {
+		return audio;
+	}
+	public void setAudio(Audio audio) {
+		this.audio = audio;
+	}
+	public LocalDateTime getFecha() {
+		return fecha;
+	}
+	public void setFecha(LocalDateTime fecha) {
+		this.fecha = fecha;
+	}
+    
+    
 }
