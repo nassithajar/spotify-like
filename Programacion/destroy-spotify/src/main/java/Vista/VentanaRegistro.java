@@ -54,7 +54,7 @@ public class VentanaRegistro extends JFrame {
         setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
         setTitle("Registro de Usuario");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 612, 600);
+        setBounds(100, 100, 650, 644);
 
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -113,6 +113,7 @@ public class VentanaRegistro extends JFrame {
 
         // Footer CENTRO - boton Comprar Premium
         JPanel panelCentroFooter = new JPanel();
+        panelCentroFooter.setBorder(new EmptyBorder(0, 0, 0, 0));
         panelCentroFooter.setOpaque(false);
         panelCentroFooter.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 10));
         panelFooter.add(panelCentroFooter, BorderLayout.CENTER);
