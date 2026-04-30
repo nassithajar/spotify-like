@@ -125,13 +125,14 @@ public class VentanaMenu extends JFrame {
 		panelCentro.setLayout(new BorderLayout(0, 0));
 
 		JPanel panelCards = new JPanel();
-		panelCards.setBackground(new Color(169, 169, 169));
+		panelCards.setBackground(new Color(240, 240, 240));
 		panelCentro.add(panelCards, BorderLayout.CENTER);
 		panelCards.setLayout(new GridLayout(3, 1, 20, 20));
 		panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
 
 		// Music
 		JPanel panelMusica = new JPanel();
+		panelMusica.setBackground(new Color(245, 255, 250));
 		panelCards.add(panelMusica);
 		panelMusica.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelMusica.setLayout(new BorderLayout(0, 0));
@@ -141,6 +142,7 @@ public class VentanaMenu extends JFrame {
 		panelMusica.add(lbliconMusic, BorderLayout.WEST);
 
 		JLabel lblTextMusic = new JLabel("Descubrir música");
+		lblTextMusic.setBackground(new Color(240, 255, 240));
 		lblTextMusic.setForeground(new Color(51, 153, 102));
 		lblTextMusic.setFont(new Font("Arial", Font.BOLD, 16));
 		lblTextMusic.setHorizontalAlignment(SwingConstants.CENTER);
@@ -153,6 +155,7 @@ public class VentanaMenu extends JFrame {
 
 		// Podcast
 		JPanel panelPodcast = new JPanel();
+		panelPodcast.setBackground(new Color(245, 255, 250));
 		panelPodcast.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelPodcast);
 		panelPodcast.setLayout(new BorderLayout(0, 0));
@@ -174,6 +177,7 @@ public class VentanaMenu extends JFrame {
 
 		// Playlist
 		JPanel panelPlaylist = new JPanel();
+		panelPlaylist.setBackground(new Color(245, 255, 250));
 		panelPlaylist.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelPlaylist);
 		panelPlaylist.setLayout(new BorderLayout(0, 0));

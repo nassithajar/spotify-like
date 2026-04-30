@@ -22,181 +22,180 @@ import java.awt.Toolkit;
 
 public class VentanaLogin extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
-    private JTextField txtUsuario;
-    private JPasswordField txtPassword;
-    private JComboBox<String> cmbTipo;
-    private JButton btnLogin;
-    private JButton btnRegistrar;
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JTextField txtUsuario;
+	private JPasswordField txtPassword;
+	private JComboBox<String> cmbTipo;
+	private JButton btnLogin;
+	private JButton btnRegistrar;
 
-    public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                try {
-                    VentanaLogin frame = new VentanaLogin();
-                    frame.setVisible(true);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-    }
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					VentanaLogin frame = new VentanaLogin();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
 
-    public VentanaLogin() {
-        setFont(new Font("Dialog", Font.BOLD, 14));
-        setForeground(new Color(0, 102, 0));
-        setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaLogin.class.getResource("/images/icones/iconoMusic.png")));
-        setTitle("Inicio de Sesion");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 612, 505);
+	public VentanaLogin() {
+		setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(VentanaLogin.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Inicio de Sesion");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 612, 536);
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        setContentPane(contentPane);
-        contentPane.setLayout(new BorderLayout(0, 0));
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
 
-        // CABESERA
-        JPanel panelHeader = new JPanel();
-        panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
-        panelHeader.setBackground(new Color(46, 139, 87));
-        panelHeader.setPreferredSize(new Dimension(0, 70));
-        contentPane.add(panelHeader, BorderLayout.NORTH);
-        panelHeader.setLayout(new BorderLayout(0, 0));
+		// CABESERA
+		JPanel panelHeader = new JPanel();
+		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelHeader.setBackground(new Color(46, 139, 87));
+		panelHeader.setPreferredSize(new Dimension(0, 70));
+		contentPane.add(panelHeader, BorderLayout.NORTH);
+		panelHeader.setLayout(new BorderLayout(0, 0));
 
-        JLabel lblTitulo = new JLabel("INICIO DE SESION");
-        lblTitulo.setForeground(new Color(240, 248, 255));
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-        lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        panelHeader.add(lblTitulo, BorderLayout.CENTER);
+		JLabel lblTitulo = new JLabel("INICIO DE SESIÓN");
+		lblTitulo.setForeground(new Color(240, 248, 255));
+		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblTitulo, BorderLayout.CENTER);
 
-        JLabel lblIconMusic = new JLabel("");
-        lblIconMusic.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/music.png")));
-        lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
-        lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelHeader.add(lblIconMusic, BorderLayout.WEST);
+		JLabel lblIconMusic = new JLabel("");
+		lblIconMusic.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/music.png")));
+		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
-        JLabel lblIconUser = new JLabel("");
-        lblIconUser.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
-        lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
-        lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelHeader.add(lblIconUser, BorderLayout.EAST);
+		JLabel lblIconUser = new JLabel("");
+		lblIconUser.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
+		lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-        // Pie
-        JPanel panelFooter = new JPanel();
-        panelFooter.setBackground(new Color(153, 204, 153));
-        panelFooter.setPreferredSize(new Dimension(0, 70));
-        panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
-        panelFooter.setLayout(new BorderLayout(0, 0));
-        contentPane.add(panelFooter, BorderLayout.SOUTH);
+		// Pie
+		JPanel panelFooter = new JPanel();
+		panelFooter.setBackground(new Color(153, 204, 153));
+		panelFooter.setPreferredSize(new Dimension(0, 70));
+		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+		panelFooter.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-        JPanel panelLeft = new JPanel();
-        panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
-        panelLeft.setOpaque(false);
-        panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
-        panelFooter.add(panelLeft, BorderLayout.WEST);
+		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelLeft.setOpaque(false);
+		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
+		panelFooter.add(panelLeft, BorderLayout.WEST);
 
-        btnLogin = new JButton("Login");
-        btnLogin.setFont(new Font("Arial", Font.BOLD, 11));
-        btnLogin.setForeground(new Color(51, 153, 0));
-        btnLogin.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/iconAtras (1).png")));
-        btnLogin.setPreferredSize(new Dimension(135, 35));
-        btnLogin.setHorizontalAlignment(SwingConstants.LEFT);
-        panelLeft.add(btnLogin);
+		btnLogin = new JButton("Login");
+		btnLogin.setFont(new Font("Arial", Font.BOLD, 11));
+		btnLogin.setForeground(new Color(51, 153, 0));
+		btnLogin.setPreferredSize(new Dimension(135, 35));
+		btnLogin.setHorizontalAlignment(SwingConstants.CENTER);
+		panelLeft.add(btnLogin);
 
-        JPanel panelRight = new JPanel();
-        panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
-        panelRight.setOpaque(false);
-        panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-        panelFooter.add(panelRight, BorderLayout.EAST);
+		JPanel panelRight = new JPanel();
+		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelRight.setOpaque(false);
+		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		panelFooter.add(panelRight, BorderLayout.EAST);
 
-        btnRegistrar = new JButton("Registrar");
-        btnRegistrar.setFont(new Font("Arial", Font.BOLD, 11));
-        btnRegistrar.setForeground(new Color(51, 153, 0));
-        btnRegistrar.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
-        btnRegistrar.setPreferredSize(new Dimension(135, 35));
-        panelRight.add(btnRegistrar);
+		btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setFont(new Font("Arial", Font.BOLD, 11));
+		btnRegistrar.setForeground(new Color(51, 153, 0));
+		btnRegistrar.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
+		btnRegistrar.setPreferredSize(new Dimension(135, 35));
+		panelRight.add(btnRegistrar);
 
-        // CENTRO 
-        JPanel panelCentro = new JPanel();
-        panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
-        panelCentro.setBackground(new Color(240, 255, 240));
-        contentPane.add(panelCentro, BorderLayout.CENTER);
-        panelCentro.setLayout(new BorderLayout(0, 0));
+		// CENTRO
+		JPanel panelCentro = new JPanel();
+		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelCentro.setBackground(new Color(240, 255, 240));
+		contentPane.add(panelCentro, BorderLayout.CENTER);
+		panelCentro.setLayout(new BorderLayout(0, 0));
 
-        JPanel panelCards = new JPanel();
-        panelCards.setBackground(new Color(169, 169, 169));
-        panelCentro.add(panelCards, BorderLayout.CENTER);
-        panelCards.setLayout(new GridLayout(3, 1, 20, 20));
-        panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
+		JPanel panelCards = new JPanel();
+		panelCards.setBackground(new Color(240, 240, 240));
+		panelCentro.add(panelCards, BorderLayout.CENTER);
+		panelCards.setLayout(new GridLayout(3, 1, 20, 20));
+		panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
 
-        // Dimension fija identica para los tres campos
-        Dimension campoDimension = new Dimension(200, 35);
+		// Dimension fija identica para los tres campos
+		Dimension campoDimension = new Dimension(200, 35);
 
-        //  Usuario
-        JPanel panelUsuario = new JPanel();
-        panelCards.add(panelUsuario);
-        panelUsuario.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        panelUsuario.setLayout(new BorderLayout(0, 0));
+		// Usuario
+		JPanel panelUsuario = new JPanel();
+		panelCards.add(panelUsuario);
+		panelUsuario.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelUsuario.setLayout(new BorderLayout(0, 0));
 
-        JLabel lblUsuarioTexto = new JLabel("Usuario:");
-        lblUsuarioTexto.setForeground(new Color(51, 153, 102));
-        lblUsuarioTexto.setFont(new Font("Arial", Font.BOLD, 13));
-        lblUsuarioTexto.setPreferredSize(new Dimension(100, 0));
-        lblUsuarioTexto.setHorizontalAlignment(SwingConstants.LEFT);
-        panelUsuario.add(lblUsuarioTexto, BorderLayout.WEST);
+		JLabel lblUsuarioTexto = new JLabel("Usuario:");
+		lblUsuarioTexto.setForeground(new Color(51, 153, 102));
+		lblUsuarioTexto.setFont(new Font("Arial", Font.BOLD, 13));
+		lblUsuarioTexto.setPreferredSize(new Dimension(100, 0));
+		lblUsuarioTexto.setHorizontalAlignment(SwingConstants.LEFT);
+		panelUsuario.add(lblUsuarioTexto, BorderLayout.WEST);
 
-        txtUsuario = new JTextField();
-        txtUsuario.setFont(new Font("Arial", Font.PLAIN, 13));
-        txtUsuario.setPreferredSize(campoDimension);
-        txtUsuario.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)
-        ));
-        panelUsuario.add(txtUsuario, BorderLayout.CENTER);
+		txtUsuario = new JTextField();
+		txtUsuario.setForeground(new Color(51, 153, 102));
+		txtUsuario.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtUsuario.setBorder(BorderFactory.createCompoundBorder(
+		        BorderFactory.createLineBorder(new Color(51, 153, 102)),
+		        BorderFactory.createEmptyBorder(2, 5, 2, 5)
+		));
+		panelUsuario.add(txtUsuario, BorderLayout.CENTER);
 
-        // Contrasena
-        JPanel panelPassword = new JPanel();
-        panelPassword.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        panelCards.add(panelPassword);
-        panelPassword.setLayout(new BorderLayout(0, 0));
+		// Contrasena
+		JPanel panelPassword = new JPanel();
+		panelPassword.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelCards.add(panelPassword);
+		panelPassword.setLayout(new BorderLayout(0, 0));
 
-        JLabel lblPasswordTexto = new JLabel("Contrasena:");
-        lblPasswordTexto.setForeground(new Color(51, 153, 102));
-        lblPasswordTexto.setFont(new Font("Arial", Font.BOLD, 13));
-        lblPasswordTexto.setPreferredSize(new Dimension(100, 0));
-        lblPasswordTexto.setHorizontalAlignment(SwingConstants.LEFT);
-        panelPassword.add(lblPasswordTexto, BorderLayout.WEST);
+		JLabel lblPasswordTexto = new JLabel("Contraseña:");
+		lblPasswordTexto.setForeground(new Color(51, 153, 102));
+		lblPasswordTexto.setFont(new Font("Arial", Font.BOLD, 13));
+		lblPasswordTexto.setPreferredSize(new Dimension(100, 0));
+		lblPasswordTexto.setHorizontalAlignment(SwingConstants.LEFT);
+		panelPassword.add(lblPasswordTexto, BorderLayout.WEST);
 
-        txtPassword = new JPasswordField();
-        txtPassword.setFont(new Font("Arial", Font.PLAIN, 13));
-        txtPassword.setPreferredSize(campoDimension);
-        txtPassword.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)
-        ));
-        panelPassword.add(txtPassword, BorderLayout.CENTER);
+		txtPassword = new JPasswordField();
+		txtPassword.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtPassword.setPreferredSize(campoDimension);
+		txtPassword.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelPassword.add(txtPassword, BorderLayout.CENTER);
 
-     //Tipo de usuario 
-        JPanel panelTipo = new JPanel();
-        panelTipo.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        panelCards.add(panelTipo);
-        panelTipo.setLayout(new BorderLayout(0, 0));
+		// Tipo de usuario
+		JPanel panelTipo = new JPanel();
+		panelTipo.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelCards.add(panelTipo);
+		panelTipo.setLayout(new BorderLayout(0, 0));
 
-        JLabel lblIconTipo = new JLabel("");
-        lblIconTipo.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
-        lblIconTipo.setHorizontalAlignment(SwingConstants.CENTER);
-        lblIconTipo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelTipo.add(lblIconTipo, BorderLayout.WEST);
+		JLabel lblTipoTexto = new JLabel("Tipo:");
+		lblTipoTexto.setForeground(new Color(51, 153, 102));
+		lblTipoTexto.setFont(new Font("Arial", Font.BOLD, 13));
+		lblTipoTexto.setPreferredSize(new Dimension(100, 0));
+		lblTipoTexto.setHorizontalAlignment(SwingConstants.LEFT);
+		panelTipo.add(lblTipoTexto, BorderLayout.WEST);
 
-        cmbTipo = new JComboBox<>(new String[]{"Cliente", "Admin"});
-        cmbTipo.setFont(new Font("Arial", Font.BOLD, 13));
-        cmbTipo.setForeground(new Color(51, 153, 102));
-        cmbTipo.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)
-        ));
-        panelTipo.add(cmbTipo, BorderLayout.CENTER);
-    }
+		cmbTipo = new JComboBox<>(new String[] { "Cliente", "Admin" });
+		cmbTipo.setFont(new Font("Arial", Font.BOLD, 13));
+		cmbTipo.setForeground(new Color(51, 153, 102));
+		cmbTipo.setBorder(BorderFactory.createCompoundBorder(
+		        BorderFactory.createLineBorder(new Color(51, 153, 102)),
+		        BorderFactory.createEmptyBorder(2, 5, 2, 5)
+		));
+		panelTipo.add(cmbTipo, BorderLayout.CENTER);
+	}
 }

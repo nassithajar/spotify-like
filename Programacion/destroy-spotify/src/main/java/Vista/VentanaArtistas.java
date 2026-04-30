@@ -2,21 +2,27 @@ package Vista;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
+
 import java.awt.Toolkit;
 
 import javax.swing.BorderFactory;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.JList;
+import javax.swing.AbstractListModel;
 
 public class VentanaArtistas extends JFrame {
 
@@ -48,7 +54,7 @@ public class VentanaArtistas extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Artistas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 612, 505);
+		setBounds(100, 100, 612, 579);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -119,16 +125,75 @@ public class VentanaArtistas extends JFrame {
 		
 		//Center Panel
 		JPanel panelCentro = new JPanel();
-		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
-		panelCentro.setBackground(new Color(240, 255, 240));
+		panelCentro.setBorder(new EmptyBorder(0, 50, 0, 50));
+		panelCentro.setBackground(new Color(240, 240, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 		panelCentro.setLayout(new BorderLayout(0, 0));
 		
-		JPanel panelCards = new JPanel();
-		panelCards.setBackground(new Color(169, 169, 169));
-		panelCentro.add(panelCards, BorderLayout.CENTER);
-		panelCards.setLayout(new GridLayout(3, 1, 20, 20));
-		panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
+		JPanel panelHeaderCenter = new JPanel();
+		panelHeaderCenter.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelHeaderCenter.setOpaque(false);
+		panelHeaderCenter.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		panelCentro.add(panelHeaderCenter, BorderLayout.NORTH);
+		
+		JLabel lblTutuloArtistas = new JLabel("Lista de artistas (número de reproducciones)");
+		lblTutuloArtistas.setFont(new Font("Arial", Font.BOLD, 15));
+		lblTutuloArtistas.setForeground(new Color(0, 100, 0));
+		panelHeaderCenter.add(lblTutuloArtistas);
+		
+		JPanel PanelFooterCenter = new JPanel();
+		PanelFooterCenter.setBorder(new EmptyBorder(0, 0, 0, 0));
+		PanelFooterCenter.setOpaque(false);
+		panelCentro.add(PanelFooterCenter, BorderLayout.SOUTH);
+		
+		JLabel lblInformacion = new JLabel("Haz clic en un artista para ver sus álbumes e información");
+		lblInformacion.setForeground(new Color(0, 100, 0));
+		lblInformacion.setFont(new Font("Arial", Font.BOLD, 15));
+		PanelFooterCenter.add(lblInformacion);
+		
+		JList<String> list = new JList<String>();
+		list.setFont(new Font("Arial", Font.BOLD, 14));
+		list.setForeground(new Color(46, 100, 46));
+		list.setFixedCellHeight(35);
+		list.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+		list.setModel(new AbstractListModel<String>() {
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+			String[] values = new String[] {
+				"Bulego (234.457 reproducciones)",
+				"Zea Mays (884.652 reproducciones)",
+				"AIA (345.804 reproducciones)",
+				"Janus Lester (678.912 reproducciones)",
+				"En Tol Sarmiento (123.456 reproducciones)",
+				"Berri Txarrak (456.980 reproducciones)",
+				"ETS (765.120 reproducciones)",
+				"Izaro (321.456 reproducciones)",
+				"Artist 9 (120.000 reproducciones)",
+				"Artist 10 (98.000 reproducciones)",
+				"Artist 11 (75.000 reproducciones)",
+				"Artist 12 (50.000 reproducciones)"
+			};
+
+			public int getSize() {
+				return values.length;
+			}
+
+			public String getElementAt(int index) {
+				return values[index];
+			}
+		});
+
+		JScrollPane scrollPane = new JScrollPane(list);
+		scrollPane.setBorder(new LineBorder(new Color(0, 100, 0)));
+		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+		panelCentro.add(scrollPane, BorderLayout.CENTER);
+
+		
 
 	}
 
