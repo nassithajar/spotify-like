@@ -182,7 +182,7 @@ public class VentanaLogin extends JFrame {
 		panelCards.add(panelTipo);
 		panelTipo.setLayout(new BorderLayout(0, 0));
 
-		JLabel lblTipoTexto = new JLabel("Tipo:");
+		JLabel lblTipoTexto = new JLabel("Tipo");
 		lblTipoTexto.setForeground(new Color(51, 153, 102));
 		lblTipoTexto.setFont(new Font("Arial", Font.BOLD, 13));
 		lblTipoTexto.setPreferredSize(new Dimension(100, 0));
