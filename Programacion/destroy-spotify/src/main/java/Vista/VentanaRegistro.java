@@ -1,4 +1,4 @@
-package Vista;
+package Vista.ClienteVentanas;
 
 import java.awt.EventQueue;
 import javax.swing.BorderFactory;
@@ -149,7 +149,7 @@ public class VentanaRegistro extends JFrame {
         panelCentro.setLayout(new BorderLayout(0, 0));
 
         JPanel panelCards = new JPanel();
-        panelCards.setBackground(new Color(169, 169, 169));
+        panelCards.setBackground(new Color(240, 240, 240));
         panelCentro.add(panelCards, BorderLayout.CENTER);
         // 8 filas: Nombre+Apellido, Usuario, Password, Confirmar, FechaNac, FechaRegistro, PremiumMuga, Idioma
         panelCards.setLayout(new GridLayout(8, 1, 10, 10));

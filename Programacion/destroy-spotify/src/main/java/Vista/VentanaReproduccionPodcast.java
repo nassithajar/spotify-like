@@ -1,4 +1,4 @@
-package Vista;
+package Vista.ClienteVentanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
@@ -8,7 +8,6 @@ import java.awt.Toolkit;
 
 /**
  * Ventana de reproduccion de un episodio de Podcast.
- * Igual que VentanaReproduccion pero con selector de velocidad (0.5x / 1x / 1.5x).
  */
 public class VentanaReproduccionPodcast extends JFrame {
 
@@ -49,7 +48,7 @@ public class VentanaReproduccionPodcast extends JFrame {
         setContentPane(contentPane);
         contentPane.setLayout(new BorderLayout(0, 0));
 
-        // HEADER
+        // CABECERA -------------------------------------------------------------------
         JPanel panelHeader = new JPanel();
         panelHeader.setBackground(new Color(46, 139, 87));
         panelHeader.setPreferredSize(new Dimension(0, 70));
@@ -82,7 +81,7 @@ public class VentanaReproduccionPodcast extends JFrame {
         panelHeaderRight.add(btnPerfil);
         panelHeader.add(panelHeaderRight, BorderLayout.EAST);
 
-        // CENTRO
+        // CENTRO  ------------------------------------------------------------------------------
         JPanel panelCentro = new JPanel(new BorderLayout(0, 10));
         panelCentro.setBackground(new Color(240, 255, 240));
         panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 30, 10, 30));
@@ -124,14 +123,14 @@ public class VentanaReproduccionPodcast extends JFrame {
         panelInfo.add(lblTiempo);
         panelCentro.add(panelInfo, BorderLayout.SOUTH);
 
-        // FOOTER - botones de control + velocidad
+        // PIE --------------------------------------------------------------
         JPanel panelFooter = new JPanel();
         panelFooter.setBackground(new Color(153, 204, 153));
         panelFooter.setPreferredSize(new Dimension(0, 100));
         panelFooter.setLayout(new BorderLayout(0, 0));
         contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-        // Fila superior del footer: botones de reproducción
+        // Fila superior del PIE: botones de reproduccion
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 8));
         panelBotones.setOpaque(false);
 
@@ -167,7 +166,7 @@ public class VentanaReproduccionPodcast extends JFrame {
         panelBotones.add(btnFavorito);
         panelFooter.add(panelBotones, BorderLayout.CENTER);
 
-        // Fila inferior del footer: selector de velocidad (exclusivo podcast)
+        // Fila inferior del PIE
         JPanel panelVelocidad = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 2));
         panelVelocidad.setOpaque(false);
 

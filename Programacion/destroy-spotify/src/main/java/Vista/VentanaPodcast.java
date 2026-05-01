@@ -1,15 +1,14 @@
-package Vista;
+package Vista.ClienteVentanas;
 
-import java.awt.EventQueue;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+
 import java.awt.*;
-import java.awt.Toolkit;
 
 /**
  * Ventana que muestra la lista de episodios de un Podcaster.
- * Al hacer clic en un episodio se abre VentanaReproduccionPodcast.
- * (Equivalente a VentanaAlbum pero para podcast, sin sección de álbum)
+ * Al hacer clic en un episodio se abre VentanaReproduccionPodcast
+ * 
  */
 public class VentanaPodcast extends JFrame {
 
@@ -33,56 +32,88 @@ public class VentanaPodcast extends JFrame {
     }
 
     public VentanaPodcast() {
-        setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaPodcast.class.getResource("/images/icones/iconoMusic.png")));
-        setTitle("Podcast");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 700, 550);
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        setContentPane(contentPane);
-        contentPane.setLayout(new BorderLayout(0, 0));
+    	setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Menu Principal");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 612, 505);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
 
-        // HEADER
-        JPanel panelHeader = new JPanel();
-        panelHeader.setBackground(new Color(46, 139, 87));
-        panelHeader.setPreferredSize(new Dimension(0, 70));
-        panelHeader.setLayout(new BorderLayout(0, 0));
-        contentPane.add(panelHeader, BorderLayout.NORTH);
+		JPanel panelHeader = new JPanel();
+		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelHeader.setBackground(new Color(46, 139, 87));
+		panelHeader.setPreferredSize(new Dimension(0, 70));
+		contentPane.add(panelHeader, BorderLayout.NORTH);
+		panelHeader.setLayout(new BorderLayout(0, 0));
 
-        btnAtras = new JButton("Atrás");
-        btnAtras.setFont(new Font("Arial", Font.BOLD, 14));
-        btnAtras.setForeground(new Color(51, 153, 0));
-        btnAtras.setIcon(new ImageIcon(VentanaPodcast.class.getResource("/images/icones/iconAtras (1).png")));
-        btnAtras.setPreferredSize(new Dimension(135, 35));
-        JPanel panelHeaderLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 17));
-        panelHeaderLeft.setOpaque(false);
-        panelHeaderLeft.add(btnAtras);
-        panelHeader.add(panelHeaderLeft, BorderLayout.WEST);
+		JLabel LabelTitulo = new JLabel("True Crime Spain");
+		LabelTitulo.setForeground(new Color(240, 248, 255));
+		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		LabelTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(LabelTitulo);
 
-        JLabel lblTitulo = new JLabel("True Crime Spain");
-        lblTitulo.setForeground(new Color(240, 248, 255));
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 24));
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        panelHeader.add(lblTitulo, BorderLayout.CENTER);
+		JLabel LabeliconMusic = new JLabel("");
+		LabeliconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/music.png")));
+		LabeliconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-        btnPerfil = new JButton("Perfil");
-        btnPerfil.setFont(new Font("Arial", Font.BOLD, 14));
-        btnPerfil.setForeground(new Color(51, 153, 0));
-        btnPerfil.setIcon(new ImageIcon(VentanaPodcast.class.getResource("/images/icones/profil.png")));
-        btnPerfil.setPreferredSize(new Dimension(135, 35));
-        JPanel panelHeaderRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 17));
-        panelHeaderRight.setOpaque(false);
-        panelHeaderRight.add(btnPerfil);
-        panelHeader.add(panelHeaderRight, BorderLayout.EAST);
+		JLabel LabeliconUser = new JLabel("Hajar");
+		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
+		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
+		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(LabeliconUser, BorderLayout.EAST);
 
-        // CENTRO - dividido en izquierda (episodios) y derecha (info podcaster)
+		JPanel panelFooter = new JPanel();
+		panelFooter.setBackground(new Color(153, 204, 153));
+		panelFooter.setPreferredSize(new Dimension(0, 70));
+		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+		panelFooter.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelFooter, BorderLayout.SOUTH);
+
+		//LEFT PANEL
+		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelLeft.setOpaque(false);
+		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
+		panelFooter.add(panelLeft, BorderLayout.WEST);
+
+		JButton btnAtras = new JButton("Atras");
+		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
+		btnAtras.setForeground(new Color(51, 153, 0));
+		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
+		btnAtras.setPreferredSize(new Dimension(135, 35));
+		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
+		panelLeft.add(btnAtras);
+		
+		//RIGHT PANEL
+		JPanel panelRight = new JPanel();
+		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelRight.setOpaque(false);
+		panelFooter.add(panelRight, BorderLayout.EAST);
+		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		
+		
+		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
+		btnPerfil.setForeground(new Color(51, 153, 0));
+		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
+		btnPerfil.setPreferredSize(new Dimension(135, 35));
+		panelRight.add(btnPerfil);
+
+   // CENTRO -----------------------------------------------------------------------
         JPanel panelCentro = new JPanel(new GridLayout(1, 2, 10, 0));
-        panelCentro.setBackground(new Color(169, 169, 169));
+        panelCentro.setBackground(new Color(240, 240, 240));
         panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
         contentPane.add(panelCentro, BorderLayout.CENTER);
 
-        // Panel izquierdo - lista de episodios
+        // Panel lista de episodios -----------------------------------------------------------
         JPanel panelIzq = new JPanel(new BorderLayout(0, 5));
         panelIzq.setOpaque(false);
         panelCentro.add(panelIzq);
@@ -109,7 +140,7 @@ public class VentanaPodcast extends JFrame {
         scrollEpisodios.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
         panelIzq.add(scrollEpisodios, BorderLayout.CENTER);
 
-        // Panel derecho - información del podcaster
+        // Panel  informacion del podcaster ----------------------------------------
         JPanel panelDer = new JPanel(new BorderLayout(0, 5));
         panelDer.setOpaque(false);
         panelCentro.add(panelDer);
@@ -132,15 +163,6 @@ public class VentanaPodcast extends JFrame {
         scrollInfo.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
         panelDer.add(scrollInfo, BorderLayout.CENTER);
 
-        // FOOTER
-        JPanel panelFooter = new JPanel();
-        panelFooter.setBackground(new Color(153, 204, 153));
-        panelFooter.setPreferredSize(new Dimension(0, 50));
-        panelFooter.setLayout(new FlowLayout(FlowLayout.CENTER));
-        JLabel lblHint = new JLabel("Haz clic en un episodio para reproducirlo");
-        lblHint.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 14));
-        lblHint.setForeground(new Color(255, 0, 0));
-        panelFooter.add(lblHint);
-        contentPane.add(panelFooter, BorderLayout.SOUTH);
+       
     }
 }
