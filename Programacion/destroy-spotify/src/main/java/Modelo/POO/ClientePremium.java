@@ -10,14 +10,14 @@ public class ClientePremium extends Cliente {
 
 	public ClientePremium() {
 		super();
-		this.tipo = TipoUsuario.PREMUIM;
+		this.tipo = TipoUsuario.PREMIUM;
 	}
 
 	public ClientePremium(int idUsuario, String nombre, String apellido, String idioma, String username,
 			String password, LocalDate fechaNacimiento, LocalDate fechaRegistro,
 			LocalDate fechaRenovacionPremium) {
 		super(idUsuario, nombre, apellido, idioma, username, password, fechaNacimiento, fechaRegistro,
-				TipoUsuario.PREMUIM);
+				TipoUsuario.PREMIUM);
 		this.fechaRenovacionPremium = fechaRenovacionPremium;
 	}
 
