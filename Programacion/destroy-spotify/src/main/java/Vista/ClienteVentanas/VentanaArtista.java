@@ -1,4 +1,4 @@
-package Vista;
+package Vista.ClienteVentanas;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

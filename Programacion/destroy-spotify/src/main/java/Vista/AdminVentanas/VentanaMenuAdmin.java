@@ -9,6 +9,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
+import Controlador.Controlador;
 import Vista.ClienteVentanas.VentanaMenu;
 
 import java.awt.BorderLayout;
@@ -35,6 +36,12 @@ public class VentanaMenuAdmin extends JFrame {
 				}
 			}
 		});
+	}
+
+	/** Constructor con Controlador (usado desde VentanaLogin). */
+	public VentanaMenuAdmin(Controlador controlador) {
+		this();
+		// TODO: usar el controlador para cargar datos del admin y conectar botones
 	}
 
 	public VentanaMenuAdmin() {

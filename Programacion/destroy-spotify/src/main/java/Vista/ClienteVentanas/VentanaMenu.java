@@ -1,30 +1,24 @@
-package Vista;
+package Vista.ClienteVentanas;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-
-import java.awt.Dimension;
 import java.awt.EventQueue;
-import java.awt.FlowLayout;
-import java.awt.Font;
-
-import java.awt.Toolkit;
 
 import javax.swing.BorderFactory;
-
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
-import javax.swing.JList;
-import javax.swing.AbstractListModel;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import javax.swing.JLabel;
+import java.awt.Font;
+import javax.swing.ImageIcon;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import java.awt.FlowLayout;
+import java.awt.Toolkit;
 
-public class VentanaArtistas extends JFrame {
+public class VentanaMenu extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -36,7 +30,7 @@ public class VentanaArtistas extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					VentanaArtistas frame = new VentanaArtistas();
+					VentanaMenu frame = new VentanaMenu();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -48,18 +42,18 @@ public class VentanaArtistas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public VentanaArtistas() {
+	public VentanaMenu() {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
-		setTitle("Ventana Artistas");
+		setTitle("Menu Principal");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 612, 579);
+		setBounds(100, 100, 612, 505);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
-		
+
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
@@ -67,7 +61,7 @@ public class VentanaArtistas extends JFrame {
 		contentPane.add(panelHeader, BorderLayout.NORTH);
 		panelHeader.setLayout(new BorderLayout(0, 0));
 
-		JLabel LabelTitulo = new JLabel("DESCUBRIR MUSICA");
+		JLabel LabelTitulo = new JLabel("MENU PRINCIPAL");
 		LabelTitulo.setForeground(new Color(240, 248, 255));
 		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
 		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -92,7 +86,7 @@ public class VentanaArtistas extends JFrame {
 		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
 		panelFooter.setLayout(new BorderLayout(0, 0));
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
-		
+
 		//LEFT PANEL
 		JPanel panelLeft = new JPanel();
 		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
@@ -123,77 +117,85 @@ public class VentanaArtistas extends JFrame {
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelRight.add(btnPerfil);
 		
-		//Center Panel
+		
 		JPanel panelCentro = new JPanel();
-		panelCentro.setBorder(new EmptyBorder(0, 50, 0, 50));
-		panelCentro.setBackground(new Color(240, 240, 240));
+		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelCentro.setBackground(new Color(240, 255, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 		panelCentro.setLayout(new BorderLayout(0, 0));
-		
-		JPanel panelHeaderCenter = new JPanel();
-		panelHeaderCenter.setBorder(new EmptyBorder(0, 0, 0, 0));
-		panelHeaderCenter.setOpaque(false);
-		panelHeaderCenter.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
-		panelCentro.add(panelHeaderCenter, BorderLayout.NORTH);
-		
-		JLabel lblTutuloArtistas = new JLabel("Lista de artistas (número de reproducciones)");
-		lblTutuloArtistas.setFont(new Font("Arial", Font.BOLD, 15));
-		lblTutuloArtistas.setForeground(new Color(0, 100, 0));
-		panelHeaderCenter.add(lblTutuloArtistas);
-		
-		JPanel PanelFooterCenter = new JPanel();
-		PanelFooterCenter.setBorder(new EmptyBorder(0, 0, 0, 0));
-		PanelFooterCenter.setOpaque(false);
-		panelCentro.add(PanelFooterCenter, BorderLayout.SOUTH);
-		
-		JLabel lblInformacion = new JLabel("Haz clic en un artista para ver sus álbumes e información");
-		lblInformacion.setForeground(new Color(0, 100, 0));
-		lblInformacion.setFont(new Font("Arial", Font.BOLD, 15));
-		PanelFooterCenter.add(lblInformacion);
-		
-		JList<String> list = new JList<String>();
-		list.setFont(new Font("Arial", Font.BOLD, 14));
-		list.setForeground(new Color(46, 100, 46));
-		list.setFixedCellHeight(35);
-		list.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-		list.setModel(new AbstractListModel<String>() {
-			/**
-			 * 
-			 */
-			private static final long serialVersionUID = 1L;
-			String[] values = new String[] {
-				"Bulego (234.457 reproducciones)",
-				"Zea Mays (884.652 reproducciones)",
-				"AIA (345.804 reproducciones)",
-				"Janus Lester (678.912 reproducciones)",
-				"En Tol Sarmiento (123.456 reproducciones)",
-				"Berri Txarrak (456.980 reproducciones)",
-				"ETS (765.120 reproducciones)",
-				"Izaro (321.456 reproducciones)",
-				"Artist 9 (120.000 reproducciones)",
-				"Artist 10 (98.000 reproducciones)",
-				"Artist 11 (75.000 reproducciones)",
-				"Artist 12 (50.000 reproducciones)"
-			};
+		JPanel panelCards = new JPanel();
+		panelCards.setBackground(new Color(240, 240, 240));
+		panelCentro.add(panelCards, BorderLayout.CENTER);
+		panelCards.setLayout(new GridLayout(3, 1, 20, 20));
+		panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
 
-			public int getSize() {
-				return values.length;
-			}
+		// Music
+		JPanel panelMusica = new JPanel();
+		panelMusica.setBackground(new Color(245, 255, 250));
+		panelCards.add(panelMusica);
+		panelMusica.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelMusica.setLayout(new BorderLayout(0, 0));
 
-			public String getElementAt(int index) {
-				return values[index];
-			}
-		});
+		JLabel lbliconMusic = new JLabel("");
+		lbliconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		panelMusica.add(lbliconMusic, BorderLayout.WEST);
 
-		JScrollPane scrollPane = new JScrollPane(list);
-		scrollPane.setBorder(new LineBorder(new Color(0, 100, 0)));
-		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		JLabel lblTextMusic = new JLabel("Descubrir música");
+		lblTextMusic.setBackground(new Color(240, 255, 240));
+		lblTextMusic.setForeground(new Color(51, 153, 102));
+		lblTextMusic.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		panelMusica.add(lblTextMusic, BorderLayout.CENTER);
 
-		panelCentro.add(scrollPane, BorderLayout.CENTER);
+		JLabel lblarrow1 = new JLabel(">");
+		lblarrow1.setForeground(new Color(51, 153, 51));
+		lblarrow1.setFont(new Font("Arial", Font.BOLD, 18));
+		panelMusica.add(lblarrow1, BorderLayout.EAST);
 
-		
+		// Podcast
+		JPanel panelPodcast = new JPanel();
+		panelPodcast.setBackground(new Color(245, 255, 250));
+		panelPodcast.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelCards.add(panelPodcast);
+		panelPodcast.setLayout(new BorderLayout(0, 0));
+
+		JLabel lblIconPodcast = new JLabel("");
+		lblIconPodcast.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconoPodcast.png")));
+		panelPodcast.add(lblIconPodcast, BorderLayout.WEST);
+
+		JLabel lblTextPoscast = new JLabel("Descubrir podcast");
+		lblTextPoscast.setForeground(new Color(51, 153, 102));
+		lblTextPoscast.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextPoscast.setHorizontalAlignment(SwingConstants.CENTER);
+		panelPodcast.add(lblTextPoscast, BorderLayout.CENTER);
+
+		JLabel lblarrow2 = new JLabel(">");
+		lblarrow2.setForeground(new Color(51, 153, 51));
+		lblarrow2.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPodcast.add(lblarrow2, BorderLayout.EAST);
+
+		// Playlist
+		JPanel panelPlaylist = new JPanel();
+		panelPlaylist.setBackground(new Color(245, 255, 250));
+		panelPlaylist.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelCards.add(panelPlaylist);
+		panelPlaylist.setLayout(new BorderLayout(0, 0));
+
+		JLabel lblIconePlaylist = new JLabel();
+		lblIconePlaylist.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconoPlaylist.png")));
+		panelPlaylist.add(lblIconePlaylist, BorderLayout.WEST);
+
+		JLabel lblTextPlaylist = new JLabel("Mis Playlist");
+		lblTextPlaylist.setForeground(new Color(51, 153, 102));
+		lblTextPlaylist.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextPlaylist.setHorizontalAlignment(SwingConstants.CENTER);
+		panelPlaylist.add(lblTextPlaylist, BorderLayout.CENTER);
+
+		JLabel lblarrow3 = new JLabel(">");
+		lblarrow3.setForeground(new Color(51, 153, 51));
+		lblarrow3.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPlaylist.add(lblarrow3, BorderLayout.EAST);
 
 	}
 
