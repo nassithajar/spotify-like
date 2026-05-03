@@ -2,6 +2,8 @@ package Vista;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.FlowLayout;
@@ -9,6 +11,7 @@ import java.awt.Font;
 import java.awt.Toolkit;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -16,6 +19,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.BoxLayout;
+import java.awt.GridLayout;
+import javax.swing.border.LineBorder;
+import javax.swing.JTextArea;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class VentanaReproducción extends JFrame {
 
@@ -45,9 +54,9 @@ public class VentanaReproducción extends JFrame {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
-		setTitle("Ventana Artista");
+		setTitle("Ventana Reproduccion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 801, 748);
+		setBounds(100, 100, 842, 807);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -115,6 +124,186 @@ public class VentanaReproducción extends JFrame {
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelRight.add(btnPerfil);
+		
+		JPanel panelCentro = new JPanel();
+		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
+		contentPane.add(panelCentro, BorderLayout.CENTER);
+		panelCentro.setLayout(new BorderLayout(0, 0));
+		
+		JPanel panelHeaderCenter = new JPanel();
+		panelHeaderCenter.setLayout(new GridLayout(1, 2, 5, 5));
+		panelHeaderCenter.setBorder(new EmptyBorder(10, 20, 10, 20));
+		
+		panelCentro.add(panelHeaderCenter, BorderLayout.NORTH);
+		
+		JLabel lblFichero = new JLabel("Exportar a Fichero");
+		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		lblFichero.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/exportar.png")));
+		lblFichero.setHorizontalAlignment(SwingConstants.LEFT);
+		lblFichero.setFont(new Font("Arial", Font.BOLD, 15));
+		lblFichero.setForeground(new Color(0, 100, 0));
+		panelHeaderCenter.add(lblFichero);
+		
+		
+		JLabel lblAñadir = new JLabel("Añadir a playlist");
+		lblAñadir.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		lblAñadir.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/añadir.png")));
+		lblAñadir.setVerticalAlignment(SwingConstants.TOP);
+		lblAñadir.setFont(new Font("Arial", Font.BOLD, 15));
+		lblAñadir.setForeground(new Color(0, 100, 0));
+		lblAñadir.setHorizontalAlignment(SwingConstants.RIGHT);
+		panelHeaderCenter.add(lblAñadir);
+		
+		JPanel panelCardsCenter = new JPanel();
+		panelCardsCenter.setBorder(new EmptyBorder(20, 20, 20, 20));
+		panelCentro.add(panelCardsCenter, BorderLayout.CENTER);
+		panelCardsCenter.setLayout(new BoxLayout(panelCardsCenter, BoxLayout.Y_AXIS));
+		
+		JPanel panelImage = new JPanel();
+		panelImage.setBorder(new LineBorder(new Color(0, 128, 0)));
+		panelImage.setBackground(new Color(240, 240, 240));
+		panelImage.setPreferredSize(new Dimension(500, 300));
+		panelImage.setMaximumSize(new Dimension(500, 300));
+		panelImage.setAlignmentX(Component.CENTER_ALIGNMENT);
+		panelCardsCenter.add(panelImage);
+		
+		JLabel lblImage = new JLabel("");
+		lblImage.setPreferredSize(new Dimension(500, 300));
+		lblImage.setMaximumSize(new Dimension(500, 300));
+		panelImage.add(lblImage);
+
+		// SPACE 
+		
+		panelCardsCenter.add(Box.createVerticalStrut(20));
+
+		JPanel panelPlay = new JPanel();
+		panelPlay.setBorder(new EmptyBorder(10, 10, 10, 10));
+		panelPlay.setBackground(new Color(240,240,240));
+		panelPlay.setPreferredSize(new Dimension(800, 70));
+		panelPlay.setMaximumSize(new Dimension(2147483647, 70));
+		panelPlay.setAlignmentX(Component.CENTER_ALIGNMENT);
+		panelCardsCenter.add(panelPlay);
+		panelPlay.setLayout(new BoxLayout(panelPlay, BoxLayout.X_AXIS));
+		
+		JPanel panelAnterior = new JPanel();
+		panelAnterior.setBorder(new LineBorder(new Color(0, 128, 0)));
+		panelAnterior.setBackground(new Color(240,240,240));
+		panelAnterior.setAlignmentX(Component.LEFT_ALIGNMENT);
+		panelAnterior.setPreferredSize(new Dimension(200, 40));
+		panelAnterior.setMaximumSize(new Dimension(200, 40));
+		panelAnterior.setLayout(new BorderLayout(0, 0));
+		panelPlay.add(panelAnterior);
+		
+		
+		JLabel lblAnterior = new JLabel("            Anterior");
+		lblAnterior.setHorizontalAlignment(SwingConstants.CENTER);
+		lblAnterior.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		lblAnterior.setOpaque(true);
+		lblAnterior.setBackground(new Color(240, 240, 240)); 
+		lblAnterior.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/anterior.png")));
+		lblAnterior.setFont(new Font("Arial", Font.BOLD, 15));
+		lblAnterior.setForeground(new Color(0, 100, 0));
+		lblAnterior.addMouseListener(new MouseAdapter() {
+		    @Override
+		    public void mouseEntered(MouseEvent e) {
+		        lblAnterior.setBackground(new Color(153, 204, 153));
+		    }
+		    
+		    @Override
+		    public void mouseExited(MouseEvent e) {
+		        lblAnterior.setBackground(new Color(240, 240, 240));
+		    }
+		});
+		panelAnterior.add(lblAnterior,BorderLayout.CENTER);
+		
+		
+		panelPlay.add(Box.createHorizontalGlue());
+		
+		JPanel panelPlayCenter = new JPanel();
+		panelPlayCenter.setBorder(new LineBorder(new Color(0, 128, 0)));
+		panelPlayCenter.setBackground(new Color(240,240,240));
+		panelPlayCenter.setAlignmentX(Component.CENTER_ALIGNMENT);
+		panelPlayCenter.setPreferredSize(new Dimension(200, 40));
+		panelPlayCenter.setMaximumSize(new Dimension(200, 40));
+		panelPlay.add(panelPlayCenter);
+		panelPlayCenter.setLayout(new GridLayout(0, 1, 0, 0));
+		
+		JLabel lblPlay = new JLabel("Play");
+		lblPlay.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		lblPlay.setOpaque(true);
+		lblPlay.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				lblPlay.setBackground(new Color(153, 204, 153));
+		    }
+		    
+		    @Override
+		    public void mouseExited(MouseEvent e) {
+		    	lblPlay.setBackground(new Color(240, 240, 240));
+		    }
+			
+		});
+		lblPlay.setVerticalAlignment(SwingConstants.TOP);
+		lblPlay.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/play.png")));
+		lblPlay.setHorizontalAlignment(SwingConstants.CENTER);
+	
+		lblPlay.setFont(new Font("Arial", Font.BOLD, 15));
+		lblPlay.setForeground(new Color(0, 100, 0));
+		panelPlayCenter.add(lblPlay);
+		
+		panelPlay.add(Box.createHorizontalGlue());
+		
+		JPanel panelSiguiente = new JPanel();
+		panelSiguiente.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				panelSiguiente.setBackground(new Color(153, 204, 153));
+		    }
+		    
+		    @Override
+		    public void mouseExited(MouseEvent e) {
+		    	panelSiguiente.setBackground(new Color(240, 240, 240));
+		    }
+			
+		});
+		panelSiguiente.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		panelSiguiente.setOpaque(true);
+		panelSiguiente.setBorder(new LineBorder(new Color(0, 100, 0)));
+		panelSiguiente.setBackground(new Color(240,240,240));
+		panelSiguiente.setAlignmentX(Component.RIGHT_ALIGNMENT);
+		panelSiguiente.setPreferredSize(new Dimension(200, 40));
+		panelSiguiente.setMaximumSize(new Dimension(200, 40));
+		panelPlay.add(panelSiguiente);
+		panelSiguiente.setLayout(new GridLayout(0, 2, 0, 0));
+		
+		JLabel lblSiguiente = new JLabel("Siguiente");
+		lblSiguiente.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblSiguiente.setFont(new Font("Arial", Font.BOLD, 15));
+		lblSiguiente.setForeground(new Color(0, 100, 0));
+		panelSiguiente.add(lblSiguiente);
+		
+		JLabel lblSimbolo = new JLabel("");
+		lblSimbolo.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblSimbolo.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/siguiente.png")));
+		panelSiguiente.add(lblSimbolo);
+		
+		panelCardsCenter.add(Box.createVerticalStrut(20));
+		
+		JPanel panelInformacion = new JPanel();
+		panelInformacion.setBorder(new LineBorder(new Color(0, 128, 0)));
+		panelInformacion.setAlignmentX(Component.CENTER_ALIGNMENT);
+		panelCardsCenter.add(panelInformacion);
+		panelInformacion.setLayout(new GridLayout(0, 1, 0, 0));
+		
+		JTextArea textAreaInformacion = new JTextArea();
+		textAreaInformacion.setRows(5);
+		textAreaInformacion.setEditable(false);
+		textAreaInformacion.setText("INFORMACION"
+				+ " \nCancion:"
+				+ " \nAlbum:"
+				+ " \nArtista:"
+				+ " \nDuracion:");
+		panelInformacion.add(textAreaInformacion);
 	}
 
 }
