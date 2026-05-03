@@ -25,12 +25,17 @@ import javax.swing.border.LineBorder;
 import javax.swing.JTextArea;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Timer;
 
 public class VentanaReproducción extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
+	private boolean reproduciendo = false;
+	private int segundosActuales = 0;
+	private int duracionTotal = 234; // 3:54
+	private Timer timer;
+	private JLabel lblContador;
 	/**
 	 * Launch the application.
 	 */
@@ -232,6 +237,7 @@ public class VentanaReproducción extends JFrame {
 		lblPlay.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblPlay.setOpaque(true);
 		lblPlay.addMouseListener(new MouseAdapter() {
+			
 			@Override
 			public void mouseEntered(MouseEvent e) {
 				lblPlay.setBackground(new Color(153, 204, 153));
