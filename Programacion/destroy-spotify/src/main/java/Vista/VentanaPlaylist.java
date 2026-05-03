@@ -1,140 +1,178 @@
-package Vista;
+package Vista.ClienteVentanas;
 
-import java.awt.EventQueue;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+
 import java.awt.*;
-import java.awt.Toolkit;
 
 /**
  * Ventana de una Playlist concreta.
- * Muestra las canciones. Click en cancion -> VentanaReproduccion.
+ * Muestra las canciones. Click en cancion nos lleva a VentanaReproduccion.
  * Se puede borrar la cancion con el boton Borrar de cada fila.
  */
 public class VentanaPlaylist extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
-    private JButton btnAtras;
-    private JButton btnPerfil;
-    private JPanel panelCanciones;
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
 
-    public static void main(String[] args) {
-        EventQueue.invokeLater(() -> {
-            try {
-                VentanaPlaylist frame = new VentanaPlaylist();
-                frame.setVisible(true);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-    }
+	public static void main(String[] args) {
+		EventQueue.invokeLater(() -> {
+			try {
+				VentanaPlaylist frame = new VentanaPlaylist();
+				frame.setVisible(true);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		});
+	}
 
-    public VentanaPlaylist() {
-        setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaPlaylist.class.getResource("/images/icones/iconoMusic.png")));
-        setTitle("Música Euskera");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 650, 530);
+	public VentanaPlaylist() {
+		setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(
+				VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("VentanaPlaylist");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 612, 579);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        setContentPane(contentPane);
-        contentPane.setLayout(new BorderLayout(0, 0));
+// CABESERA -------------------------------------
+		JPanel panelHeader = new JPanel();
+		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelHeader.setBackground(new Color(46, 139, 87));
+		panelHeader.setPreferredSize(new Dimension(0, 70));
+		contentPane.add(panelHeader, BorderLayout.NORTH);
+		panelHeader.setLayout(new BorderLayout(0, 0));
 
-        // HEADER
-        JPanel panelHeader = new JPanel();
-        panelHeader.setBackground(new Color(46, 139, 87));
-        panelHeader.setPreferredSize(new Dimension(0, 70));
-        panelHeader.setLayout(new BorderLayout(0, 0));
-        contentPane.add(panelHeader, BorderLayout.NORTH);
+		JLabel LabelTitulo = new JLabel("MUSICA EUSKERA");
+		LabelTitulo.setForeground(new Color(240, 248, 255));
+		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		LabelTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(LabelTitulo);
 
-        btnAtras = new JButton("Atrás");
-        btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
-        btnAtras.setForeground(new Color(51, 153, 0));
-        btnAtras.setIcon(new ImageIcon(VentanaPlaylist.class.getResource("/images/icones/iconAtras (1).png")));
-        btnAtras.setPreferredSize(new Dimension(135, 35));
-        JPanel panelHeaderLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 17));
-        panelHeaderLeft.setOpaque(false);
-        panelHeaderLeft.add(btnAtras);
-        panelHeader.add(panelHeaderLeft, BorderLayout.WEST);
+		JLabel LabeliconMusic = new JLabel("");
+		LabeliconMusic.setIcon(new ImageIcon(
+				VentanaMenu.class.getResource("/images/icones/music.png")));
+		LabeliconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-        JLabel lblTitulo = new JLabel("Música Euskera");
-        lblTitulo.setForeground(new Color(240, 248, 255));
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        panelHeader.add(lblTitulo, BorderLayout.CENTER);
+		JLabel LabeliconUser = new JLabel("Hajar");
+		LabeliconUser.setIcon(new ImageIcon(
+				VentanaMenu.class.getResource("/images/icones/profil.png")));
+		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
+		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(LabeliconUser, BorderLayout.EAST);
 
-        btnPerfil = new JButton("Perfil");
-        btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
-        btnPerfil.setForeground(new Color(51, 153, 0));
-        btnPerfil.setIcon(new ImageIcon(VentanaPlaylist.class.getResource("/images/icones/profil.png")));
-        btnPerfil.setPreferredSize(new Dimension(100, 35));
-        JPanel panelHeaderRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 17));
-        panelHeaderRight.setOpaque(false);
-        panelHeaderRight.add(btnPerfil);
-        panelHeader.add(panelHeaderRight, BorderLayout.EAST);
+//  FOOTER ----------------------------------------------------
+		JPanel panelFooter = new JPanel();
+		panelFooter.setBackground(new Color(153, 204, 153));
+		panelFooter.setPreferredSize(new Dimension(0, 70));
+		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+		panelFooter.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-        // CENTRO - lista de canciones con botón borrar en cada fila
-        JPanel panelCentro = new JPanel(new BorderLayout());
-        panelCentro.setBackground(new Color(169, 169, 169));
-        panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        contentPane.add(panelCentro, BorderLayout.CENTER);
+		// Atras
+		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelLeft.setOpaque(false);
+		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
+		panelFooter.add(panelLeft, BorderLayout.WEST);
 
-        panelCanciones = new JPanel();
-        panelCanciones.setLayout(new BoxLayout(panelCanciones, BoxLayout.Y_AXIS));
-        panelCanciones.setBackground(Color.WHITE);
+		JButton btnAtras = new JButton("Atras");
+		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
+		btnAtras.setForeground(new Color(51, 153, 0));
+		btnAtras.setIcon(new ImageIcon(
+				VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
+		btnAtras.setPreferredSize(new Dimension(135, 35));
+		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
+		panelLeft.add(btnAtras);
 
-        String[] canciones = {
-            "DAP DAP - Janus Lester - 198.828 - 2:54",
-            "Gizon polita - ETS - 150.231 - 3:18",
-            "Euskal herriko maitasuna - Zetak - 250.104 - 4:02",
-            "Hau da bulego - Bulego - 189.567 - 3:45",
-            "Izarren hautsa - ETS - 176.895 - 3:10",
-            "Zeruan - Zetak - 210.321 - 3:55"
-        };
+		// Perfil
+		JPanel panelRight = new JPanel();
+		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelRight.setOpaque(false);
+		panelFooter.add(panelRight, BorderLayout.EAST);
+		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
-        for (String cancion : canciones) {
-            JPanel fila = crearFilaCancion(cancion);
-            panelCanciones.add(fila);
-            panelCanciones.add(new JSeparator());
-        }
+		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
+		btnPerfil.setForeground(new Color(51, 153, 0));
+		btnPerfil.setIcon(new ImageIcon(
+				VentanaMenu.class.getResource("/images/icones/profil.png")));
+		btnPerfil.setPreferredSize(new Dimension(135, 35));
+		panelRight.add(btnPerfil);
 
-        JScrollPane scroll = new JScrollPane(panelCanciones);
-        scroll.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
-        panelCentro.add(scroll, BorderLayout.CENTER);
+//  CENTRO ---------------------------------------------
+		JPanel panelCentro = new JPanel();
+		panelCentro.setBorder(new EmptyBorder(0, 50, 0, 50));
+		panelCentro.setBackground(new Color(240, 240, 240));
+		contentPane.add(panelCentro, BorderLayout.CENTER);
+		panelCentro.setLayout(new BorderLayout(0, 0));
 
-        // FOOTER
-        JPanel panelFooter = new JPanel();
-        panelFooter.setBackground(new Color(153, 204, 153));
-        panelFooter.setPreferredSize(new Dimension(0, 50));
-        panelFooter.setLayout(new FlowLayout(FlowLayout.CENTER));
-        JLabel lblHint = new JLabel("Haz clic en una canción para reproducirla · El botón + borra la canción");
-        lblHint.setFont(new Font("Arial", Font.ITALIC, 11));
-        lblHint.setForeground(new Color(51, 102, 0));
-        panelFooter.add(lblHint);
-        contentPane.add(panelFooter, BorderLayout.SOUTH);
-    }
+	
+		JPanel panelCanciones = new JPanel();
+		panelCanciones.setLayout(new BoxLayout(panelCanciones, BoxLayout.Y_AXIS));
+		panelCanciones.setBackground(Color.WHITE);
 
-    /**
-     * Crea una fila con el nombre de la cancion y un boton para borrarla.
-     */
-    private JPanel crearFilaCancion(String nombreCancion) {
-        JPanel fila = new JPanel(new BorderLayout(5, 0));
-        fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
-        fila.setBackground(Color.WHITE);
-        fila.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
+		
+		String[] cancionesEjemplo = {
+				"Cancion 1",
+				"Cancion 2",
+				"Cancion 3",
+				"Cancion 4",
+				"Cancion 5",
+				"Cancion 6",
+				"Cancion 7",
+				"Cancion 8",
+				"Cancion 9",
+				"Cancion 10"
+		};
 
-        JLabel lblCancion = new JLabel(nombreCancion);
-        lblCancion.setFont(new Font("Arial", Font.PLAIN, 12));
-        fila.add(lblCancion, BorderLayout.CENTER);
+		for (String nombre : cancionesEjemplo) {
+			panelCanciones.add(crearFilaCancion(nombre));
+			panelCanciones.add(Box.createVerticalStrut(2));
+		}
 
-        JButton btnBorrar = new JButton("+");
-        btnBorrar.setFont(new Font("Arial", Font.BOLD, 12));
-        btnBorrar.setForeground(new Color(51, 153, 0));
-        btnBorrar.setPreferredSize(new Dimension(35, 25));
-        btnBorrar.setToolTipText("Borrar");
-        fila.add(btnBorrar, BorderLayout.EAST);
+		JScrollPane scrollPane = new JScrollPane(panelCanciones);
+		scrollPane.setBorder(new LineBorder(new Color(0, 100, 0)));
+		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scrollPane.getVerticalScrollBar().setUnitIncrement(16);
 
-        return fila;
-    }
+		panelCentro.add(scrollPane, BorderLayout.CENTER);
+	}
+
+	/**
+	 * Crea una fila con: nombre de la cancion + boton Borrar.
+	 */
+	private JPanel crearFilaCancion(String nombreCancion) {
+		JPanel fila = new JPanel(new BorderLayout(10, 0));
+		fila.setBackground(Color.WHITE);
+		fila.setBorder(BorderFactory.createCompoundBorder(
+				new LineBorder(new Color(220, 220, 220)),
+				new EmptyBorder(8, 12, 8, 12)));
+		fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+
+		JLabel lblCancion = new JLabel(nombreCancion);
+		lblCancion.setFont(new Font("Arial", Font.BOLD, 14));
+		lblCancion.setForeground(new Color(46, 100, 46));
+		lblCancion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		fila.add(lblCancion, BorderLayout.CENTER);
+
+		JButton btnBorrar = new JButton("Borrar");
+		btnBorrar.setFont(new Font("Arial", Font.BOLD, 11));
+		btnBorrar.setForeground(Color.WHITE);
+		btnBorrar.setBackground(Color.RED);
+		btnBorrar.setFocusPainted(false);
+		btnBorrar.setPreferredSize(new Dimension(90, 30));
+		fila.add(btnBorrar, BorderLayout.EAST);
+
+		return fila;
+	}
 }
