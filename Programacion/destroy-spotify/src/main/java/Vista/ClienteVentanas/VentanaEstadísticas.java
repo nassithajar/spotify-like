@@ -31,6 +31,7 @@ public class VentanaEstadísticas extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private DefaultTableModel modelo;
 
 	/**
 	 * Launch the application.
@@ -39,7 +40,7 @@ public class VentanaEstadísticas extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					VentanaEstadísticas frame = new VentanaEstadísticas();
+					VentanaEstadísticas frame = new VentanaEstadísticas("Top Escuchados");
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -51,20 +52,21 @@ public class VentanaEstadísticas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public VentanaEstadísticas() {
+	public VentanaEstadísticas(String tipo) {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Estadísticas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(960, 800);   
-		setResizable(false);      
-		setLocationRelativeTo(null); 
+		setSize(960, 800);
+		setResizable(false);
+		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
-		
+
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
@@ -73,6 +75,7 @@ public class VentanaEstadísticas extends JFrame {
 		panelHeader.setLayout(new BorderLayout(0, 0));
 
 		JLabel LabelTitulo = new JLabel("ESTADISTICAS");
+		LabelTitulo.setText(tipo.toUpperCase());
 		LabelTitulo.setForeground(new Color(240, 248, 255));
 		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
 		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -97,8 +100,8 @@ public class VentanaEstadísticas extends JFrame {
 		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
 		panelFooter.setLayout(new BorderLayout(0, 0));
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
-		
-		//LEFT PANEL
+
+		// LEFT PANEL
 		JPanel panelLeft = new JPanel();
 		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
@@ -112,15 +115,14 @@ public class VentanaEstadísticas extends JFrame {
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
-		
-		//RIGHT PANEL
+
+		// RIGHT PANEL
 		JPanel panelRight = new JPanel();
 		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelRight.setOpaque(false);
 		panelFooter.add(panelRight, BorderLayout.EAST);
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		
-		
+
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
@@ -142,28 +144,28 @@ public class VentanaEstadísticas extends JFrame {
 		lblFiltrar.setFont(new Font("Arial", Font.BOLD, 15));
 		lblFiltrar.setForeground(new Color(0, 100, 0));
 		panelFiltros.add(lblFiltrar);
-		
+
 		JLabel lblSemana = new JLabel("Semana:");
 		lblSemana.setFont(new Font("Arial", Font.BOLD, 15));
 		lblSemana.setForeground(new Color(0, 100, 0));
 		panelFiltros.add(lblSemana);
-		
+
 		JComboBox<String> comboSemana = new JComboBox<>();
 		comboSemana.setFont(new Font("Arial", Font.BOLD, 10));
 		comboSemana.setForeground(new Color(0, 100, 0));
-		comboSemana.setModel(new DefaultComboBoxModel<>(new String[] {"Todos", "Enero", "Febrero", "Marzo"}));
+		comboSemana.setModel(new DefaultComboBoxModel<>(new String[] { "Todos", "Enero", "Febrero", "Marzo" }));
 		comboSemana.setPreferredSize(new Dimension(110, 30));
 		panelFiltros.add(comboSemana);
-		
+
 		JLabel lblMes = new JLabel("Mes:");
 		lblMes.setFont(new Font("Arial", Font.BOLD, 15));
 		lblMes.setForeground(new Color(0, 100, 0));
 		panelFiltros.add(lblMes);
-		
+
 		JComboBox<String> comboMes = new JComboBox<>();
 		comboMes.setFont(new Font("Arial", Font.BOLD, 10));
 		comboMes.setForeground(new Color(0, 100, 0));
-		comboMes.setModel(new DefaultComboBoxModel<>(new String[] {"Todos", "Enero", "Febrero", "Marzo"}));
+		comboMes.setModel(new DefaultComboBoxModel<>(new String[] { "Todos", "Enero", "Febrero", "Marzo" }));
 		comboMes.setPreferredSize(new Dimension(110, 30));
 		panelFiltros.add(comboMes);
 
@@ -171,14 +173,14 @@ public class VentanaEstadísticas extends JFrame {
 		lblAnio.setFont(new Font("Arial", Font.BOLD, 15));
 		lblAnio.setForeground(new Color(0, 100, 0));
 		panelFiltros.add(lblAnio);
-		
+
 		JComboBox<String> comboAnio = new JComboBox<String>();
 		comboAnio.setFont(new Font("Arial", Font.BOLD, 10));
 		comboAnio.setForeground(new Color(0, 100, 0));
-		comboAnio.setModel(new DefaultComboBoxModel<>(new String[] {"Todos", "2023", "2023", "2023"}));
+		comboAnio.setModel(new DefaultComboBoxModel<>(new String[] { "Todos", "2023", "2023", "2023" }));
 		comboAnio.setPreferredSize(new Dimension(110, 30));
 		panelFiltros.add(comboAnio);
-		
+
 		JLabel lblExportar = new JLabel("Exportar a Fichero");
 		lblExportar.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/exportar.png")));
 		lblExportar.setFont(new Font("Arial", Font.BOLD, 15));
@@ -186,12 +188,12 @@ public class VentanaEstadísticas extends JFrame {
 		lblExportar.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelFiltros.add(Box.createHorizontalStrut(30));
 		panelFiltros.add(lblExportar);
-		
+
 		JPanel panelCardsCenter = new JPanel();
 		panelCardsCenter.setBorder(new EmptyBorder(20, 20, 20, 20));
 		panelCentro.add(panelCardsCenter, BorderLayout.CENTER);
 		panelCardsCenter.setLayout(new BoxLayout(panelCardsCenter, BoxLayout.Y_AXIS));
-		
+
 		JPanel panelTabla = new JPanel();
 		panelTabla.setBorder(new LineBorder(new Color(0, 128, 0)));
 		panelTabla.setBackground(new Color(240, 240, 240));
@@ -200,24 +202,16 @@ public class VentanaEstadísticas extends JFrame {
 		panelTabla.setAlignmentX(Component.CENTER_ALIGNMENT);
 		panelTabla.setLayout(new BorderLayout(0, 0));
 		panelCardsCenter.add(panelTabla);
-		
+
 		String[] columnas = { "Posicion", "Artista", "Cancion", "Reproducciones" };
 
-		DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
-			private static final long serialVersionUID = 1L;
-
+		modelo = new DefaultTableModel(columnas, 0) {
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
 			}
 		};
-
-		JTable tabla = new JTable(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-			}
-		));
+		JTable tabla = new JTable(modelo);
 		tabla.setRowHeight(30);
 		tabla.setFont(new Font("Arial", Font.PLAIN, 14));
 		tabla.setForeground(Color.BLACK);
@@ -236,10 +230,31 @@ public class VentanaEstadísticas extends JFrame {
 		scrollPane.getViewport().setBackground(Color.WHITE);
 		panelTabla.add(scrollPane, BorderLayout.CENTER);
 		
-		
+		cargarDatos(tipo);
 
-		
-		
+	}
+
+	private void cargarDatos(String tipo) {
+
+	    modelo.setRowCount(0);  
+
+	    if (tipo.equals("Top Escuchados")) {
+	        modelo.addRow(new Object[]{"1", "Aitana", "Mon Amour", "250.366"});
+	        modelo.addRow(new Object[]{"2", "Quevedo", "Columbia", "198.452"});
+	    }
+
+	    else if (tipo.equals("Top Podcast")) {
+	        modelo.addRow(new Object[]{"1", "Podcast 1", "Episodio 1", "150.000"});
+	        modelo.addRow(new Object[]{"2", "Podcast 2", "Episodio 2", "120.000"});
+	    }
+
+	    else if (tipo.equals("Top Playlist")) {
+	        modelo.addRow(new Object[]{"1", "Chill Mix", "20 canciones", "80.000"});
+	    }
+
+	    else if (tipo.equals("Top Gestores")) {
+	        modelo.addRow(new Object[]{"1", "Admin", "-", "999"});
+	    }
 	}
 
 }
