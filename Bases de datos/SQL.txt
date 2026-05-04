@@ -675,9 +675,11 @@ END //
 
 DELIMITER ;
 
--- =====================
+
+
+-- ==========================================================================
 -- INSERTS DE PRUEBA
--- =====================
+-- ==========================================================================
 
 INSERT INTO usuario 
 (nombre, apellido, idioma, username, password, fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
@@ -782,3 +784,798 @@ SET DEFAULT ROLE rol_empleado TO 'empleado_spotify'@'localhost';
 SET DEFAULT ROLE rol_cliente TO 'cliente_spotify'@'localhost';
 
 FLUSH PRIVILEGES;
+
+
+-------------------------------------------------------------------------
+------------------------------------------------------------------------
+-- =====================================================
+-- DATOS DE EJEMPLO MÚLTIPLES PARA PROBAR TODAS LAS FUNCIONALIDADES
+-- =====================================================
+
+USE spotify_reto3;
+
+-- =====================================================
+-- 1. LIMPIAR DATOS ANTERIORES (opcional)
+-- =====================================================
+
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE reproduccion;
+TRUNCATE TABLE favoritos;
+TRUNCATE TABLE playlist_cancion;
+TRUNCATE TABLE playlist;
+TRUNCATE TABLE cancion_artista_invitado;
+TRUNCATE TABLE podcast;
+TRUNCATE TABLE cancion;
+TRUNCATE TABLE album;
+TRUNCATE TABLE audio;
+TRUNCATE TABLE artista;
+TRUNCATE TABLE usuario;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- =====================================================
+-- 2. USUARIOS (5 PREMIUM, 5 FREE, 2 ADMIN)
+-- =====================================================
+
+-- Usuarios PREMIUM (5) - Sin límites
+INSERT INTO usuario 
+(nombre, apellido, idioma, username, password, fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
+VALUES
+('Oier', 'Iturralde', 'Euskera', 'oier_premium', '123', '2000-01-01', CURDATE(), 'PREMIUM', DATE_ADD(CURDATE(), INTERVAL 1 YEAR)),
+('Ane', 'Garcia', 'Castellano', 'ane_premium', '124', '1995-05-10', CURDATE(), 'PREMIUM', DATE_ADD(CURDATE(), INTERVAL 6 MONTH)),
+('Mikel', 'Lopez', 'Castellano', 'mikel_premium', '125', '1998-03-15', CURDATE(), 'PREMIUM', DATE_ADD(CURDATE(), INTERVAL 2 YEAR)),
+('Nerea', 'Sanchez', 'Euskera', 'nerea_premium', '126', '1997-07-22', CURDATE(), 'PREMIUM', DATE_ADD(CURDATE(), INTERVAL 3 MONTH)),
+('Iker', 'Fernandez', 'Castellano', 'iker_premium', '127', '1999-12-01', CURDATE(), 'PREMIUM', DATE_ADD(CURDATE(), INTERVAL 1 YEAR));
+
+-- Usuarios FREE (5) - Límite 3 playlists y 3 canciones por playlist
+INSERT INTO usuario 
+(nombre, apellido, idioma, username, password, fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
+VALUES
+('Jon', 'Gomez', 'Castellano', 'jon_free', '128', '2002-07-20', CURDATE(), 'FREE', NULL),
+('Maider', 'Aguirre', 'Euskera', 'maider_free', '129', '2003-11-30', CURDATE(), 'FREE', NULL),
+('Ander', 'Martinez', 'Castellano', 'ander_free', '1234', '2001-09-25', CURDATE(), 'FREE', NULL),
+('Leire', 'Fernandez', 'Euskera', 'leire_free', '1210', '2004-01-05', CURDATE(), 'FREE', NULL),
+('Unai', 'Rodriguez', 'Castellano', 'unai_free', '1211', '2002-04-18', CURDATE(), 'FREE', NULL);
+
+-- Usuarios ADMIN (2)
+INSERT INTO usuario 
+(nombre, apellido, idioma, username, password, fecha_nacimiento, fecha_registro, tipo, fecha_renovacion_premium)
+VALUES
+('Admin', 'Sistema', 'Castellano', 'admin', 'admin123', '1990-01-01', CURDATE(), 'ADMIN', NULL),
+('Super', 'Admin', 'Castellano', 'superadmin', 'admin124', '1985-06-15', CURDATE(), 'ADMIN', NULL);
+
+-- =====================================================
+-- 3. ARTISTAS (MÚSICOS Y PODCASTERS) - 20 artistas
+-- =====================================================
+
+-- Músicos SOLISTAS (10)
+INSERT INTO artista
+(nombre, imagen, genero, descripcion, tipo, tipo_musico)
+VALUES
+('Quevedo', 'quevedo.jpg', 'Urbano', 'Cantante canario de música urbana', 'MUSICO', 'SOLISTA'),
+('Bad Bunny', 'badbunny.jpg', 'Reggaeton', 'Cantante puertorriqueño', 'MUSICO', 'SOLISTA'),
+('ROSALÍA', 'rosalia.jpg', 'Pop Flamenco', 'Cantante española', 'MUSICO', 'SOLISTA'),
+('Aitana', 'aitana.jpg', 'Pop', 'Cantante española', 'MUSICO', 'SOLISTA'),
+('C. Tangana', 'tangana.jpg', 'Urbano', 'Cantante y rapero español', 'MUSICO', 'SOLISTA'),
+('Dua Lipa', 'dualipa.jpg', 'Pop', 'Cantante británica', 'MUSICO', 'SOLISTA'),
+('Billie Eilish', 'billie.jpg', 'Alternative', 'Cantante estadounidense', 'MUSICO', 'SOLISTA'),
+('Harry Styles', 'harry.jpg', 'Pop', 'Cantante británico', 'MUSICO', 'SOLISTA'),
+('Taylor Swift', 'taylor.jpg', 'Pop', 'Cantante estadounidense', 'MUSICO', 'SOLISTA'),
+('Ed Sheeran', 'ed.jpg', 'Pop', 'Cantante británico', 'MUSICO', 'SOLISTA');
+
+-- Músicos GRUPOS (5)
+INSERT INTO artista
+(nombre, imagen, genero, descripcion, tipo, tipo_musico)
+VALUES
+('Berri Txarrak', 'berri.jpg', 'Rock', 'Grupo vasco de rock', 'MUSICO', 'GRUPO'),
+('Vetusta Morla', 'vetusta.jpg', 'Rock', 'Grupo español de rock', 'MUSICO', 'GRUPO'),
+('Coldplay', 'coldplay.jpg', 'Rock/Pop', 'Banda británica', 'MUSICO', 'GRUPO'),
+('Imagine Dragons', 'imagine.jpg', 'Rock', 'Banda estadounidense', 'MUSICO', 'GRUPO'),
+('Mago de Oz', 'mago.jpg', 'Rock', 'Banda española', 'MUSICO', 'GRUPO');
+
+-- Podcasters (5)
+INSERT INTO artista
+(nombre, imagen, genero, descripcion, tipo, tipo_musico)
+VALUES
+('Tech Podcast', 'tech.jpg', 'Tecnología', 'Podcast sobre tecnología', 'PODCASTER', NULL),
+('Comedia Sin Filtro', 'comedia.jpg', 'Comedia', 'Podcast de humor', 'PODCASTER', NULL),
+('Historia Viva', 'historia.jpg', 'Historia', 'Podcast de historia', 'PODCASTER', NULL),
+('Cinephiles', 'cine.jpg', 'Cine', 'Podcast sobre cine', 'PODCASTER', NULL),
+('Deportes Extremos', 'deportes.jpg', 'Deportes', 'Podcast de deportes', 'PODCASTER', NULL);
+
+-- Artistas invitados (5)
+INSERT INTO artista
+(nombre, imagen, genero, descripcion, tipo, tipo_musico)
+VALUES
+('Nathy Peluso', 'nathy.jpg', 'Urbano', 'Cantante argentina', 'MUSICO', 'SOLISTA'),
+('Bizarrap', 'biza.jpg', 'Electrónica', 'Productor argentino', 'MUSICO', 'SOLISTA'),
+('Duki', 'duki.jpg', 'Trap', 'Cantante argentino', 'MUSICO', 'SOLISTA'),
+('Nicki Nicole', 'nicki.jpg', 'Urbano', 'Cantante argentina', 'MUSICO', 'SOLISTA'),
+('Morad', 'morad.jpg', 'Urbano', 'Cantante español', 'MUSICO', 'SOLISTA');
+
+-- =====================================================
+-- 4. ÁLBUMES (15 álbumes)
+-- =====================================================
+
+-- Quevedo (id_artista = 1)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Donde Quiero Estar', 'Urbano', 'Álbum debut', 2023, 'dqw.jpg', 1),
+('Quevedo Sin Filtro', 'Urbano', 'Segundo álbum', 2024, 'qsf.jpg', 1);
+
+-- Bad Bunny (id_artista = 2)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Un Verano Sin Ti', 'Reggaeton', 'Álbum exitoso', 2022, 'uvst.jpg', 2),
+('Nadie Sabe Lo Que Va a Pasar Mañana', 'Reggaeton', 'Álbum más reciente', 2023, 'nslqvpm.jpg', 2),
+('YHLQMDLG', 'Reggaeton', 'Álbum clásico', 2020, 'yhlqmdlg.jpg', 2);
+
+-- ROSALÍA (id_artista = 3)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Motomami', 'Pop Flamenco', 'Álbum innovador', 2022, 'motomami.jpg', 3),
+('El Mal Querer', 'Flamenco', 'Álbum conceptual', 2018, 'emq.jpg', 3);
+
+-- Aitana (id_artista = 4)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Alpha', 'Pop', 'Primer álbum', 2019, 'alpha.jpg', 4),
+('11 Razones', 'Pop', 'Segundo álbum', 2022, '11razones.jpg', 4);
+
+-- Berri Txarrak (id_artista = 11)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Libre', 'Rock', 'Álbum de rock vasco', 2020, 'libre.jpg', 11),
+('Haria', 'Rock', 'Álbum más reciente', 2023, 'haria.jpg', 11);
+
+-- Coldplay (id_artista = 13)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Music of the Spheres', 'Rock/Pop', 'Álbum 2021', 2021, 'motsp.jpg', 13),
+('A Head Full of Dreams', 'Rock/Pop', 'Álbum 2015', 2015, 'ahfod.jpg', 13);
+
+-- Imagine Dragons (id_artista = 14)
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('Mercury - Act 1', 'Rock', 'Álbum 2021', 2021, 'mercury.jpg', 14),
+('Evolve', 'Rock', 'Álbum 2017', 2017, 'evolve.jpg', 14);
+
+-- Todos los álbumes restantes
+INSERT INTO album (titulo, genero, descripcion, anio_publicacion, imagen_portada, id_artista) VALUES
+('El Madrileño', 'Urbano', 'Álbum de C. Tangana', 2021, 'madrileño.jpg', 5),
+('Future Nostalgia', 'Pop', 'Álbum de Dua Lipa', 2020, 'future.jpg', 6),
+('Happier Than Ever', 'Alternative', 'Álbum de Billie Eilish', 2021, 'happier.jpg', 7),
+('Harry''s House', 'Pop', 'Álbum de Harry Styles', 2022, 'harryhouse.jpg', 8),
+('Midnights', 'Pop', 'Álbum de Taylor Swift', 2022, 'midnights.jpg', 9),
+('Subtract', 'Pop', 'Álbum de Ed Sheeran', 2023, 'subtract.jpg', 10);
+
+-- =====================================================
+-- 5. CANCIONES (AUDIO tipo = 'CANCION') - 50 canciones
+-- =====================================================
+
+-- Quevedo - Donde Quiero Estar (id_album = 1)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Punto G', 186, 'puntog.jpg', 'CANCION'),
+('Playa del Inglés', 210, 'playa.jpg', 'CANCION'),
+('Columbia', 210, 'columbia.jpg', 'CANCION'),
+('Vista al Mar', 198, 'vista.jpg', 'CANCION'),
+('Quédate', 180, 'quedate.jpg', 'CANCION');
+
+-- Quevedo - Quevedo Sin Filtro (id_album = 2)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Luna Llena', 200, 'luna.jpg', 'CANCION'),
+('Sin Señal', 195, 'sin.jpg', 'CANCION'),
+('Domingo', 190, 'domingo.jpg', 'CANCION');
+
+-- Bad Bunny - Un Verano Sin Ti (id_album = 3)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Tití Me Preguntó', 240, 'titi.jpg', 'CANCION'),
+('Moscow Mule', 210, 'moscow.jpg', 'CANCION'),
+('Ojitos Lindos', 180, 'ojitos.jpg', 'CANCION'),
+('Efecto', 210, 'efecto.jpg', 'CANCION');
+
+-- Bad Bunny - Nadie Sabe... (id_album = 4)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Where She Goes', 210, 'where.jpg', 'CANCION'),
+('Monaco', 240, 'monaco.jpg', 'CANCION'),
+('Un Preview', 220, 'preview.jpg', 'CANCION');
+
+-- Bad Bunny - YHLQMDLG (id_album = 5)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Safaera', 240, 'safaera.jpg', 'CANCION'),
+('Yo Perreo Sola', 180, 'perreo.jpg', 'CANCION');
+
+-- ROSALÍA - Motomami (id_album = 6)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('SAOKO', 180, 'saoko.jpg', 'CANCION'),
+('Chicken Teriyaki', 180, 'chicken.jpg', 'CANCION'),
+('Bizcochito', 150, 'bizcochito.jpg', 'CANCION');
+
+-- ROSALÍA - El Mal Querer (id_album = 7)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Malamente', 150, 'malamente.jpg', 'CANCION'),
+('Pienso en tu Mirá', 180, 'pienso.jpg', 'CANCION'),
+('Di Mi Nombre', 170, 'dinombre.jpg', 'CANCION');
+
+-- Aitana - Alpha (id_album = 8)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Teléfono', 180, 'telefono.jpg', 'CANCION'),
+('Vas a Quedarte', 210, 'vas.jpg', 'CANCION');
+
+-- Aitana - 11 Razones (id_album = 9)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Formentera', 190, 'formentera.jpg', 'CANCION'),
+('11 Razones', 200, '11razonesc.jpg', 'CANCION');
+
+-- Berri Txarrak - Libre (id_album = 10)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Zertarako Amestu', 210, 'zertarako.jpg', 'CANCION'),
+('Euli baten hegaldiak', 240, 'euli.jpg', 'CANCION');
+
+-- Berri Txarrak - Haria (id_album = 11)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Ostadar koloreak', 200, 'ostadar.jpg', 'CANCION'),
+('Haria', 220, 'haria_cancion.jpg', 'CANCION');
+
+-- Coldplay - Music of the Spheres (id_album = 12)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('My Universe', 210, 'myuniverse.jpg', 'CANCION'),
+('Higher Power', 190, 'higher.jpg', 'CANCION'),
+('Let Somebody Go', 240, 'letsomebody.jpg', 'CANCION');
+
+-- Coldplay - A Head Full of Dreams (id_album = 13)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Hymn for the Weekend', 210, 'hymn.jpg', 'CANCION'),
+('Adventure of a Lifetime', 250, 'adventure.jpg', 'CANCION');
+
+-- Imagine Dragons - Mercury Act 1 (id_album = 14)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Enemy', 200, 'enemy.jpg', 'CANCION'),
+('Follow You', 180, 'follow.jpg', 'CANCION'),
+('Wrecked', 240, 'wrecked.jpg', 'CANCION');
+
+-- Imagine Dragons - Evolve (id_album = 15)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Believer', 210, 'believer.jpg', 'CANCION'),
+('Thunder', 180, 'thunder.jpg', 'CANCION');
+
+-- =====================================================
+-- 6. RELACIÓN CANCIÓN - ÁLBUM (todas las canciones)
+-- =====================================================
+
+-- Quevedo - Donde Quiero Estar (id_album = 1) → canciones 1-5
+INSERT INTO cancion VALUES (1, 1), (2, 1), (3, 1), (4, 1), (5, 1);
+-- Quevedo - Sin Filtro (id_album = 2) → canciones 6-8
+INSERT INTO cancion VALUES (6, 2), (7, 2), (8, 2);
+-- Bad Bunny - Un Verano Sin Ti (id_album = 3) → canciones 9-12
+INSERT INTO cancion VALUES (9, 3), (10, 3), (11, 3), (12, 3);
+-- Bad Bunny - Nadie Sabe... (id_album = 4) → canciones 13-15
+INSERT INTO cancion VALUES (13, 4), (14, 4), (15, 4);
+-- Bad Bunny - YHLQMDLG (id_album = 5) → canciones 16-17
+INSERT INTO cancion VALUES (16, 5), (17, 5);
+-- ROSALÍA - Motomami (id_album = 6) → canciones 18-20
+INSERT INTO cancion VALUES (18, 6), (19, 6), (20, 6);
+-- ROSALÍA - El Mal Querer (id_album = 7) → canciones 21-23
+INSERT INTO cancion VALUES (21, 7), (22, 7), (23, 7);
+-- Aitana - Alpha (id_album = 8) → canciones 24-25
+INSERT INTO cancion VALUES (24, 8), (25, 8);
+-- Aitana - 11 Razones (id_album = 9) → canciones 26-27
+INSERT INTO cancion VALUES (26, 9), (27, 9);
+-- Berri Txarrak - Libre (id_album = 10) → canciones 28-29
+INSERT INTO cancion VALUES (28, 10), (29, 10);
+-- Berri Txarrak - Haria (id_album = 11) → canciones 30-31
+INSERT INTO cancion VALUES (30, 11), (31, 11);
+-- Coldplay - Music of the Spheres (id_album = 12) → canciones 32-34
+INSERT INTO cancion VALUES (32, 12), (33, 12), (34, 12);
+-- Coldplay - A Head Full of Dreams (id_album = 13) → canciones 35-36
+INSERT INTO cancion VALUES (35, 13), (36, 13);
+-- Imagine Dragons - Mercury (id_album = 14) → canciones 37-39
+INSERT INTO cancion VALUES (37, 14), (38, 14), (39, 14);
+-- Imagine Dragons - Evolve (id_album = 15) → canciones 40-41
+INSERT INTO cancion VALUES (40, 15), (41, 15);
+
+-- =====================================================
+-- 7. ARTISTAS INVITADOS EN CANCIONES (muchas combinaciones)
+-- =====================================================
+
+-- Nathy Peluso (id=21) invitada en varias canciones
+INSERT INTO cancion_artista_invitado VALUES 
+(2, 21),   -- Playa del Inglés
+(15, 21),  -- Un Preview
+(22, 21);  -- Pienso en tu Mirá
+
+-- Bizarrap (id=22) invitado
+INSERT INTO cancion_artista_invitado VALUES 
+(2, 22),   -- Playa del Inglés
+(9, 22),   -- Tití Me Preguntó
+(13, 22),  -- Where She Goes
+(16, 22),  -- Safaera
+(32, 22);  -- My Universe
+
+-- Duki (id=23) invitado
+INSERT INTO cancion_artista_invitado VALUES 
+(13, 23),  -- Where She Goes
+(18, 23),  -- SAOKO
+(26, 23);  -- Formentera
+
+-- Nicki Nicole (id=24) invitada
+INSERT INTO cancion_artista_invitado VALUES 
+(4, 24),   -- Vista al Mar
+(15, 24),  -- Un Preview
+(40, 24);  -- Believer
+
+-- Morad (id=25) invitado
+INSERT INTO cancion_artista_invitado VALUES 
+(1, 25),   -- Punto G
+(8, 25),   -- Domingo
+(17, 25);  -- Yo Perreo Sola
+
+-- =====================================================
+-- 8. PODCASTS (15 episodios)
+-- =====================================================
+
+-- Tech Podcast (id_artista = 16)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Tech - ChatGPT y futuro IA', 1800, 'chatgpt.jpg', 'PODCAST'),
+('Tech - Ciberseguridad 2025', 2100, 'ciberseguridad.jpg', 'PODCAST'),
+('Tech - Blockchain y NFTs', 2000, 'blockchain.jpg', 'PODCAST'),
+('Tech - Metaverso', 1900, 'metaverso.jpg', 'PODCAST');
+
+-- Comedia Sin Filtro (id_artista = 17)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Comedia - Episodio 10', 1500, 'comedia10.jpg', 'PODCAST'),
+('Comedia - Episodio 11', 1800, 'comedia11.jpg', 'PODCAST'),
+('Comedia - Especial Navidad', 2000, 'comedia_nav.jpg', 'PODCAST');
+
+-- Historia Viva (id_artista = 18)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Historia - Roma Imperial', 2400, 'roma.jpg', 'PODCAST'),
+('Historia - Antiguo Egipto', 2100, 'egipto.jpg', 'PODCAST'),
+('Historia - Grecia Clásica', 2300, 'grecia.jpg', 'PODCAST'),
+('Historia - La Conquista de América', 2500, 'america.jpg', 'PODCAST');
+
+-- Cinephiles (id_artista = 19)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Cine - Dune 2', 2700, 'dune.jpg', 'PODCAST'),
+('Cine - Oppenheimer', 3000, 'oppenheimer.jpg', 'PODCAST'),
+('Cine - Barbie', 2500, 'barbie.jpg', 'PODCAST'),
+('Cine - Los mejores estrenos 2024', 2200, 'estrenos.jpg', 'PODCAST');
+
+-- Deportes Extremos (id_artista = 20)
+INSERT INTO audio (titulo, duracion, imagen, tipo) VALUES
+('Deportes - Fútbol: Champions', 1800, 'champions.jpg', 'PODCAST'),
+('Deportes - Baloncesto NBA', 1900, 'nba.jpg', 'PODCAST'),
+('Deportes - Tenis: Wimbledon', 1700, 'wimbledon.jpg', 'PODCAST');
+
+-- =====================================================
+-- 9. RELACIÓN PODCAST - PODCASTER
+-- =====================================================
+
+-- Tech Podcast (id_audio = 42-45) con id_podcaster = 16
+INSERT INTO podcast VALUES 
+(42, 16, 'Invitado: Sam Altman'),
+(43, 16, 'Invitado: Hacker Ético'),
+(44, 16, 'Invitado: Cripto experto'),
+(45, 16, 'Invitado: Mark Zuckerberg (simulado)');
+
+-- Comedia Sin Filtro (id_audio = 46-48) con id_podcaster = 17
+INSERT INTO podcast VALUES 
+(46, 17, 'Invitado: Cómico famoso'),
+(47, 17, 'Invitado: Humorista'),
+(48, 17, 'Invitado: Papá Noel');
+
+-- Historia Viva (id_audio = 49-52) con id_podcaster = 18
+INSERT INTO podcast VALUES 
+(49, 18, 'Colaborador: Historiador'),
+(50, 18, 'Colaborador: Arqueólogo'),
+(51, 18, 'Colaborador: Filósofo'),
+(52, 18, 'Colaborador: Antropólogo');
+
+-- Cinephiles (id_audio = 53-56) con id_podcaster = 19
+INSERT INTO podcast VALUES 
+(53, 19, 'Invitado: Denis Villeneuve'),
+(54, 19, 'Invitado: Christopher Nolan'),
+(55, 19, 'Invitado: Greta Gerwig'),
+(56, 19, 'Invitado: Crítico de cine');
+
+-- Deportes Extremos (id_audio = 57-59) con id_podcaster = 20
+INSERT INTO podcast VALUES 
+(57, 20, 'Invitado: Comentarista'),
+(58, 20, 'Invitado: Jugador NBA'),
+(59, 20, 'Invitado: Tenista profesional');
+
+-- =====================================================
+-- 10. PLAYLISTS (muchas playlists para probar límites)
+-- =====================================================
+
+-- ========== USUARIOS PREMIUM (sin límites) ==========
+
+-- Oier Premium (id_usuario = 1) - 8 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Top Favoritas', CURDATE(), 1),
+('Rock Vasco', CURDATE(), 1),
+('Urbano Mix', CURDATE(), 1),
+('Para Entrenar', CURDATE(), 1),
+('Chill Out', CURDATE(), 1),
+('Podcasts Favoritos', CURDATE(), 1),
+('Lo Nuevo 2024', CURDATE(), 1),
+('Clásicos', CURDATE(), 1);
+
+-- Ane Premium (id_usuario = 2) - 6 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Mujeres en la Música', CURDATE(), 2),
+('Flamenco Pop', CURDATE(), 2),
+('Canciones para llorar', CURDATE(), 2),
+('Happy Morning', CURDATE(), 2),
+('Road Trip', CURDATE(), 2),
+('Desconectar', CURDATE(), 2);
+
+-- Mikel Premium (id_usuario = 3) - 5 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Trap Latino', CURDATE(), 3),
+('Rock Clásico', CURDATE(), 3),
+('Gym Motivation', CURDATE(), 3),
+('Estudio Concentración', CURDATE(), 3),
+('Domingo de Siesta', CURDATE(), 3);
+
+-- Nerea Premium (id_usuario = 4) - 4 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Euskal Herria', CURDATE(), 4),
+('Pop Español', CURDATE(), 4),
+('Indie Rock', CURDATE(), 4),
+('Favoritas del Momento', CURDATE(), 4);
+
+-- Iker Premium (id_usuario = 5) - 7 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('International Hits', CURDATE(), 5),
+('Alternative Indie', CURDATE(), 5),
+('Podcasts Interesantes', CURDATE(), 5),
+('Running', CURDATE(), 5),
+('BBQ Party', CURDATE(), 5),
+('Cine y Series', CURDATE(), 5),
+('Videojuegos', CURDATE(), 5);
+
+-- ========== USUARIOS FREE (máx 3 playlists cada uno) ==========
+
+-- Jon Free (id_usuario = 6) - 3 playlists (máximo)
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Mis Preferidas', CURDATE(), 6),
+('Rock Nacional', CURDATE(), 6),
+('Para Conducir', CURDATE(), 6);
+
+-- Maider Free (id_usuario = 7) - 3 playlists (máximo)
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Euskal Rock', CURDATE(), 7),
+('Pop Español', CURDATE(), 7),
+('Latino Hits', CURDATE(), 7);
+
+-- Ander Free (id_usuario = 8) - 2 playlists
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Rock Internacional', CURDATE(), 8),
+('Trap', CURDATE(), 8);
+
+-- Leire Free (id_usuario = 9) - 1 playlist
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Favoritas', CURDATE(), 9);
+
+-- Unai Free (id_usuario = 10) - 3 playlists (máximo)
+INSERT INTO playlist (titulo, fecha_creacion, id_usuario) VALUES
+('Reggaeton Vieja Escuela', CURDATE(), 10),
+('Pop Romántico', CURDATE(), 10),
+('Estudiando', CURDATE(), 10);
+
+-- =====================================================
+-- 11. CANCIONES EN PLAYLISTS (PREMIUM: muchas / FREE: máx 3)
+-- =====================================================
+
+-- ========== PREMIUM (muchas canciones por playlist) ==========
+
+-- Oier Premium - Top Favoritas (id_playlist = 1,30 canciones)
+INSERT INTO playlist_cancion VALUES 
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 9), (1, 10), (1, 11), (1, 13), (1, 14),
+(1, 18), (1, 19), (1, 20), (1, 21), (1, 24), (1, 25), (1, 28), (1, 29), (1, 32), (1, 33),
+(1, 37), (1, 38), (1, 40), (1, 41);
+
+-- Oier Premium - Rock Vasco (id_playlist = 2, 4 canciones)
+INSERT INTO playlist_cancion VALUES (2, 28), (2, 29), (2, 30), (2, 31);
+
+-- Oier Premium - Urbano Mix (id_playlist = 3, 15 canciones)
+INSERT INTO playlist_cancion VALUES 
+(3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (3, 7), (3, 8), (3, 9), (3, 10),
+(3, 13), (3, 14), (3, 15), (3, 16), (3, 17);
+
+-- Oier Premium - Para Entrenar (id_playlist = 4, 10 canciones)
+INSERT INTO playlist_cancion VALUES 
+(4, 1), (4, 3), (4, 9), (4, 10), (4, 13), (4, 18), (4, 28), (4, 32), (4, 37), (4, 40);
+
+-- Oier Premium - Podcasts Favoritos (id_playlist = 6, 5 podcasts)
+INSERT INTO playlist_cancion VALUES 
+(6, 42), (6, 43), (6, 46), (6, 49), (6, 53);
+
+-- Ane Premium - Mujeres en la Música (id_playlist = 9, 8 canciones)
+INSERT INTO playlist_cancion VALUES 
+(9, 18), (9, 19), (9, 20), (9, 24), (9, 25), (9, 26), (9, 38), (9, 39);
+
+-- Ane Premium - Flamenco Pop (id_playlist = 10, 6 canciones)
+INSERT INTO playlist_cancion VALUES 
+(10, 18), (10, 19), (10, 21), (10, 22), (10, 23), (10, 26);
+
+-- Mikel Premium - Trap Latino (id_playlist = 14, 10 canciones)
+INSERT INTO playlist_cancion VALUES 
+(14, 1), (14, 2), (14, 3), (14, 6), (14, 7), (14, 13), (14, 14), (14, 16), (14, 17), (14, 20);
+
+-- Mikel Premium - Podcasts Favoritos (id_playlist = 16, 4 podcasts)
+INSERT INTO playlist_cancion VALUES 
+(16, 44), (16, 47), (16, 50), (16, 54);
+
+-- Nerea Premium - Euskal Herria (id_playlist = 19, 6 canciones)
+INSERT INTO playlist_cancion VALUES 
+(19, 28), (19, 29), (19, 30), (19, 31), (19, 33), (19, 34);
+
+-- Iker Premium - International Hits (id_playlist = 23, 12 canciones)
+INSERT INTO playlist_cancion VALUES 
+(23, 32), (23, 33), (23, 34), (23, 35), (23, 36), (23, 37), (23, 38), (23, 39), (23, 40), (23, 41);
+
+-- ========== FREE (máx 3 canciones por playlist) ==========
+
+-- Jon Free - Mis Preferidas (id_playlist = 26, 3 canciones)
+INSERT INTO playlist_cancion VALUES (26, 1), (26, 2), (26, 3);
+
+-- Jon Free - Rock Nacional (id_playlist = 27, 3 canciones)
+INSERT INTO playlist_cancion VALUES (27, 28), (27, 29), (27, 30);
+
+-- Jon Free - Para Conducir (id_playlist = 28, 3 canciones)
+INSERT INTO playlist_cancion VALUES (28, 4), (28, 5), (28, 6);
+
+-- Maider Free - Euskal Rock (id_playlist = 29, 3 canciones)
+INSERT INTO playlist_cancion VALUES (29, 28), (29, 29), (29, 30);
+
+-- Maider Free - Pop Español (id_playlist = 30, 3 canciones)
+INSERT INTO playlist_cancion VALUES (30, 4), (30, 5), (30, 24);
+
+-- Maider Free - Latino Hits (id_playlist = 31, 3 canciones)
+INSERT INTO playlist_cancion VALUES (31, 1), (31, 2), (31, 9);
+
+-- Ander Free - Rock Internacional (id_playlist = 32, 3 canciones)
+INSERT INTO playlist_cancion VALUES (32, 32), (32, 33), (32, 40);
+
+-- Ander Free - Trap (id_playlist = 33, 3 canciones)
+INSERT INTO playlist_cancion VALUES (33, 1), (33, 2), (33, 13);
+
+-- Leire Free - Favoritas (id_playlist = 34, 3 canciones)
+INSERT INTO playlist_cancion VALUES (34, 18), (34, 19), (34, 20);
+
+-- Unai Free - Reggaeton Vieja Escuela (id_playlist = 35, 3 canciones)
+INSERT INTO playlist_cancion VALUES (35, 16), (35, 17), (35, 9);
+
+-- Unai Free - Pop Romántico (id_playlist = 36, 3 canciones)
+INSERT INTO playlist_cancion VALUES (36, 24), (36, 25), (36, 26);
+
+-- Unai Free - Estudiando (id_playlist = 37, 3 canciones)
+INSERT INTO playlist_cancion VALUES (37, 32), (37, 33), (37, 34);
+
+-- =====================================================
+-- 12. FAVORITOS (muchos favoritos para cada usuario)
+-- =====================================================
+
+-- Oier Premium (id=1) - 15 favoritos
+INSERT INTO favoritos VALUES 
+(1, 1), (1, 2), (1, 3), (1, 9), (1, 10), (1, 13), (1, 14), (1, 18), (1, 19), 
+(1, 28), (1, 29), (1, 32), (1, 37), (1, 42), (1, 46);
+
+-- Ane Premium (id=2) - 12 favoritos
+INSERT INTO favoritos VALUES 
+(2, 18), (2, 19), (2, 20), (2, 21), (2, 22), (2, 23), (2, 24), (2, 25), (2, 26), 
+(2, 27), (2, 48), (2, 52);
+
+-- Mikel Premium (id=3) - 10 favoritos
+INSERT INTO favoritos VALUES 
+(3, 1), (3, 2), (3, 13), (3, 14), (3, 16), (3, 17), (3, 32), (3, 33), (3, 44), (3, 54);
+
+-- Nerea Premium (id=4) - 8 favoritos
+INSERT INTO favoritos VALUES 
+(4, 28), (4, 29), (4, 30), (4, 31), (4, 24), (4, 25), (4, 26), (4, 27);
+
+-- Iker Premium (id=5) - 15 favoritos
+INSERT INTO favoritos VALUES 
+(5, 32), (5, 33), (5, 34), (5, 35), (5, 36), (5, 37), (5, 38), (5, 39), (5, 40), 
+(5, 41), (5, 45), (5, 49), (5, 53), (5, 57), (5, 58);
+
+-- Jon Free (id=6) - 6 favoritos
+INSERT INTO favoritos VALUES 
+(6, 1), (6, 2), (6, 3), (6, 28), (6, 29), (6, 30);
+
+-- Maider Free (id=7) - 5 favoritos
+INSERT INTO favoritos VALUES 
+(7, 4), (7, 5), (7, 24), (7, 28), (7, 29);
+
+-- Ander Free (id=8) - 4 favoritos
+INSERT INTO favoritos VALUES 
+(8, 32), (8, 33), (8, 40), (8, 41);
+
+-- Leire Free (id=9) - 3 favoritos
+INSERT INTO favoritos VALUES 
+(9, 18), (9, 19), (9, 20);
+
+-- Unai Free (id=10) - 6 favoritos
+INSERT INTO favoritos VALUES 
+(10, 1), (10, 9), (10, 16), (10, 24), (10, 32), (10, 40);
+
+-- =====================================================
+-- 13. REPRODUCCIONES (para estadísticas) - muchas reproducciones
+-- =====================================================
+
+-- Oier Premium (id=1) - 35 reproducciones en diferentes fechas
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(1, 1, DATE_SUB(NOW(), INTERVAL 30 DAY)), (1, 2, DATE_SUB(NOW(), INTERVAL 29 DAY)),
+(1, 3, DATE_SUB(NOW(), INTERVAL 28 DAY)), (1, 1, DATE_SUB(NOW(), INTERVAL 27 DAY)),
+(1, 2, DATE_SUB(NOW(), INTERVAL 26 DAY)), (1, 9, DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(1, 10, DATE_SUB(NOW(), INTERVAL 24 DAY)), (1, 1, DATE_SUB(NOW(), INTERVAL 23 DAY)),
+(1, 13, DATE_SUB(NOW(), INTERVAL 22 DAY)), (1, 14, DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(1, 18, DATE_SUB(NOW(), INTERVAL 20 DAY)), (1, 19, DATE_SUB(NOW(), INTERVAL 19 DAY)),
+(1, 28, DATE_SUB(NOW(), INTERVAL 18 DAY)), (1, 29, DATE_SUB(NOW(), INTERVAL 17 DAY)),
+(1, 32, DATE_SUB(NOW(), INTERVAL 16 DAY)), (1, 33, DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(1, 37, DATE_SUB(NOW(), INTERVAL 14 DAY)), (1, 38, DATE_SUB(NOW(), INTERVAL 13 DAY)),
+(1, 1, DATE_SUB(NOW(), INTERVAL 12 DAY)), (1, 2, DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(1, 3, DATE_SUB(NOW(), INTERVAL 10 DAY)), (1, 42, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(1, 43, DATE_SUB(NOW(), INTERVAL 8 DAY)), (1, 46, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(1, 49, DATE_SUB(NOW(), INTERVAL 6 DAY)), (1, 53, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 1, DATE_SUB(NOW(), INTERVAL 4 DAY)), (1, 2, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(1, 3, DATE_SUB(NOW(), INTERVAL 2 DAY)), (1, 9, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 10, NOW());
+
+-- Ane Premium (id=2) - 20 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(2, 18, DATE_SUB(NOW(), INTERVAL 20 DAY)), (2, 19, DATE_SUB(NOW(), INTERVAL 19 DAY)),
+(2, 20, DATE_SUB(NOW(), INTERVAL 18 DAY)), (2, 21, DATE_SUB(NOW(), INTERVAL 17 DAY)),
+(2, 22, DATE_SUB(NOW(), INTERVAL 16 DAY)), (2, 23, DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(2, 24, DATE_SUB(NOW(), INTERVAL 14 DAY)), (2, 25, DATE_SUB(NOW(), INTERVAL 13 DAY)),
+(2, 26, DATE_SUB(NOW(), INTERVAL 12 DAY)), (2, 27, DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(2, 18, DATE_SUB(NOW(), INTERVAL 10 DAY)), (2, 19, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(2, 20, DATE_SUB(NOW(), INTERVAL 8 DAY)), (2, 48, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(2, 52, DATE_SUB(NOW(), INTERVAL 6 DAY)), (2, 18, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(2, 19, DATE_SUB(NOW(), INTERVAL 4 DAY)), (2, 20, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(2, 24, DATE_SUB(NOW(), INTERVAL 2 DAY)), (2, 25, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Mikel Premium (id=3) - 25 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(3, 1, DATE_SUB(NOW(), INTERVAL 25 DAY)), (3, 2, DATE_SUB(NOW(), INTERVAL 24 DAY)),
+(3, 3, DATE_SUB(NOW(), INTERVAL 23 DAY)), (3, 13, DATE_SUB(NOW(), INTERVAL 22 DAY)),
+(3, 14, DATE_SUB(NOW(), INTERVAL 21 DAY)), (3, 16, DATE_SUB(NOW(), INTERVAL 20 DAY)),
+(3, 17, DATE_SUB(NOW(), INTERVAL 19 DAY)), (3, 1, DATE_SUB(NOW(), INTERVAL 18 DAY)),
+(3, 2, DATE_SUB(NOW(), INTERVAL 17 DAY)), (3, 13, DATE_SUB(NOW(), INTERVAL 16 DAY)),
+(3, 14, DATE_SUB(NOW(), INTERVAL 15 DAY)), (3, 32, DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(3, 33, DATE_SUB(NOW(), INTERVAL 13 DAY)), (3, 1, DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(3, 2, DATE_SUB(NOW(), INTERVAL 11 DAY)), (3, 3, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(3, 44, DATE_SUB(NOW(), INTERVAL 9 DAY)), (3, 54, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(3, 1, DATE_SUB(NOW(), INTERVAL 7 DAY)), (3, 2, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(3, 13, DATE_SUB(NOW(), INTERVAL 5 DAY)), (3, 14, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(3, 16, DATE_SUB(NOW(), INTERVAL 3 DAY)), (3, 17, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(3, 1, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Nerea Premium (id=4) - 15 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(4, 28, DATE_SUB(NOW(), INTERVAL 15 DAY)), (4, 29, DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(4, 30, DATE_SUB(NOW(), INTERVAL 13 DAY)), (4, 31, DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(4, 24, DATE_SUB(NOW(), INTERVAL 11 DAY)), (4, 25, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(4, 26, DATE_SUB(NOW(), INTERVAL 9 DAY)), (4, 27, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(4, 28, DATE_SUB(NOW(), INTERVAL 7 DAY)), (4, 29, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(4, 30, DATE_SUB(NOW(), INTERVAL 5 DAY)), (4, 31, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(4, 24, DATE_SUB(NOW(), INTERVAL 3 DAY)), (4, 25, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(4, 26, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Iker Premium (id=5) - 30 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(5, 32, DATE_SUB(NOW(), INTERVAL 30 DAY)), (5, 33, DATE_SUB(NOW(), INTERVAL 29 DAY)),
+(5, 34, DATE_SUB(NOW(), INTERVAL 28 DAY)), (5, 35, DATE_SUB(NOW(), INTERVAL 27 DAY)),
+(5, 36, DATE_SUB(NOW(), INTERVAL 26 DAY)), (5, 37, DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(5, 38, DATE_SUB(NOW(), INTERVAL 24 DAY)), (5, 39, DATE_SUB(NOW(), INTERVAL 23 DAY)),
+(5, 40, DATE_SUB(NOW(), INTERVAL 22 DAY)), (5, 41, DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(5, 32, DATE_SUB(NOW(), INTERVAL 20 DAY)), (5, 33, DATE_SUB(NOW(), INTERVAL 19 DAY)),
+(5, 34, DATE_SUB(NOW(), INTERVAL 18 DAY)), (5, 45, DATE_SUB(NOW(), INTERVAL 17 DAY)),
+(5, 49, DATE_SUB(NOW(), INTERVAL 16 DAY)), (5, 53, DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(5, 57, DATE_SUB(NOW(), INTERVAL 14 DAY)), (5, 58, DATE_SUB(NOW(), INTERVAL 13 DAY)),
+(5, 32, DATE_SUB(NOW(), INTERVAL 12 DAY)), (5, 33, DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(5, 34, DATE_SUB(NOW(), INTERVAL 10 DAY)), (5, 35, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(5, 36, DATE_SUB(NOW(), INTERVAL 8 DAY)), (5, 37, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(5, 38, DATE_SUB(NOW(), INTERVAL 6 DAY)), (5, 39, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(5, 40, DATE_SUB(NOW(), INTERVAL 4 DAY)), (5, 41, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(5, 32, DATE_SUB(NOW(), INTERVAL 2 DAY)), (5, 33, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Jon Free (id=6) - 12 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(6, 1, DATE_SUB(NOW(), INTERVAL 12 DAY)), (6, 2, DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(6, 3, DATE_SUB(NOW(), INTERVAL 10 DAY)), (6, 1, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(6, 2, DATE_SUB(NOW(), INTERVAL 8 DAY)), (6, 3, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(6, 28, DATE_SUB(NOW(), INTERVAL 6 DAY)), (6, 29, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(6, 30, DATE_SUB(NOW(), INTERVAL 4 DAY)), (6, 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(6, 2, DATE_SUB(NOW(), INTERVAL 2 DAY)), (6, 3, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Maider Free (id=7) - 10 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(7, 4, DATE_SUB(NOW(), INTERVAL 10 DAY)), (7, 5, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(7, 24, DATE_SUB(NOW(), INTERVAL 8 DAY)), (7, 28, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(7, 29, DATE_SUB(NOW(), INTERVAL 6 DAY)), (7, 4, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(7, 5, DATE_SUB(NOW(), INTERVAL 4 DAY)), (7, 24, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(7, 28, DATE_SUB(NOW(), INTERVAL 2 DAY)), (7, 29, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Ander Free (id=8) - 8 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(8, 32, DATE_SUB(NOW(), INTERVAL 8 DAY)), (8, 33, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(8, 40, DATE_SUB(NOW(), INTERVAL 6 DAY)), (8, 41, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(8, 32, DATE_SUB(NOW(), INTERVAL 4 DAY)), (8, 33, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(8, 40, DATE_SUB(NOW(), INTERVAL 2 DAY)), (8, 41, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Leire Free (id=9) - 6 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(9, 18, DATE_SUB(NOW(), INTERVAL 6 DAY)), (9, 19, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(9, 20, DATE_SUB(NOW(), INTERVAL 4 DAY)), (9, 18, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(9, 19, DATE_SUB(NOW(), INTERVAL 2 DAY)), (9, 20, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Unai Free (id=10) - 15 reproducciones
+INSERT INTO reproduccion (id_usuario, id_audio, fecha) VALUES
+(10, 1, DATE_SUB(NOW(), INTERVAL 15 DAY)), (10, 9, DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(10, 16, DATE_SUB(NOW(), INTERVAL 13 DAY)), (10, 24, DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(10, 32, DATE_SUB(NOW(), INTERVAL 11 DAY)), (10, 40, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(10, 1, DATE_SUB(NOW(), INTERVAL 9 DAY)), (10, 9, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(10, 16, DATE_SUB(NOW(), INTERVAL 7 DAY)), (10, 24, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(10, 32, DATE_SUB(NOW(), INTERVAL 5 DAY)), (10, 40, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(10, 1, DATE_SUB(NOW(), INTERVAL 3 DAY)), (10, 9, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(10, 16, DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- =====================================================
+-- 14. CONSULTAS DE VERIFICACIÓN
+-- =====================================================
+
+-- Verificar usuarios por tipo
+SELECT '=== USUARIOS ===' AS '';
+SELECT tipo, COUNT(*) AS total FROM usuario GROUP BY tipo;
+
+-- Verificar artistas
+SELECT '=== ARTISTAS ===' AS '';
+SELECT tipo, COUNT(*) AS total FROM artista GROUP BY tipo;
+
+-- Verificar canciones y podcasts
+SELECT '=== AUDIOS ===' AS '';
+SELECT tipo, COUNT(*) AS total FROM audio GROUP BY tipo;
+
+-- Verificar playlists por tipo de usuario
+SELECT '=== PLAYLISTS ===' AS '';
+SELECT u.tipo, COUNT(p.id_playlist) AS total_playlists
+FROM playlist p
+JOIN usuario u ON p.id_usuario = u.id_usuario
+GROUP BY u.tipo;
+
+-- Verificar promedio de canciones por playlist (FREE vs PREMIUM)
+SELECT '=== PROMEDIO CANCIONES POR PLAYLIST ===' AS '';
+SELECT u.tipo, AVG(canciones_por_playlist) AS promedio
+FROM (
+    SELECT p.id_playlist, u.tipo, COUNT(pc.id_cancion) AS canciones_por_playlist
+    FROM playlist p
+    JOIN usuario u ON p.id_usuario = u.id_usuario
+    LEFT JOIN playlist_cancion pc ON p.id_playlist = pc.id_playlist
+    GROUP BY p.id_playlist, u.tipo
+) AS stats
+GROUP BY stats.tipo;
+
+-- Verificar favoritos por tipo de usuario
+SELECT '=== FAVORITOS ===' AS '';
+SELECT u.tipo, COUNT(f.id_cancion) AS total_favoritos
+FROM favoritos f
+JOIN usuario u ON f.id_usuario = u.id_usuario
+GROUP BY u.tipo;
+
+-- Verificar reproducciones por tipo de usuario
+SELECT '=== REPRODUCCIONES ===' AS '';
+SELECT u.tipo, COUNT(r.id_reproduccion) AS total_reproducciones
+FROM reproduccion r
+JOIN usuario u ON r.id_usuario = u.id_usuario
+GROUP BY u.tipo;
+
+-- Top canciones (vista)
+SELECT '=== TOP CANCIONES ===' AS '';
+SELECT * FROM vista_top_canciones LIMIT 10;
+
+-- Top artistas (vista)
+SELECT '=== TOP ARTISTAS ===' AS '';
+SELECT * FROM vista_top_artistas LIMIT 10;
+
+-- Top playlists (vista)
+SELECT '=== TOP PLAYLISTS ===' AS '';
+SELECT * FROM vista_top_playlists LIMIT 10;
+
+-- =====================================================
+-- FIN DEL SCRIPT
+-- =====================================================
