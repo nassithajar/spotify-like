@@ -84,6 +84,7 @@ public class VentanaPodcast extends JFrame {
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
 		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
@@ -97,6 +98,7 @@ public class VentanaPodcast extends JFrame {
 		panelLeft.add(btnAtras);
 
 		JPanel panelRight = new JPanel();
+		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelRight.setOpaque(false);
 		panelFooter.add(panelRight, BorderLayout.EAST);
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
@@ -116,6 +118,7 @@ public class VentanaPodcast extends JFrame {
 
 		// IZQUIERDA: lista de episodios
 		JPanel panelIzq = new JPanel(new BorderLayout(0, 5));
+		panelIzq.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelIzq.setOpaque(false);
 		panelCentro.add(panelIzq);
 
@@ -142,13 +145,14 @@ public class VentanaPodcast extends JFrame {
 
 		// DERECHA: info del podcaster
 		JPanel panelDer = new JPanel(new BorderLayout(0, 5));
+		panelDer.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelDer.setOpaque(false);
 		panelCentro.add(panelDer);
 
 		JLabel lblInfo = new JLabel("Información");
 		lblInfo.setFont(new Font("Arial", Font.BOLD, 14));
 		lblInfo.setForeground(new Color(51, 153, 102));
-		lblInfo.setBorder(BorderFactory.createEmptyBorder(0, 0, 5, 0));
+		lblInfo.setBorder(new EmptyBorder(0, 0, 5, 0));
 		panelDer.add(lblInfo, BorderLayout.NORTH);
 
 		txtInfoPodcaster = new JTextArea();

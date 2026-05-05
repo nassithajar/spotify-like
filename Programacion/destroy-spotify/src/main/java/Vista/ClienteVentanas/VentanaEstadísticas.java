@@ -206,6 +206,11 @@ public class VentanaEstadísticas extends JFrame {
 		String[] columnas = { "Posicion", "Artista", "Cancion", "Reproducciones" };
 
 		modelo = new DefaultTableModel(columnas, 0) {
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;

@@ -7,8 +7,12 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+
+import Controlador.Controlador;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -17,12 +21,16 @@ import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class VentanaMenu extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
+	private Controlador controlador;
 	/**
 	 * Launch the application.
 	 */
@@ -30,19 +38,23 @@ public class VentanaMenu extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					VentanaMenu frame = new VentanaMenu();
+					Controlador controlador = new Controlador();
+					VentanaMenu frame = new VentanaMenu(controlador);
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
+					
 				}
 			}
 		});
 	}
+	
 
 	/**
 	 * Create the frame.
 	 */
-	public VentanaMenu() {
+	public VentanaMenu(Controlador controlador) {
+		this.setControlador(controlador);
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
@@ -74,7 +86,13 @@ public class VentanaMenu extends JFrame {
 		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-		JLabel LabeliconUser = new JLabel("Hajar");
+		
+		String nombreUsuario = "Usuario";
+
+		if (controlador.getUsuarioActivo() != null) {
+			nombreUsuario = controlador.getUsuarioActivo().getNombre();
+		}
+		JLabel LabeliconUser = new JLabel(nombreUsuario);
 		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -95,6 +113,13 @@ public class VentanaMenu extends JFrame {
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
 		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controlador.cerrarSesion();
+				new VentanaLogin(controlador).setVisible(true);
+				dispose();
+			}
+		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
@@ -111,6 +136,13 @@ public class VentanaMenu extends JFrame {
 		
 		
 		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(e -> {
+
+		    new VentanaPerfil(controlador).setVisible(true);
+
+		    dispose();
+
+		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
@@ -132,6 +164,14 @@ public class VentanaMenu extends JFrame {
 
 		// Music
 		JPanel panelMusica = new JPanel();
+		panelMusica.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				new VentanaArtistas(controlador).setVisible(true);
+			    dispose();
+			}
+		});
+		panelMusica.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelMusica.setBackground(new Color(245, 255, 250));
 		panelCards.add(panelMusica);
 		panelMusica.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
@@ -155,6 +195,14 @@ public class VentanaMenu extends JFrame {
 
 		// Podcast
 		JPanel panelPodcast = new JPanel();
+		panelPodcast.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				new VentanaPodcasters(controlador).setVisible(true);
+				dispose();
+			}
+		});
+		panelPodcast.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelPodcast.setBackground(new Color(245, 255, 250));
 		panelPodcast.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelPodcast);
@@ -177,10 +225,19 @@ public class VentanaMenu extends JFrame {
 
 		// Playlist
 		JPanel panelPlaylist = new JPanel();
+		panelPlaylist.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				new VentanaPlaylist(controlador).setVisible(true);
+				dispose();
+			}
+		});
+		panelPlaylist.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelPlaylist.setBackground(new Color(245, 255, 250));
 		panelPlaylist.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelPlaylist);
 		panelPlaylist.setLayout(new BorderLayout(0, 0));
+		
 
 		JLabel lblIconePlaylist = new JLabel();
 		lblIconePlaylist.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconoPlaylist.png")));
@@ -197,6 +254,16 @@ public class VentanaMenu extends JFrame {
 		lblarrow3.setFont(new Font("Arial", Font.BOLD, 18));
 		panelPlaylist.add(lblarrow3, BorderLayout.EAST);
 
+	}
+
+
+	public Controlador getControlador() {
+		return controlador;
+	}
+
+
+	public void setControlador(Controlador controlador) {
+		this.controlador = controlador;
 	}
 
 }

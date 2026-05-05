@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import Controlador.Controlador;
+
 import java.awt.*;
 
 /**
@@ -19,7 +21,8 @@ public class VentanaPlaylist extends JFrame {
 	public static void main(String[] args) {
 		EventQueue.invokeLater(() -> {
 			try {
-				VentanaPlaylist frame = new VentanaPlaylist();
+				Controlador controlador= new Controlador();
+				VentanaPlaylist frame = new VentanaPlaylist(controlador);
 				frame.setVisible(true);
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -27,7 +30,7 @@ public class VentanaPlaylist extends JFrame {
 		});
 	}
 
-	public VentanaPlaylist() {
+	public VentanaPlaylist(Controlador controlador) {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(

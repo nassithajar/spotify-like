@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.time.LocalDate;
-import java.util.ArrayList;
+
 
 import Modelo.POO.Admin;
 import Modelo.POO.Cliente;
@@ -29,6 +29,7 @@ public class UsuarioDAO {
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
 
+		
 		try {
 			conn = DBUtils.getConnection();
 			stmt = conn.prepareStatement(SQL_Queries.SELECT_USUARIO_LOGIN);

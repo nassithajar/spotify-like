@@ -22,11 +22,15 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+import Controlador.Controlador;
+import Modelo.POO.Album;
+
 public class VentanaAlbum extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
+	private Controlador controlador;
+	private Album albumSeleccionado;
 	/**
 	 * Launch the application.
 	 */
@@ -34,7 +38,9 @@ public class VentanaAlbum extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					VentanaAlbum frame = new VentanaAlbum();
+					Controlador controlador=new Controlador();
+					Album album =new Album();
+					VentanaAlbum frame = new VentanaAlbum(controlador,album );
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -45,14 +51,19 @@ public class VentanaAlbum extends JFrame {
 
 	/**
 	 * Create the frame.
+	 * @param albumSeleccionado 
+	 * @param controlador 
 	 */
-	public VentanaAlbum() {
+	public VentanaAlbum(Controlador controlador, Album albumSeleccionado) {
+		this.controlador = controlador;
+		this.albumSeleccionado = albumSeleccionado;
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Album");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 801, 748);
+		
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -78,7 +89,11 @@ public class VentanaAlbum extends JFrame {
 		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-		JLabel LabeliconUser = new JLabel("Hajar");
+		String nombreUsuario = "Usuario";
+		if (controlador.getUsuarioActivo() != null) {
+			nombreUsuario = controlador.getUsuarioActivo().getNombre();
+		}
+		JLabel LabeliconUser = new JLabel(nombreUsuario);
 		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -99,6 +114,10 @@ public class VentanaAlbum extends JFrame {
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
 		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(e -> {
+			new VentanaArtista(controlador, albumSeleccionado.getArtista()).setVisible(true);
+			dispose();
+		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
@@ -115,6 +134,10 @@ public class VentanaAlbum extends JFrame {
 		
 		
 		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(e -> {
+			new VentanaPerfil(controlador).setVisible(true);
+			dispose();
+		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));

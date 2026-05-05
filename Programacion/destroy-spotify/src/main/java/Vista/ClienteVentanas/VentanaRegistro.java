@@ -24,7 +24,6 @@ import javax.swing.border.EmptyBorder;
 
 import Controlador.Controlador;
 import Modelo.POO.excepciones.RegistroInvalidoException;
-import Vista.VentanaLogin;
 
 public class VentanaRegistro extends JFrame {
 

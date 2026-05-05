@@ -29,20 +29,50 @@ public class SQL_Queries {
 			"{CALL activar_premium(?, ?)}";
 
 	// ===== ARTISTA =====
+
 	public static final String SELECT_TODOS_ARTISTAS =
 			"SELECT * FROM artista ORDER BY nombre";
+
 	public static final String SELECT_ARTISTA_BY_ID =
 			"SELECT * FROM artista WHERE id_artista = ?";
+
 	public static final String SELECT_MUSICOS =
 			"SELECT * FROM artista WHERE tipo = 'MUSICO' ORDER BY nombre";
+
 	public static final String SELECT_PODCASTERS =
 			"SELECT * FROM artista WHERE tipo = 'PODCASTER' ORDER BY nombre";
+
 	public static final String CALL_INSERTAR_ARTISTA =
 			"{CALL insertar_artista(?, ?, ?, ?, ?, ?)}";
+
 	public static final String CALL_MODIFICAR_ARTISTA =
 			"{CALL modificar_artista(?, ?, ?, ?, ?, ?)}";
+
 	public static final String CALL_BORRAR_ARTISTA =
 			"{CALL borrar_artista(?)}";
+
+
+	// ===== EXTRA =====
+
+	public static final String SELECT_REPRODUCCIONES_ARTISTA =
+			"SELECT COUNT(r.id_reproduccion) AS total " +
+			"FROM artista ar " +
+			"JOIN album al ON ar.id_artista = al.id_artista " +
+			"JOIN cancion c ON al.id_album = c.id_album " +
+			"JOIN reproduccion r ON c.id_audio = r.id_audio " +
+			"WHERE ar.id_artista = ?";
+
+	public static final String SELECT_ARTISTAS_TOP =
+			"SELECT ar.id_artista, ar.nombre, COUNT(r.id_reproduccion) AS total " +
+			"FROM artista ar " +
+			"LEFT JOIN album al ON ar.id_artista = al.id_artista " +
+			"LEFT JOIN cancion c ON al.id_album = c.id_album " +
+			"LEFT JOIN reproduccion r ON c.id_audio = r.id_audio " +
+			"GROUP BY ar.id_artista, ar.nombre " +
+			"ORDER BY total DESC";
+
+	public static final String SELECT_ARTISTA_BY_NOMBRE =
+			"SELECT * FROM artista WHERE nombre LIKE ? ORDER BY nombre";
 
 	// ===== ALBUM =====
 	public static final String SELECT_TODOS_ALBUMES =

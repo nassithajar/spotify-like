@@ -1,4 +1,4 @@
-package Vista;
+package Vista.ClienteVentanas;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -29,8 +29,6 @@ import Modelo.POO.Usuario;
 import Modelo.POO.enums.TipoUsuario;
 import Modelo.POO.excepciones.LoginIncorrectoException;
 import Vista.AdminVentanas.VentanaMenuAdmin;
-import Vista.ClienteVentanas.VentanaMenu;
-import Vista.ClienteVentanas.VentanaRegistro;
 
 public class VentanaLogin extends JFrame {
 

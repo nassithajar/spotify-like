@@ -34,6 +34,7 @@ public abstract class Usuario {
 		this.fechaRegistro = fechaRegistro;
 		this.tipo = tipo;
 	}
+	
 
 	public int getIdUsuario() {
 		return idUsuario;
