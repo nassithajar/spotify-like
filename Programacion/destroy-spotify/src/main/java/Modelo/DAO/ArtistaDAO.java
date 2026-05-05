@@ -197,4 +197,55 @@ public class ArtistaDAO {
 
 	    return lista;
 	}
+// Metodos MOHAMMED ------------------------------------------------
+
+// Lista solo de podcasters (para "Descubrir podcast")
+	public ArrayList<Podcaster> obtenerPodcasters() {
+		ArrayList<Podcaster> lista = new ArrayList<>();
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
+
+		try {
+			conn = DBUtils.getConnection();
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_PODCASTERS);
+			rs = stmt.executeQuery();
+			while (rs.next()) {
+				lista.add((Podcaster) mapearArtista(rs));
+			}
+		} catch (SQLException sql) {
+			System.out.println("Error con BBDD " + sql.getMessage());
+		} catch (Exception e) {
+			System.out.println("Error generico " + e.getMessage());
+		} finally {
+			try { if (rs != null) rs.close(); } catch (Exception e) {}
+			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
+			try { if (conn != null) conn.close(); } catch (Exception e) {}
+		}
+		return lista;
+	}
+
+	// Mapear fila a Musico o Podcaster
+	private Artista mapearArtista(ResultSet rs) throws SQLException {
+		int id = rs.getInt("id_artista");
+		String nombre = rs.getString("nombre");
+		String imagen = rs.getString("imagen");
+		String genero = rs.getString("genero");
+		String desc = rs.getString("descripcion");
+		String tipo = rs.getString("tipo");
+
+		if ("MUSICO".equals(tipo)) {
+			String tm = rs.getString("tipo_musico");
+			TipoMusico tipoMus = (tm != null) ? TipoMusico.valueOf(tm) : TipoMusico.SOLISTA;
+			return new Musico(id, nombre, imagen, genero, desc, tipoMus);
+		} else {
+			return new Podcaster(id, nombre, imagen, genero, desc);
+		}
+	}
+
+
+
+
+
+
 }
