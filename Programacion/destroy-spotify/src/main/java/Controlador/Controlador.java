@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 import Modelo.POO.Musico;
-import Modelo.DAO.AlbumDAO;
-import Modelo.DAO.ArtistaDAO;
-import Modelo.DAO.UsuarioDAO;
+import Modelo.DAO.*;
 import Modelo.POO.Album;
 import Modelo.POO.Cliente;
 import Modelo.POO.ClienteFree;
@@ -24,6 +22,7 @@ public class Controlador {
 	private ArtistaDAO artistaDAO = new ArtistaDAO();
 // ==================== DAOs ====================
 	private UsuarioDAO usuarioDAO = new UsuarioDAO();
+	private PodcastDAO podcastDAO = new PodcastDAO();
 
 	// Usuario que ha iniciado sesión
 	private Usuario usuarioActivo;
@@ -127,7 +126,25 @@ public class Controlador {
 	public UsuarioDAO getUsuarioDAO() {
 		return usuarioDAO;
 	}
-	// ==================== PERFIL ====================
+
+// ==================== PODCASTERS ====================
+	public ArrayList<Podcaster> getPodcasters() {
+		return artistaDAO.obtenerPodcasters();
+	}
+
+	public Podcaster getPodcasterById(int idArtista) {
+		return (Podcaster) artistaDAO.obtenerPorId(idArtista);
+	}
+
+// ==================== PODCASTS ====================
+	public ArrayList<Podcast> getPodcastsDePodcaster(int idPodcaster) {
+		return podcastDAO.obtenerPorPodcaster(idPodcaster);
+	}
+
+	public Podcast getPodcastById(int idAudio) {
+		return podcastDAO.obtenerPorId(idAudio);
+	}
+// ==================== PERFIL ====================
 
 	public boolean modificarUsuario(Usuario usuario) {
 		boolean ok = usuarioDAO.modificar(usuario.getIdUsuario(), usuario.getNombre(), usuario.getApellido(),
