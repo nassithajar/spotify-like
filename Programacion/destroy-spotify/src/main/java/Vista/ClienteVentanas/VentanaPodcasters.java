@@ -4,7 +4,9 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import Controlador.Controlador;
+import Modelo.POO.Cliente;
 import Modelo.POO.Podcaster;
+import Modelo.POO.enums.TipoUsuario;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -140,10 +142,7 @@ public class VentanaPodcasters extends JFrame {
 			dispose();
 		});
 
-		btnPerfil.addActionListener(e -> {
-			new VentanaMenu(controlador).setVisible(true);
-			dispose();
-		});
+		 btnPerfil.addActionListener(e -> mostrarPerfil());
 
 		listPodcasters.addMouseListener(new MouseAdapter() {
 			@Override
@@ -157,5 +156,25 @@ public class VentanaPodcasters extends JFrame {
 				}
 			}
 		});
+		
+		
 	}
+	
+	private void mostrarPerfil() {
+        Cliente c = controlador.getClienteActivo();
+        if (c == null) {
+            JOptionPane.showMessageDialog(this, 
+                "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername(),
+                "Perfil", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        String tipo = (c.getTipo() == TipoUsuario.PREMIUM) ? "PREMIUM" : "FREE";
+        JOptionPane.showMessageDialog(this,
+            "Nombre: " + c.getNombre() + " " + c.getApellido() + "\n"
+            + "Usuario: " + c.getUsername() + "\n"
+            + "Idioma: " + c.getIdioma() + "\n"
+            + "Tipo: " + tipo,
+            "Perfil", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
 }
