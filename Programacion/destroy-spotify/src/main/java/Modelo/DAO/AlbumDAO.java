@@ -1,4 +1,5 @@
 package Modelo.DAO;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -8,44 +9,54 @@ import Modelo.POO.Album;
 import Modelo.POO.Musico;
 import Modelo.UTILS.DBUtils;
 import Modelo.UTILS.SQL_Queries;
+
 public class AlbumDAO {
+
 	public ArrayList<Album> getAlbumesPorArtista(int idArtista) {
 
-	    ArrayList<Album> lista = new ArrayList<>();
+		ArrayList<Album> lista = new ArrayList<>();
 
-	    Connection conn = null;
-	    PreparedStatement stmt = null;
-	    ResultSet rs = null;
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
 
-	    try {
-	        conn = DBUtils.getConnection();
-	        stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA);
-	        stmt.setInt(1, idArtista);
+		try {
 
-	        rs = stmt.executeQuery();
+			conn = DBUtils.getConnection();
 
-	        while (rs.next()) {
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA);
 
-	            Musico m = new Musico();
-	            m.setIdArtista(rs.getInt("id_artista"));
+			stmt.setInt(1, idArtista);
 
-	            Album a = new Album(
-	                    rs.getInt("id_album"),
-	                    rs.getString("titulo"),
-	                    rs.getString("genero"),
-	                    rs.getString("descripcion"),
-	                    rs.getInt("anio_publicacion"),
-	                    rs.getString("imagen_portada"),
-	                    m
-	            );
+			rs = stmt.executeQuery();
 
-	            lista.add(a);
-	        }
+			while (rs.next()) {
 
-	    } catch (Exception e) {
-	        System.out.println("Error AlbumDAO: " + e.getMessage());
-	    }
+				Musico m = new Musico();
 
-	    return lista;
+				m.setIdArtista(rs.getInt("id_artista"));
+
+				// CAMBIO: cargamos también el nombre del artista
+				m.setNombre(rs.getString("nombre_artista"));
+
+				Album a = new Album(
+						rs.getInt("id_album"),
+						rs.getString("titulo"),
+						rs.getString("genero"),
+						rs.getString("descripcion"),
+						rs.getInt("anio_publicacion"),
+						rs.getString("imagen_portada"),
+						m
+				);
+
+				lista.add(a);
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error AlbumDAO: " + e.getMessage());
+		}
+
+		return lista;
 	}
 }

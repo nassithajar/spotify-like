@@ -80,7 +80,10 @@ public class SQL_Queries {
 	public static final String SELECT_ALBUM_BY_ID =
 			"SELECT * FROM album WHERE id_album = ?";
 	public static final String SELECT_ALBUMES_POR_ARTISTA =
-			"SELECT * FROM album WHERE id_artista = ? ORDER BY anio_publicacion DESC";
+			"SELECT al.*, ar.nombre AS nombre_artista "
+			+ "FROM album al "
+			+ "JOIN artista ar ON al.id_artista = ar.id_artista "
+			+ "WHERE al.id_artista = ?";
 	public static final String CALL_INSERTAR_ALBUM =
 			"{CALL insertar_album(?, ?, ?, ?, ?, ?)}";
 	public static final String CALL_MODIFICAR_ALBUM =
@@ -153,6 +156,11 @@ public class SQL_Queries {
 			"{CALL agregar_cancion_playlist(?, ?)}";
 	public static final String CALL_QUITAR_CANCION_PLAYLIST =
 			"{CALL quitar_cancion_playlist(?, ?)}";
+	public static final String SELECT_PLAYLIST_BY_USUARIO_NOMBRE =
+			"SELECT id_playlist FROM playlist WHERE id_usuario = ? AND titulo = ?";
+
+	public static final String INSERT_CANCION_PLAYLIST =
+			"INSERT INTO playlist_cancion (id_playlist, id_cancion) VALUES (?, ?)";
 
 	// ===== FAVORITOS =====
 	public static final String SELECT_FAVORITOS_USUARIO =

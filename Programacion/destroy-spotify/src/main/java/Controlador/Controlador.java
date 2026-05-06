@@ -4,8 +4,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 import Modelo.POO.Musico;
+import Modelo.POO.Podcast;
+import Modelo.POO.Podcaster;
 import Modelo.DAO.*;
 import Modelo.POO.Album;
+import Modelo.POO.Cancion;
 import Modelo.POO.Cliente;
 import Modelo.POO.ClienteFree;
 import Modelo.POO.ClientePremium;
@@ -183,4 +186,21 @@ public class Controlador {
 	    AlbumDAO dao = new AlbumDAO();
 	    return dao.getAlbumesPorArtista(idArtista);
 	}
+	
+	public ArrayList<Cancion> getCancionesAlbum(int idAlbum) {
+	    CancionDAO dao = new CancionDAO();
+	    return dao.getCancionesPorAlbum(idAlbum);
+	}
+	public boolean marcarFavorito(int idUsuario, int idCancion) {
+	    FavoritoDAO dao = new FavoritoDAO();
+	    return dao.marcarFavorito(idUsuario, idCancion);
+	}
+	
+	public boolean añadirCancionPlaylist(int idUsuario, String nombrePlaylist, int idCancion) {
+
+		PlayListDAO dao = new PlayListDAO();
+
+		return dao.añadirCancionPlaylist(idUsuario, nombrePlaylist, idCancion);
+	}
+	
 }

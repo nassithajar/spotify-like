@@ -3,10 +3,12 @@ package Modelo.DAO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import Modelo.POO.Artista;
 import Modelo.POO.Musico;
+import Modelo.POO.Podcaster;
 import Modelo.POO.enums.TipoMusico;
 import Modelo.UTILS.DBUtils;
 import Modelo.UTILS.SQL_Queries;

@@ -182,7 +182,7 @@ public class VentanaEstadísticas extends JFrame {
 		panelFiltros.add(comboAnio);
 
 		JLabel lblExportar = new JLabel("Exportar a Fichero");
-		lblExportar.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/exportar.png")));
+		lblExportar.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/exportar.png")));
 		lblExportar.setFont(new Font("Arial", Font.BOLD, 15));
 		lblExportar.setForeground(new Color(0, 100, 0));
 		lblExportar.setHorizontalAlignment(SwingConstants.RIGHT);

@@ -31,7 +31,7 @@ import Modelo.POO.excepciones.LoginIncorrectoException;
 import Vista.AdminVentanas.VentanaMenuAdmin;
 
 public class VentanaLogin extends JFrame {
-
+//Usuario => koldo, password => 123
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JTextField txtUsuario;
@@ -61,7 +61,8 @@ public class VentanaLogin extends JFrame {
 
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaLogin.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(VentanaLogin.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Inicio de Sesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 612, 505);
@@ -104,6 +105,7 @@ public class VentanaLogin extends JFrame {
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
 		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
@@ -112,11 +114,12 @@ public class VentanaLogin extends JFrame {
 		btnLogin.setFont(new Font("Arial", Font.BOLD, 14));
 		btnLogin.setForeground(new Color(51, 153, 0));
 		btnLogin.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/iconAtras (1).png")));
-		btnLogin.setPreferredSize(new Dimension(140, 35));
+		btnLogin.setPreferredSize(new Dimension(150, 35));
 		btnLogin.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnLogin);
 
 		JPanel panelRight = new JPanel();
+		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelRight.setOpaque(false);
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 		panelFooter.add(panelRight, BorderLayout.EAST);
@@ -125,11 +128,12 @@ public class VentanaLogin extends JFrame {
 		btnRegistrar.setFont(new Font("Arial", Font.BOLD, 14));
 		btnRegistrar.setForeground(new Color(51, 153, 0));
 		btnRegistrar.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
-		btnRegistrar.setPreferredSize(new Dimension(140, 35));
+		btnRegistrar.setPreferredSize(new Dimension(150, 35));
 		panelRight.add(btnRegistrar);
 
 		// CENTRO
 		JPanel panelCentro = new JPanel();
+		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 		panelCentro.setLayout(new BorderLayout(0, 0));
@@ -155,8 +159,7 @@ public class VentanaLogin extends JFrame {
 		txtUsuario = new JTextField();
 		txtUsuario.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtUsuario.setPreferredSize(campoDimension);
-		txtUsuario.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+		txtUsuario.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
 				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelUsuario.add(txtUsuario, BorderLayout.CENTER);
 
@@ -174,8 +177,7 @@ public class VentanaLogin extends JFrame {
 		txtPassword.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtPassword.setPreferredSize(campoDimension);
 		txtPassword.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+				BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelPassword.add(txtPassword, BorderLayout.CENTER);
 
 		// Tipo
@@ -183,16 +185,20 @@ public class VentanaLogin extends JFrame {
 		panelTipo.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelTipo);
 		panelTipo.setLayout(new BorderLayout(0, 0));
-		JLabel lblIconTipo = new JLabel("");
-		lblIconTipo.setIcon(new ImageIcon(VentanaLogin.class.getResource("/images/icones/profil.png")));
-		lblIconTipo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelTipo.add(lblIconTipo, BorderLayout.WEST);
+
+		JLabel lblTipoTexto = new JLabel("Tipo:");
+		lblTipoTexto.setForeground(new Color(51, 153, 102));
+		lblTipoTexto.setFont(new Font("Arial", Font.BOLD, 14));
+		lblTipoTexto.setPreferredSize(new Dimension(100, 0));
+		panelTipo.add(lblTipoTexto, BorderLayout.WEST);
+
 		cmbTipo = new JComboBox<>(new String[] { "Cliente", "Admin" });
 		cmbTipo.setFont(new Font("Arial", Font.BOLD, 13));
 		cmbTipo.setForeground(new Color(51, 153, 102));
 		cmbTipo.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createLineBorder(new Color(51, 153, 102)),
 				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+
 		panelTipo.add(cmbTipo, BorderLayout.CENTER);
 
 		// =====================================================
@@ -213,8 +219,8 @@ public class VentanaLogin extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				if ("Admin".equals(cmbTipo.getSelectedItem())) {
 					JOptionPane.showMessageDialog(VentanaLogin.this,
-							"Solo se pueden registrar clientes, no administradores",
-							"Aviso", JOptionPane.WARNING_MESSAGE);
+							"Solo se pueden registrar clientes, no administradores", "Aviso",
+							JOptionPane.WARNING_MESSAGE);
 					return;
 				}
 				VentanaRegistro vr = new VentanaRegistro(controlador);
@@ -229,8 +235,7 @@ public class VentanaLogin extends JFrame {
 		String pass = new String(txtPassword.getPassword());
 
 		if (user.isEmpty() || pass.isEmpty()) {
-			JOptionPane.showMessageDialog(this, "Rellena usuario y contrasena",
-					"Aviso", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this, "Rellena usuario y contrasena", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 
@@ -241,9 +246,8 @@ public class VentanaLogin extends JFrame {
 			boolean queriaAdmin = "Admin".equals(cmbTipo.getSelectedItem());
 			boolean esAdmin = u.getTipo() == TipoUsuario.ADMIN;
 			if (queriaAdmin != esAdmin) {
-				JOptionPane.showMessageDialog(this,
-						"El tipo seleccionado no coincide con el usuario",
-						"Error", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, "El tipo seleccionado no coincide con el usuario", "Error",
+						JOptionPane.ERROR_MESSAGE);
 				controlador.cerrarSesion();
 				limpiarCampos();
 				return;
@@ -258,14 +262,12 @@ public class VentanaLogin extends JFrame {
 			dispose();
 
 		} catch (LoginIncorrectoException ex) {
-			JOptionPane.showMessageDialog(this, ex.getMessage(),
-					"Login incorrecto", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Login incorrecto", JOptionPane.ERROR_MESSAGE);
 			limpiarCampos();
 		} catch (Exception ex) {
 			// Cualquier otro error inesperado (NullPointer, BD caida, etc.)
-			JOptionPane.showMessageDialog(this,
-					"Error inesperado: " + ex.getMessage(),
-					"Error", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, "Error inesperado: " + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
 			limpiarCampos();
 		}
 	}

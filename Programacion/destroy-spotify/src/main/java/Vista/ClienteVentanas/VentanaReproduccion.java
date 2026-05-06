@@ -5,7 +5,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.EventQueue;
+
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
@@ -22,17 +22,26 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.BoxLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
+
 import javax.swing.border.LineBorder;
+
+import Controlador.Controlador;
+import Modelo.POO.Cancion;
+
 import javax.swing.JTextArea;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+
 import javax.swing.Timer;
 
-public class VentanaReproducción extends JFrame {
-
+public class VentanaReproduccion extends JFrame {
+	private Controlador controlador;
+	private Cancion cancionSeleccionada;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private int segundosActuales = 0;
@@ -42,27 +51,21 @@ public class VentanaReproducción extends JFrame {
 	private JProgressBar progressBar;
 	private boolean isPlaying = false;
 	private JLabel lblPlay;
+	private ArrayList<Cancion> canciones;
+	private int posicionActual;
 
 	/**
 	 * Launch the application.
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaReproducción frame = new VentanaReproducción();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	public VentanaReproduccion(Controlador controlador, ArrayList<Cancion> canciones, int posicionActual) {
+		this.controlador = controlador;
+		this.setCanciones(canciones);
+		this.setPosicionActual(posicionActual);
+		this.cancionSeleccionada = canciones.get(posicionActual);
 
-	/**
-	 * Create the frame.
-	 */
-	public VentanaReproducción() {
+		if (cancionSeleccionada != null && cancionSeleccionada.getDuracion() > 0) {
+			this.duracionTotal = cancionSeleccionada.getDuracion();
+		}
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(
@@ -95,7 +98,11 @@ public class VentanaReproducción extends JFrame {
 		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-		JLabel LabeliconUser = new JLabel("Hajar");
+		String nombreUsuario = "Usuario";
+		if (controlador.getUsuarioActivo() != null) {
+			nombreUsuario = controlador.getUsuarioActivo().getNombre();
+		}
+		JLabel LabeliconUser = new JLabel(nombreUsuario);
 		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -116,6 +123,14 @@ public class VentanaReproducción extends JFrame {
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
 		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(e -> {
+			if (cancionSeleccionada != null && cancionSeleccionada.getAlbum() != null) {
+				new VentanaAlbum(controlador, cancionSeleccionada.getAlbum()).setVisible(true);
+			} else {
+				new VentanaMenu(controlador).setVisible(true);
+			}
+			dispose();
+		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
@@ -131,6 +146,10 @@ public class VentanaReproducción extends JFrame {
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
 		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(e -> {
+			new VentanaPerfil(controlador).setVisible(true);
+			dispose();
+		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
@@ -150,23 +169,78 @@ public class VentanaReproducción extends JFrame {
 
 		JLabel lblFichero = new JLabel("Exportar a Fichero");
 		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		lblFichero.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/exportar.png")));
+		lblFichero.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/exportar.png")));
 		lblFichero.setHorizontalAlignment(SwingConstants.LEFT);
 		lblFichero.setFont(new Font("Arial", Font.BOLD, 15));
 		lblFichero.setForeground(new Color(0, 100, 0));
 		panelHeaderCenter.add(lblFichero);
 
 		JLabel lblFavorito = new JLabel("Favorito");
+		lblFavorito.addMouseListener(new MouseAdapter() {
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+
+				if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
+
+					int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+					int idCancion = cancionSeleccionada.getIdAudio();
+
+					boolean ok = controlador.marcarFavorito(idUsuario, idCancion);
+
+					if (ok) {
+
+						javax.swing.JOptionPane.showMessageDialog(null, "Canción añadida a favoritos");
+
+					} else {
+
+						javax.swing.JOptionPane.showMessageDialog(null, "No se pudo añadir a favoritos");
+					}
+
+				} else {
+
+					javax.swing.JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
+				}
+			}
+		});
 		lblFavorito.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		lblFavorito.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/favorito.png")));
+		lblFavorito.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/favorito.png")));
 		lblFavorito.setHorizontalAlignment(SwingConstants.CENTER);
 		lblFavorito.setFont(new Font("Arial", Font.BOLD, 15));
 		lblFavorito.setForeground(new Color(0, 100, 0));
 		panelHeaderCenter.add(lblFavorito);
 
 		JLabel lblAñadir = new JLabel("Añadir a playlist");
+		lblAñadir.addMouseListener(new MouseAdapter() {
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+
+				if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
+
+					String nombrePlaylist = javax.swing.JOptionPane.showInputDialog(null, "Nombre de la playlist:");
+
+					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
+
+						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+						int idCancion = cancionSeleccionada.getIdAudio();
+
+						boolean ok = controlador.añadirCancionPlaylist(idUsuario, nombrePlaylist, idCancion);
+
+						if (ok) {
+
+							javax.swing.JOptionPane.showMessageDialog(null, "Canción añadida a playlist");
+
+						} else {
+
+							javax.swing.JOptionPane.showMessageDialog(null, "No se pudo añadir");
+						}
+					}
+				}
+			}
+		});
 		lblAñadir.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		lblAñadir.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/añadir.png")));
+		lblAñadir.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/añadir.png")));
 		lblAñadir.setVerticalAlignment(SwingConstants.TOP);
 		lblAñadir.setFont(new Font("Arial", Font.BOLD, 15));
 		lblAñadir.setForeground(new Color(0, 100, 0));
@@ -179,16 +253,35 @@ public class VentanaReproducción extends JFrame {
 		panelCardsCenter.setLayout(new BoxLayout(panelCardsCenter, BoxLayout.Y_AXIS));
 
 		JPanel panelImage = new JPanel();
-		panelImage.setBorder(new LineBorder(new Color(0, 128, 0)));
+		panelImage.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelImage.setBackground(new Color(240, 240, 240));
-		panelImage.setPreferredSize(new Dimension(500, 300));
-		panelImage.setMaximumSize(new Dimension(500, 300));
+		panelImage.setPreferredSize(new Dimension(220, 220));
+		panelImage.setMaximumSize(new Dimension(220, 220));
 		panelImage.setAlignmentX(Component.CENTER_ALIGNMENT);
 		panelCardsCenter.add(panelImage);
 
 		JLabel lblImage = new JLabel("");
-		lblImage.setPreferredSize(new Dimension(500, 300));
-		lblImage.setMaximumSize(new Dimension(500, 300));
+		if (cancionSeleccionada != null && cancionSeleccionada.getAlbum() != null) {
+
+			String rutaImagen = "/images/albumes/" + cancionSeleccionada.getAlbum().getImagenPortada();
+
+			if (VentanaReproduccion.class.getResource(rutaImagen) != null) {
+
+				ImageIcon icon = new ImageIcon(VentanaReproduccion.class.getResource(rutaImagen));
+
+				Image img = icon.getImage();
+
+				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
+
+				lblImage.setIcon(new ImageIcon(imgEscalada));
+
+			} else {
+
+				lblImage.setText("Imagen no disponible");
+			}
+		}
+		lblImage.setPreferredSize(new Dimension(220, 220));
+		lblImage.setMaximumSize(new Dimension(220, 220));
 		panelImage.add(lblImage);
 
 		// SPACE
@@ -214,11 +307,20 @@ public class VentanaReproducción extends JFrame {
 		panelPlay.add(panelAnterior);
 
 		JLabel lblAnterior = new JLabel("            Anterior");
+		lblAnterior.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (posicionActual > 0) {
+					new VentanaReproduccion(controlador, canciones, posicionActual - 1).setVisible(true);
+					dispose();
+				}
+			}
+		});
 		lblAnterior.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAnterior.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblAnterior.setOpaque(true);
 		lblAnterior.setBackground(new Color(240, 240, 240));
-		lblAnterior.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/anterior.png")));
+		lblAnterior.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/anterior.png")));
 		lblAnterior.setFont(new Font("Arial", Font.BOLD, 15));
 		lblAnterior.setForeground(new Color(0, 100, 0));
 		lblAnterior.addMouseListener(new MouseAdapter() {
@@ -245,41 +347,41 @@ public class VentanaReproducción extends JFrame {
 		panelPlay.add(panelPlayCenter);
 		panelPlayCenter.setLayout(new GridLayout(0, 1, 0, 0));
 
-		 lblPlay = new JLabel("Play");
+		lblPlay = new JLabel("Play");
 		lblPlay.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblPlay.setOpaque(true);
 		lblPlay.setBackground(new Color(240, 240, 240));
-		lblPlay.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/play.png")));
+		lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
 		lblPlay.setHorizontalAlignment(SwingConstants.CENTER);
 		lblPlay.setFont(new Font("Arial", Font.BOLD, 15));
 		lblPlay.setForeground(new Color(0, 100, 0));
 
 		lblPlay.addMouseListener(new MouseAdapter() {
 
-		    @Override
-		    public void mouseClicked(MouseEvent e) {
-		        if (!isPlaying) {
-		            isPlaying = true;
-		            lblPlay.setText("Pause");
-		            lblPlay.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/pause.png")));
-		            timer.start();
-		        } else {
-		            isPlaying = false;
-		            lblPlay.setText("Play");
-		            lblPlay.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/play.png")));
-		            timer.stop();
-		        }
-		    }
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (!isPlaying) {
+					isPlaying = true;
+					lblPlay.setText("Pause");
+					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/pause.png")));
+					timer.start();
+				} else {
+					isPlaying = false;
+					lblPlay.setText("Play");
+					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
+					timer.stop();
+				}
+			}
 
-		    @Override
-		    public void mouseEntered(MouseEvent e) {
-		        lblPlay.setBackground(new Color(153, 204, 153));
-		    }
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				lblPlay.setBackground(new Color(153, 204, 153));
+			}
 
-		    @Override
-		    public void mouseExited(MouseEvent e) {
-		        lblPlay.setBackground(new Color(240, 240, 240));
-		    }
+			@Override
+			public void mouseExited(MouseEvent e) {
+				lblPlay.setBackground(new Color(240, 240, 240));
+			}
 		});
 		panelPlayCenter.add(lblPlay);
 
@@ -296,7 +398,14 @@ public class VentanaReproducción extends JFrame {
 			public void mouseExited(MouseEvent e) {
 				panelSiguiente.setBackground(new Color(240, 240, 240));
 			}
-			
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (posicionActual < canciones.size() - 1) {
+					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
+					dispose();
+				}
+			}
 
 		});
 		panelSiguiente.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -317,9 +426,21 @@ public class VentanaReproducción extends JFrame {
 
 		JLabel lblSimbolo = new JLabel("");
 		lblSimbolo.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblSimbolo.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/siguiente.png")));
+		lblSimbolo.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/siguiente.png")));
 		panelSiguiente.add(lblSimbolo);
 
+		MouseAdapter siguienteListener = new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (posicionActual < canciones.size() - 1) {
+					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
+					dispose();
+				}
+			}
+		};
+
+		lblSiguiente.addMouseListener(siguienteListener);
+		lblSimbolo.addMouseListener(siguienteListener);
 		panelCardsCenter.add(Box.createVerticalStrut(20));
 
 		JPanel panelInformacion = new JPanel();
@@ -328,15 +449,11 @@ public class VentanaReproducción extends JFrame {
 		panelInformacion.setLayout(new GridLayout(0, 1, 0, 0));
 		panelCardsCenter.add(panelInformacion);
 
-		JTextArea textAreaInformacion = new JTextArea();
-		textAreaInformacion.setRows(5);
-		textAreaInformacion.setEditable(false);
-		textAreaInformacion.setText("INFORMACION" + " \nCancion:" + " \nAlbum:" + " \nArtista:" + " \nDuracion:");
-		panelInformacion.add(textAreaInformacion);
-		
+		cargarInformacionCancion(panelInformacion);
+
 		panelCardsCenter.add(Box.createVerticalStrut(10));
 
-		lblContador = new JLabel("0:00 / 3:54");
+		lblContador = new JLabel("0:00 / " + formatearTiempo(duracionTotal));
 		lblContador.setHorizontalAlignment(SwingConstants.CENTER);
 		lblContador.setFont(new Font("Arial", Font.BOLD, 14));
 		lblContador.setForeground(new Color(0, 100, 0));
@@ -354,27 +471,96 @@ public class VentanaReproducción extends JFrame {
 		panelCardsCenter.add(progressBar);
 
 		timer = new Timer(1000, new ActionListener() {
-		    @Override
-		    public void actionPerformed(ActionEvent e) {
-		        segundosActuales++;
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				segundosActuales++;
 
-		        lblContador.setText(formatearTiempo(segundosActuales) + " / " + formatearTiempo(duracionTotal));
-		        progressBar.setValue(segundosActuales);
+				lblContador.setText(formatearTiempo(segundosActuales) + " / " + formatearTiempo(duracionTotal));
+				progressBar.setValue(segundosActuales);
 
-		        if (segundosActuales >= duracionTotal) {
-		            timer.stop();
-		            isPlaying = false;
-		            lblPlay.setText("Play");
-		            lblPlay.setIcon(new ImageIcon(VentanaReproducción.class.getResource("/images/icones/play.png")));
-		        }
-		    }
+				if (segundosActuales >= duracionTotal) {
+					timer.stop();
+					isPlaying = false;
+					lblPlay.setText("Play");
+					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
+				}
+			}
 		});
-		
 	}
+
+	/**
+	 * Carga la información de la canción seleccionada También controla posibles
+	 * valores null para evitar errores de ejecución.
+	 *
+	 * @param panelInformacion panel donde se añadirá el JTextArea.
+	 */
+	private void cargarInformacionCancion(JPanel panelInformacion) {
+
+		JTextArea textAreaInformacion = new JTextArea();
+		textAreaInformacion.setRows(5);
+		textAreaInformacion.setEditable(false);
+
+		String tituloCancion = "";
+		String tituloAlbum = "";
+		String artista = "";
+
+		if (cancionSeleccionada != null) {
+
+			tituloCancion = cancionSeleccionada.getTitulo();
+
+			if (cancionSeleccionada.getAlbum() != null) {
+
+				tituloAlbum = cancionSeleccionada.getAlbum().getTitulo();
+
+				if (cancionSeleccionada.getAlbum().getArtista() != null) {
+
+					artista = cancionSeleccionada.getAlbum().getArtista().getNombre();
+				}
+			}
+		}
+
+		textAreaInformacion.setText("INFORMACION" + "\nCancion: " + tituloCancion + "\nAlbum: " + tituloAlbum
+				+ "\nArtista: " + artista + "\nDuracion: " + formatearTiempo(duracionTotal));
+
+		panelInformacion.add(textAreaInformacion);
+	}
+
 	private String formatearTiempo(int segundos) {
-	    int minutos = segundos / 60;
-	    int seg = segundos % 60;
-	    return minutos + ":" + String.format("%02d", seg);
+		int minutos = segundos / 60;
+		int seg = segundos % 60;
+		return minutos + ":" + String.format("%02d", seg);
+	}
+
+	public Controlador getControlador() {
+		return controlador;
+	}
+
+	public void setControlador(Controlador controlador) {
+		this.controlador = controlador;
+	}
+
+	public Cancion getCancionSeleccionada() {
+		return cancionSeleccionada;
+	}
+
+	public void setCancionSeleccionada(Cancion cancionSeleccionada) {
+		this.cancionSeleccionada = cancionSeleccionada;
+	}
+
+	public ArrayList<Cancion> getCanciones() {
+		return canciones;
+	}
+
+	public void setCanciones(ArrayList<Cancion> canciones) {
+		this.canciones = canciones;
+	}
+
+	public int getPosicionActual() {
+		return posicionActual;
+	}
+
+	public void setPosicionActual(int posicionActual) {
+		this.posicionActual = posicionActual;
 	}
 
 }
