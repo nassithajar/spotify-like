@@ -1,18 +1,14 @@
 package Controlador;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
-import Modelo.POO.Musico;
-import Modelo.POO.Podcast;
-import Modelo.POO.Podcaster;
 import Modelo.DAO.*;
-import Modelo.POO.Album;
-import Modelo.POO.Cancion;
-import Modelo.POO.Cliente;
-import Modelo.POO.ClienteFree;
-import Modelo.POO.ClientePremium;
-import Modelo.POO.Usuario;
+import Modelo.POO.*;
 import Modelo.POO.enums.TipoUsuario;
 import Modelo.POO.excepciones.LoginIncorrectoException;
 import Modelo.POO.excepciones.RegistroInvalidoException;
@@ -26,6 +22,7 @@ public class Controlador {
 // ==================== DAOs ====================
 	private UsuarioDAO usuarioDAO = new UsuarioDAO();
 	private PodcastDAO podcastDAO = new PodcastDAO();
+	private PlaylistDAO playlistDAO = new PlaylistDAO();
 
 	// Usuario que ha iniciado sesión
 	private Usuario usuarioActivo;
@@ -202,5 +199,104 @@ public class Controlador {
 
 		return dao.añadirCancionPlaylist(idUsuario, nombrePlaylist, idCancion);
 	}
+
+// ---- PLAYLIST -------------------------------------------------------
+public ArrayList<Playlist> getPlaylistsUsuario() {
+    if (usuarioActivo == null) {
+        return new ArrayList<>();
+    }
+    return playlistDAO.obtenerPorUsuario(usuarioActivo.getIdUsuario());
+}
+
+public boolean crearPlaylist(String titulo) throws LimiteFreeException {
+    if (usuarioActivo == null) {
+        return false;
+    }
+    Cliente c = getClienteActivo();
+    int total = playlistDAO.contarPorUsuario(usuarioActivo.getIdUsuario());
+    if (c != null && !c.crearPlaylist(total)) {
+        throw new LimiteFreeException("Un cliente FREE no puede tener mas de "
+                + ClienteFree.MAX_PLAYLISTS + " playlists. Hazte Premium.");
+    }
+    return playlistDAO.crear(titulo, usuarioActivo.getIdUsuario());
+}
+
+public boolean borrarPlaylist(int idPlaylist) {
+    return playlistDAO.borrar(idPlaylist);
+}
+
+public boolean anadirCancionPlaylist(int idPlaylist, int idCancion) throws LimiteFreeException {
+    Cliente c = getClienteActivo();
+    int total = playlistDAO.contarCanciones(idPlaylist);
+    if (c != null && !c.puedeAnadirCancionAPlaylist(total)) {
+        throw new LimiteFreeException("Un cliente FREE no puede anadir mas de "
+                + ClienteFree.MAX_CANCIONES_POR_PLAYLIST + " canciones por playlist.");
+    }
+    return playlistDAO.agregarCancion(idPlaylist, idCancion);
+}
+
+public boolean quitarCancionPlaylist(int idPlaylist, int idCancion) {
+    return playlistDAO.quitarCancion(idPlaylist, idCancion);
+}
+
+public ArrayList<Cancion> getCancionesPlaylist(int idPlaylist) {
+    return playlistDAO.obtenerCanciones(idPlaylist);
+}
+
+public Playlist getPlaylistById(int idPlaylist) {
+    return playlistDAO.obtenerPorId(idPlaylist);
+}
+
+public void exportarPlaylists(String ruta) throws IOException {
+    if (usuarioActivo == null) {
+        throw new IOException("No hay usuario activo");
+    }
+    List<Playlist> lista = getPlaylistsUsuario();
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter(ruta))) {
+        for (Playlist p : lista) {
+            bw.write("#Playlist:" + p.getTitulo());
+            bw.newLine();
+            for (Cancion c : p.getCanciones()) {
+                bw.write(c.getIdAudio() + ";" + c.getTitulo() + ";" + c.getDuracion());
+                bw.newLine();
+            }
+        }
+    }
+}
+
+public void importarPlaylists(String ruta) throws IOException, LimiteFreeException {
+    if (usuarioActivo == null) {
+        throw new IOException("No hay usuario activo");
+    }
+
+    // Borrar playlists actuales
+    for (Playlist p : getPlaylistsUsuario()) {
+        playlistDAO.borrar(p.getIdPlaylist());
+    }
+
+    try (BufferedReader br = new BufferedReader(new FileReader(ruta))) {
+        String linea;
+        int idPlaylistActual = -1;
+
+        while ((linea = br.readLine()) != null) {
+            linea = linea.trim();
+            if (linea.isEmpty()) continue;
+
+            if (linea.startsWith("#Playlist:")) {
+                String titulo = linea.substring("#Playlist:".length()).trim();
+                crearPlaylist(titulo);
+                List<Playlist> ps = getPlaylistsUsuario();
+                idPlaylistActual = ps.isEmpty() ? -1 : ps.get(0).getIdPlaylist();
+            } else if (idPlaylistActual > 0) {
+                String[] partes = linea.split(";");
+                try {
+                    int idCancion = Integer.parseInt(partes[0]);
+                    anadirCancionPlaylist(idPlaylistActual, idCancion);
+                } catch (NumberFormatException e) {}
+            }
+        }
+    }
+}
+------------------------------------------------------------------------------
 	
 }
