@@ -246,7 +246,75 @@ public class ArtistaDAO {
 	}
 
 
+	public Artista obtenerPorId(int idArtista) {
 
+		Artista artista = null;
+
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
+
+		try {
+
+			conn = DBUtils.getConnection();
+
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_ARTISTA_BY_ID);
+			stmt.setInt(1, idArtista);
+
+			rs = stmt.executeQuery();
+
+			if (rs.next()) {
+
+				if ("MUSICO".equals(rs.getString("tipo"))) {
+
+					Musico musico = new Musico();
+					musico.setIdArtista(rs.getInt("id_artista"));
+					musico.setNombre(rs.getString("nombre"));
+					musico.setImagen(rs.getString("imagen"));
+					musico.setGenero(rs.getString("genero"));
+					musico.setDescripcion(rs.getString("descripcion"));
+					artista = musico;
+
+				} else {
+
+					Podcaster podcaster = new Podcaster();
+					podcaster.setIdArtista(rs.getInt("id_artista"));
+					podcaster.setNombre(rs.getString("nombre"));
+					podcaster.setImagen(rs.getString("imagen"));
+					podcaster.setGenero(rs.getString("genero"));
+					podcaster.setDescripcion(rs.getString("descripcion"));
+					artista = podcaster;
+				}
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error ArtistaDAO obtenerPorId: " + e.getMessage());
+
+		} finally {
+
+			try {
+
+				if (rs != null) {
+					rs.close();
+				}
+
+				if (stmt != null) {
+					stmt.close();
+				}
+
+				if (conn != null) {
+					conn.close();
+				}
+
+			} catch (Exception e) {
+
+				System.out.println(e.getMessage());
+			}
+		}
+
+		return artista;
+	}
 
 
 

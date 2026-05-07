@@ -1,6 +1,5 @@
 package Vista.ClienteVentanas;
 
-import java.awt.EventQueue;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -9,6 +8,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import Controlador.Controlador;
+import Modelo.POO.Playlist;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -31,25 +31,7 @@ public class VentanaMenu extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private Controlador controlador;
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Controlador controlador = new Controlador();
-					VentanaMenu frame = new VentanaMenu(controlador);
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-					
-				}
-			}
-		});
-	}
-	
-
+	private  Playlist playlist;
 	/**
 	 * Create the frame.
 	 */
@@ -57,7 +39,8 @@ public class VentanaMenu extends JFrame {
 		this.setControlador(controlador);
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Menu Principal");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 612, 505);
@@ -86,7 +69,6 @@ public class VentanaMenu extends JFrame {
 		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
 
-		
 		String nombreUsuario = "Usuario";
 
 		if (controlador.getUsuarioActivo() != null) {
@@ -105,7 +87,7 @@ public class VentanaMenu extends JFrame {
 		panelFooter.setLayout(new BorderLayout(0, 0));
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-		//LEFT PANEL
+		// LEFT PANEL
 		JPanel panelLeft = new JPanel();
 		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
@@ -126,21 +108,20 @@ public class VentanaMenu extends JFrame {
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
-		
-		//RIGHT PANEL
+
+		// RIGHT PANEL
 		JPanel panelRight = new JPanel();
 		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelRight.setOpaque(false);
 		panelFooter.add(panelRight, BorderLayout.EAST);
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		
-		
+
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(e -> {
 
-		    new VentanaPerfil(controlador).setVisible(true);
+			new VentanaPerfil(controlador).setVisible(true);
 
-		    dispose();
+			dispose();
 
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
@@ -148,8 +129,7 @@ public class VentanaMenu extends JFrame {
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelRight.add(btnPerfil);
-		
-		
+
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
@@ -168,7 +148,7 @@ public class VentanaMenu extends JFrame {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				new VentanaArtistas(controlador).setVisible(true);
-			    dispose();
+				dispose();
 			}
 		});
 		panelMusica.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -228,7 +208,7 @@ public class VentanaMenu extends JFrame {
 		panelPlaylist.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				new VentanaPlaylist(controlador).setVisible(true);
+				new VentanaPlaylist(controlador,playlist).setVisible(true);
 				dispose();
 			}
 		});
@@ -237,7 +217,6 @@ public class VentanaMenu extends JFrame {
 		panelPlaylist.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 		panelCards.add(panelPlaylist);
 		panelPlaylist.setLayout(new BorderLayout(0, 0));
-		
 
 		JLabel lblIconePlaylist = new JLabel();
 		lblIconePlaylist.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconoPlaylist.png")));
@@ -256,11 +235,9 @@ public class VentanaMenu extends JFrame {
 
 	}
 
-
 	public Controlador getControlador() {
 		return controlador;
 	}
-
 
 	public void setControlador(Controlador controlador) {
 		this.controlador = controlador;

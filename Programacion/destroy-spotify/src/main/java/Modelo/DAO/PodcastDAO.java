@@ -37,8 +37,16 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -65,8 +73,16 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -88,8 +104,16 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -114,9 +138,21 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return podcast;
 	}
@@ -140,9 +176,21 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return lista;
 	}
@@ -167,9 +215,21 @@ public class PodcastDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return lista;
 	}

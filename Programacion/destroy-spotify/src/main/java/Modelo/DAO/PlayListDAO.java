@@ -24,8 +24,7 @@ public class PlayListDAO {
 
 			Connection conn = DBUtils.getConnection();
 
-			PreparedStatement stmt1 = conn.prepareStatement(
-					SQL_Queries.SELECT_PLAYLIST_BY_USUARIO_NOMBRE);
+			PreparedStatement stmt1 = conn.prepareStatement(SQL_Queries.SELECT_PLAYLIST_BY_USUARIO_NOMBRE);
 
 			stmt1.setInt(1, idUsuario);
 			stmt1.setString(2, nombrePlaylist);
@@ -36,8 +35,7 @@ public class PlayListDAO {
 
 				int idPlaylist = rs.getInt("id_playlist");
 
-				PreparedStatement stmt2 = conn.prepareStatement(
-						SQL_Queries.INSERT_CANCION_PLAYLIST);
+				PreparedStatement stmt2 = conn.prepareStatement(SQL_Queries.INSERT_CANCION_PLAYLIST);
 
 				stmt2.setInt(1, idPlaylist);
 				stmt2.setInt(2, idCancion);
@@ -54,6 +52,7 @@ public class PlayListDAO {
 
 		return false;
 	}
+
 //MOHAMMED -------------------------------------------------------------------------------------------
 // Crear playlist (limite FREE controlado por trigger)
 	public boolean crear(String titulo, int idUsuario) {
@@ -73,8 +72,16 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -96,8 +103,16 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -120,8 +135,16 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -144,8 +167,16 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return ok;
 	}
@@ -170,9 +201,21 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return playlist;
 	}
@@ -197,9 +240,21 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return lista;
 	}
@@ -224,9 +279,21 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return total;
 	}
@@ -251,9 +318,21 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return total;
 	}
@@ -281,9 +360,21 @@ public class PlayListDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return lista;
 	}

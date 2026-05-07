@@ -3,7 +3,7 @@ package Vista.ClienteVentanas;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.EventQueue;
+
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
@@ -39,26 +39,6 @@ public class VentanaArtista extends JFrame {
 	private JPanel contentPane;
 	private Controlador controlador;
 	private Musico musicoSeleccionado;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Controlador controlador = new Controlador();
-					Musico m = new Musico();
-					VentanaArtista frame = new VentanaArtista(controlador, m);
-					frame.setVisible(true);
-
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
 	/**
 	 * Create the frame.
 	 * 

@@ -45,4 +45,40 @@ public class CancionDAO {
 
 	        return lista;
 	    }
+	   
+	   public Cancion obtenerPorId(int idCancion) {
+
+			Cancion cancion = null;
+
+			try {
+
+				Connection conn = DBUtils.getConnection();
+
+				PreparedStatement stmt = conn.prepareStatement(SQL_Queries.SELECT_CANCION_BY_ID);
+
+				stmt.setInt(1, idCancion);
+
+				ResultSet rs = stmt.executeQuery();
+
+				if (rs.next()) {
+
+					cancion = new Cancion();
+
+					cancion.setIdAudio(rs.getInt("id_audio"));
+					cancion.setTitulo(rs.getString("titulo"));
+					cancion.setDuracion(rs.getInt("duracion"));
+					cancion.setImagen(rs.getString("imagen"));
+				}
+
+				rs.close();
+				stmt.close();
+				conn.close();
+
+			} catch (Exception e) {
+
+				System.out.println("Error CancionDAO obtenerPorId: " + e.getMessage());
+			}
+
+			return cancion;
+		}
 }

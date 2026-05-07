@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.FileWriter;
 import java.util.ArrayList;
 
 import javax.swing.Timer;
@@ -168,6 +169,42 @@ public class VentanaReproduccion extends JFrame {
 		panelCentro.add(panelHeaderCenter, BorderLayout.NORTH);
 
 		JLabel lblFichero = new JLabel("Exportar a Fichero");
+		lblFichero.addMouseListener(new MouseAdapter() {
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+
+				try {
+
+					FileWriter fw = new FileWriter( "Fichero/ " + cancionSeleccionada.getTitulo() + ".txt");
+
+					fw.write("CANCION\n");
+					fw.write("-------------------\n");
+
+					fw.write("Titulo: " + cancionSeleccionada.getTitulo() + "\n");
+
+					if (cancionSeleccionada.getAlbum() != null) {
+
+						fw.write("Album: " + cancionSeleccionada.getAlbum().getTitulo() + "\n");
+
+						if (cancionSeleccionada.getAlbum().getArtista() != null) {
+
+							fw.write("Artista: " + cancionSeleccionada.getAlbum().getArtista().getNombre() + "\n");
+						}
+					}
+
+					fw.write("Duracion: " + formatearTiempo(duracionTotal));
+
+					fw.close();
+
+					javax.swing.JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
+
+				} catch (Exception ex) {
+
+					javax.swing.JOptionPane.showMessageDialog(null, "Error exportando fichero");
+				}
+			}
+		});
 		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblFichero.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/exportar.png")));
 		lblFichero.setHorizontalAlignment(SwingConstants.LEFT);
