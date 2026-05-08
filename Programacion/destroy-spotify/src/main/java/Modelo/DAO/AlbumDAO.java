@@ -59,4 +59,70 @@ public class AlbumDAO {
 
 		return lista;
 	}
+	public Album obtenerPorId(int idAlbum) {
+
+		Album album = null;
+
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
+
+		try {
+
+			conn = DBUtils.getConnection();
+
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUM_BY_ID_CON_ARTISTA);
+
+			stmt.setInt(1, idAlbum);
+
+			rs = stmt.executeQuery();
+
+			if (rs.next()) {
+
+				Musico musico = new Musico();
+
+				musico.setIdArtista(rs.getInt("id_artista"));
+				musico.setNombre(rs.getString("nombre_artista"));
+
+				album = new Album(
+						rs.getInt("id_album"),
+						rs.getString("titulo"),
+						rs.getString("genero"),
+						rs.getString("descripcion"),
+						rs.getInt("anio_publicacion"),
+						rs.getString("imagen_portada"),
+						musico
+				);
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error AlbumDAO obtenerPorId: " + e.getMessage());
+
+		} finally {
+
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+			} catch (Exception e) {
+			}
+
+			try {
+				if (stmt != null) {
+					stmt.close();
+				}
+			} catch (Exception e) {
+			}
+
+			try {
+				if (conn != null) {
+					conn.close();
+				}
+			} catch (Exception e) {
+			}
+		}
+
+		return album;
+	}
 }

@@ -270,9 +270,14 @@ public class VentanaReproduccion extends JFrame {
 
 						} else {
 
-							javax.swing.JOptionPane.showMessageDialog(null, "No se pudo añadir");
+							javax.swing.JOptionPane.showMessageDialog(null,
+									"Esta canción ya está añadida en esta playlist o la playlist no existe");
 						}
 					}
+
+				} else {
+
+					javax.swing.JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
 				}
 			}
 		});

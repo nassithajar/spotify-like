@@ -8,7 +8,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import Controlador.Controlador;
-import Modelo.POO.Playlist;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -31,7 +30,6 @@ public class VentanaMenu extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private Controlador controlador;
-	private  Playlist playlist;
 	/**
 	 * Create the frame.
 	 */
@@ -208,10 +206,11 @@ public class VentanaMenu extends JFrame {
 		panelPlaylist.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				new VentanaPlaylist(controlador,playlist).setVisible(true);
+				new VentanaGestionPlaylist(controlador).setVisible(true);
 				dispose();
 			}
 		});
+		
 		panelPlaylist.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelPlaylist.setBackground(new Color(245, 255, 250));
 		panelPlaylist.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));

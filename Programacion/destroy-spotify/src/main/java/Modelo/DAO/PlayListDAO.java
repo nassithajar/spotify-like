@@ -20,6 +20,8 @@ public class PlayListDAO {
 // HAJAR --------------------------------------------------------------------------------------------------
 	public boolean añadirCancionPlaylist(int idUsuario, String nombrePlaylist, int idCancion) {
 
+		boolean ok = false;
+
 		try {
 
 			Connection conn = DBUtils.getConnection();
@@ -35,24 +37,48 @@ public class PlayListDAO {
 
 				int idPlaylist = rs.getInt("id_playlist");
 
-				PreparedStatement stmt2 = conn.prepareStatement(SQL_Queries.INSERT_CANCION_PLAYLIST);
+				PreparedStatement stmtExiste = conn.prepareStatement(SQL_Queries.SELECT_CANCION_EXISTE_PLAYLIST);
 
-				stmt2.setInt(1, idPlaylist);
-				stmt2.setInt(2, idCancion);
+				stmtExiste.setInt(1, idPlaylist);
+				stmtExiste.setInt(2, idCancion);
 
-				int filas = stmt2.executeUpdate();
+				ResultSet rsExiste = stmtExiste.executeQuery();
 
-				return filas > 0;
+				if (rsExiste.next()) {
+
+					ok = false;
+
+				} else {
+
+					PreparedStatement stmt2 = conn.prepareStatement(SQL_Queries.INSERT_CANCION_PLAYLIST);
+
+					stmt2.setInt(1, idPlaylist);
+					stmt2.setInt(2, idCancion);
+
+					int filas = stmt2.executeUpdate();
+
+					if (filas > 0) {
+						ok = true;
+					}
+
+					stmt2.close();
+				}
+
+				rsExiste.close();
+				stmtExiste.close();
 			}
+
+			rs.close();
+			stmt1.close();
+			conn.close();
 
 		} catch (Exception e) {
 
 			System.out.println(e.getMessage());
 		}
 
-		return false;
+		return ok;
 	}
-
 //MOHAMMED -------------------------------------------------------------------------------------------
 // Crear playlist (limite FREE controlado por trigger)
 	public boolean crear(String titulo, int idUsuario) {
@@ -386,6 +412,68 @@ public class PlayListDAO {
 		playlist.setFechaCreacion(rs.getDate("fecha_creacion").toLocalDate());
 		playlist.setCliente((Cliente) usuarioDAO.obtenerPorId(rs.getInt("id_usuario")));
 		playlist.setCanciones(obtenerCanciones(playlist.getIdPlaylist()));
+		return playlist;
+	}
+
+	/**
+	 * Obtiene una playlist concreta de un usuario por su titulo.
+	 *
+	 * @param idUsuario identificador del usuario propietario de la playlist
+	 * @param titulo    titulo de la playlist que se quiere buscar
+	 * @return playlist encontrada o null si no existe
+	 */
+	public Playlist obtenerPorUsuarioYTitulo(int idUsuario, String titulo) {
+
+		Playlist playlist = null;
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
+
+		try {
+
+			conn = DBUtils.getConnection();
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_PLAYLIST_BY_USUARIO_TITULO);
+			stmt.setInt(1, idUsuario);
+			stmt.setString(2, titulo);
+
+			rs = stmt.executeQuery();
+
+			if (rs.next()) {
+				playlist = mapearPlaylist(rs);
+			}
+
+		} catch (SQLException sql) {
+
+			System.out.println("Error con BBDD " + sql.getMessage());
+
+		} catch (Exception e) {
+
+			System.out.println("Error generico " + e.getMessage());
+
+		} finally {
+
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+			} catch (Exception e) {
+			}
+
+			try {
+				if (stmt != null) {
+					stmt.close();
+				}
+			} catch (Exception e) {
+			}
+
+			try {
+				if (conn != null) {
+					conn.close();
+				}
+			} catch (Exception e) {
+			}
+		}
+
 		return playlist;
 	}
 

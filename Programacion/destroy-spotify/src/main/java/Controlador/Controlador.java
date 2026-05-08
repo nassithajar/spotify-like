@@ -300,10 +300,10 @@ public class Controlador {
 
 					crearPlaylist(titulo);
 
-					List<Playlist> ps = getPlaylistsUsuario();
+					Playlist nueva = getPlaylistPorTitulo(titulo);
 
-					if (!ps.isEmpty()) {
-						idPlaylistActual = ps.get(0).getIdPlaylist();
+					if (nueva != null) {
+					    idPlaylistActual = nueva.getIdPlaylist();
 					}
 
 				} else if (idPlaylistActual > 0) {
@@ -330,6 +330,22 @@ public class Controlador {
 		ReproduccionDAO dao = new ReproduccionDAO();
 
 		return dao.contarReproduccionesAudio(idAudio);
+	}
+	/**
+	 * Busca una playlist del usuario activo por titulo.
+	 *
+	 * @param titulo titulo de la playlist
+	 * @return playlist encontrada o null si no hay usuario activo o no existe
+	 */
+	public Playlist getPlaylistPorTitulo(String titulo) {
+
+	    Playlist playlist = null;
+
+	    if (usuarioActivo != null) {
+	        playlist = playlistDAO.obtenerPorUsuarioYTitulo(usuarioActivo.getIdUsuario(), titulo);
+	    }
+
+	    return playlist;
 	}
 
 }
