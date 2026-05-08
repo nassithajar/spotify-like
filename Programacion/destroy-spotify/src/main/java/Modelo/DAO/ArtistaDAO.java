@@ -67,6 +67,7 @@ public class ArtistaDAO {
 
 		return lista;
 	}
+
 	/**
 	 * Calcula el número total de reproducciones de un artista.
 	 * 
@@ -113,6 +114,7 @@ public class ArtistaDAO {
 
 		return total;
 	}
+
 	/**
 	 * Obtiene un artista específico a partir de su id.
 	 * 
@@ -168,36 +170,49 @@ public class ArtistaDAO {
 
 		return artista;
 	}
+
 	public ArrayList<String> getAlbumesPorArtista(int idArtista) {
-	    ArrayList<String> lista = new ArrayList<>();
+		ArrayList<String> lista = new ArrayList<>();
 
-	    Connection conn = null;
-	    PreparedStatement stmt = null;
-	    ResultSet rs = null;
+		Connection conn = null;
+		PreparedStatement stmt = null;
+		ResultSet rs = null;
 
-	    try {
-	        conn = DBUtils.getConnection();
-	        stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA);
-	        stmt.setInt(1, idArtista);
+		try {
+			conn = DBUtils.getConnection();
+			stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA);
+			stmt.setInt(1, idArtista);
 
-	        rs = stmt.executeQuery();
+			rs = stmt.executeQuery();
 
-	        while (rs.next()) {
-	            String titulo = rs.getString("titulo");
-	            int anio = rs.getInt("anio_publicacion");
+			while (rs.next()) {
+				String titulo = rs.getString("titulo");
+				int anio = rs.getInt("anio_publicacion");
 
-	            lista.add(titulo + " (" + anio + ")");
-	        }
+				lista.add(titulo + " (" + anio + ")");
+			}
 
-	    } catch (Exception e) {
-	        System.out.println("Error albums: " + e.getMessage());
-	    } finally {
-	        try { if (rs != null) rs.close(); } catch (Exception e) {}
-	        try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-	        try { if (conn != null) conn.close(); } catch (Exception e) {}
-	    }
+		} catch (Exception e) {
+			System.out.println("Error albums: " + e.getMessage());
+		} finally {
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
+		}
 
-	    return lista;
+		return lista;
 	}
 // Metodos MOHAMMED ------------------------------------------------
 
@@ -220,9 +235,21 @@ public class ArtistaDAO {
 		} catch (Exception e) {
 			System.out.println("Error generico " + e.getMessage());
 		} finally {
-			try { if (rs != null) rs.close(); } catch (Exception e) {}
-			try { if (stmt != null) stmt.close(); } catch (Exception e) {}
-			try { if (conn != null) conn.close(); } catch (Exception e) {}
+			try {
+				if (rs != null)
+					rs.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (stmt != null)
+					stmt.close();
+			} catch (Exception e) {
+			}
+			try {
+				if (conn != null)
+					conn.close();
+			} catch (Exception e) {
+			}
 		}
 		return lista;
 	}
@@ -244,7 +271,6 @@ public class ArtistaDAO {
 			return new Podcaster(id, nombre, imagen, genero, desc);
 		}
 	}
-
 
 	public Artista obtenerPorId(int idArtista) {
 
@@ -315,7 +341,5 @@ public class ArtistaDAO {
 
 		return artista;
 	}
-
-
 
 }

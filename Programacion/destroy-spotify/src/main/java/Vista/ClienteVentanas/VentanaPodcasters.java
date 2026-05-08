@@ -38,7 +38,7 @@ public class VentanaPodcasters extends JFrame {
 
 	public VentanaPodcasters(Controlador controlador) {
 
-		this.controlador = controlador;
+		this.setControlador(controlador);
 		this.podcasters = controlador.getPodcasters();
 
 		setFont(new Font("Dialog", Font.BOLD, 14));
@@ -243,7 +243,7 @@ public class VentanaPodcasters extends JFrame {
 
 		JLabel lblDescripcionValor = new JLabel("");
 		lblDescripcionValor.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblDescripcionValor.setBounds(110, 118, 200, 45);
+		lblDescripcionValor.setBounds(110, 119, 200, 35);
 		panelInfoCenter.add(lblDescripcionValor);
 
 		JPanel panelFoto = new JPanel();
@@ -337,5 +337,13 @@ public class VentanaPodcasters extends JFrame {
 				lblImage.setText("Imagen no disponible");
 			}
 		}
+	}
+
+	public Controlador getControlador() {
+		return controlador;
+	}
+
+	public void setControlador(Controlador controlador) {
+		this.controlador = controlador;
 	}
 }

@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 
 import java.awt.Dimension;
-import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Font;
 
@@ -41,27 +40,7 @@ public class VentanaArtistas extends JFrame {
 	private ArrayList<Musico> musicos;
 	private JList<String> list;
 	private DefaultListModel<String> modeloArtistas;
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Controlador controlador=new Controlador();
-					VentanaArtistas frame = new VentanaArtistas(controlador);
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
-	/**
-	 * Create the frame.
-	 * @param controlador 
-	 */
 	public VentanaArtistas(Controlador controlador) {
 		this.controlador = controlador;
 		this.musicos = controlador.getMusicos();

@@ -271,28 +271,42 @@ public class VentanaReproduccionPodcast extends JFrame {
 		panelImage.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelImage.setPreferredSize(new Dimension(220, 220));
 		panelImage.setMaximumSize(new Dimension(220, 220));
+		panelImage.setMinimumSize(new Dimension(220, 220));
 		panelImage.setAlignmentX(Component.CENTER_ALIGNMENT);
 		panelCardsCenter.add(panelImage);
 
 		JLabel lblImage = new JLabel("");
 		lblImage.setHorizontalAlignment(SwingConstants.CENTER);
-
-		if (podcastSeleccionado != null) {
-
-			String rutaImagen = "/images/podcasts/" + podcastSeleccionado.getImagen();
-
-			if (VentanaReproduccionPodcast.class.getResource(rutaImagen) != null) {
-				ImageIcon icon = new ImageIcon(VentanaReproduccionPodcast.class.getResource(rutaImagen));
-				Image img = icon.getImage();
-				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
-				lblImage.setIcon(new ImageIcon(imgEscalada));
-			} else {
-				lblImage.setText("Imagen no disponible");
-			}
-		}
-
 		lblImage.setPreferredSize(new Dimension(220, 220));
 		lblImage.setMaximumSize(new Dimension(220, 220));
+		lblImage.setMinimumSize(new Dimension(220, 220));
+
+		if (podcaster != null) {
+
+			String rutaImagen = "/images/podcasters/" + podcaster.getImagen();
+
+			if (VentanaReproduccionPodcast.class.getResource(rutaImagen) != null) {
+
+				ImageIcon icon = new ImageIcon(VentanaReproduccionPodcast.class.getResource(rutaImagen));
+
+				Image img = icon.getImage();
+
+				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
+
+				lblImage.setIcon(new ImageIcon(imgEscalada));
+				lblImage.setText("");
+
+			} else {
+
+				lblImage.setIcon(null);
+				lblImage.setText("Imagen no disponible");
+			}
+
+		} else {
+
+			lblImage.setText("Sin podcaster");
+		}
+
 		panelImage.add(lblImage);
 
 		panelCardsCenter.add(Box.createVerticalStrut(20));
@@ -319,7 +333,8 @@ public class VentanaReproduccionPodcast extends JFrame {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (posicionActual > 0) {
-					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual - 1,podcaster).setVisible(true);
+					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual - 1, podcaster)
+							.setVisible(true);
 					dispose();
 				}
 			}
@@ -380,7 +395,8 @@ public class VentanaReproduccionPodcast extends JFrame {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (posicionActual < podcasts.size() - 1) {
-					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual + 1,podcaster).setVisible(true);
+					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual + 1, podcaster)
+							.setVisible(true);
 					dispose();
 				}
 			}
