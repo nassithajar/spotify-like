@@ -1,36 +1,19 @@
 package Vista.ClienteVentanas;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Toolkit;
+import java.awt.*;
 import java.time.LocalDate;
-
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
 import Controlador.Controlador;
 import Modelo.POO.excepciones.RegistroInvalidoException;
+import java.awt.Component;
 
 public class VentanaRegistro extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JPanel contentPane;
     
-    // Campos del formulario
+//Campos del formulario ------------------------------------------
     private JTextField txtNombre;
     private JTextField txtApellido;
     private JTextField txtUsuario;
@@ -56,14 +39,14 @@ public class VentanaRegistro extends JFrame {
             VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
         setTitle("Registro de Usuario");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 650, 620);
+        setBounds(100, 100, 800, 700);
 
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
         contentPane.setLayout(new BorderLayout(0, 0));
 
-        // ==================== HEADER ====================
+ // CABECERA -----------------------------------------------
         JPanel panelHeader = new JPanel();
         panelHeader.setBackground(new Color(46, 139, 87));
         panelHeader.setPreferredSize(new Dimension(0, 70));
@@ -80,17 +63,21 @@ public class VentanaRegistro extends JFrame {
         try {
             lblIconMusic.setIcon(new ImageIcon(
                 VentanaRegistro.class.getResource("/images/icones/music.png")));
-        } catch (Exception e) {}
+        }catch(Exception e) {
+        	
+        }
         panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
         JLabel lblIconUser = new JLabel("");
         try {
             lblIconUser.setIcon(new ImageIcon(
                 VentanaRegistro.class.getResource("/images/icones/profil.png")));
-        } catch (Exception e) {}
+        }catch (Exception e) {
+        	
+        }
         panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-        // ==================== FOOTER ====================
+//FOOTER -------------------------------------------------------------------------------------------
         JPanel panelFooter = new JPanel();
         panelFooter.setBackground(new Color(153, 204, 153));
         panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -108,7 +95,9 @@ public class VentanaRegistro extends JFrame {
         try {
             btnAtras.setIcon(new ImageIcon(
                 VentanaRegistro.class.getResource("/images/icones/iconAtras (1).png")));
-        } catch (Exception e) {}
+        } catch(Exception e) {
+        	
+        }
         btnAtras.setPreferredSize(new Dimension(140, 35));
         panelLeft.add(btnAtras);
 
@@ -123,7 +112,7 @@ public class VentanaRegistro extends JFrame {
         btnGuardar.setPreferredSize(new Dimension(140, 35));
         panelRight.add(btnGuardar);
 
-        // ==================== CENTRO ====================
+  //CENTRO ---------------------------------------------------------------------
         JPanel panelCentro = new JPanel();
         panelCentro.setBackground(new Color(240, 255, 240));
         contentPane.add(panelCentro, BorderLayout.CENTER);
@@ -132,39 +121,52 @@ public class VentanaRegistro extends JFrame {
         panelCards.setBackground(new Color(240, 240, 240));
         panelCentro.add(panelCards, BorderLayout.CENTER);
         panelCards.setLayout(new GridLayout(0, 1, 10, 10));
-        panelCards.setBorder(BorderFactory.createEmptyBorder(20, 80, 20, 80));
+        panelCards.setBorder(BorderFactory.createEmptyBorder(80, 80, 20, 80));
 
         Dimension campoDim = new Dimension(250, 35);
-        Dimension labelDim = new Dimension(150, 0);
+        Dimension labelDim = new Dimension(242, 0);
 
-        // Nombre + Apellido en una fila
+        //Nombre + Apellido en una fila
         JPanel pNombreApellido = new JPanel();
         pNombreApellido.setOpaque(false);
         pNombreApellido.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
         panelCards.add(pNombreApellido);
         
         JLabel lblNombre = new JLabel("Nombre:");
-        lblNombre.setPreferredSize(labelDim);
+        lblNombre.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNombre.setForeground(new Color(51, 153, 102));
         pNombreApellido.add(lblNombre);
+        
+        JLabel label = new JLabel("Usuario:");
+        label.setPreferredSize(new Dimension(150, 0));
+        label.setForeground(new Color(51, 153, 102));
+        label.setFont(new Font("Arial", Font.BOLD, 14));
+        
+        pNombreApellido.add(label);
         txtNombre = new JTextField();
-        txtNombre.setPreferredSize(new Dimension(180, 35));
+        txtNombre.setPreferredSize(new Dimension(180, 40));
         pNombreApellido.add(txtNombre);
         
         JLabel lblApellido = new JLabel("Apellido:");
+        lblApellido.setFont(new Font("Arial", Font.BOLD, 14));
+        lblApellido.setForeground(new Color(51, 153, 102));
         pNombreApellido.add(lblApellido);
         txtApellido = new JTextField();
-        txtApellido.setPreferredSize(new Dimension(180, 35));
+        txtApellido.setPreferredSize(new Dimension(200, 40));
         pNombreApellido.add(txtApellido);
 
-        // Usuario
+        //Usuario
         txtUsuario = crearFilaConLabel(panelCards, "Usuario:", new JTextField(), labelDim, campoDim);
+        txtUsuario.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Idioma (combo)
+        //Idioma 
         JPanel pIdioma = new JPanel();
         pIdioma.setOpaque(false);
         pIdioma.setLayout(new BorderLayout(0, 0));
         panelCards.add(pIdioma);
-        JLabel lblIdioma = new JLabel("Idioma:");
+        JLabel lblIdioma = new JLabel("  Idioma:");
+        lblIdioma.setFont(new Font("Arial", Font.BOLD, 14));
+        lblIdioma.setForeground(new Color(51, 153, 102));
         lblIdioma.setPreferredSize(labelDim);
         pIdioma.add(lblIdioma, BorderLayout.WEST);
         cmbIdioma = new JComboBox<>(new String[]{"Euskara", "Castellano", "English"});
@@ -174,21 +176,23 @@ public class VentanaRegistro extends JFrame {
             BorderFactory.createEmptyBorder(2, 5, 2, 5)));
         pIdioma.add(cmbIdioma, BorderLayout.CENTER);
         
-        // Password
+        //Password
         txtPassword = (JPasswordField) crearFilaConLabel(panelCards, "Contrasena:", new JPasswordField(), labelDim, campoDim);
         
-        // Confirmar Password
+        //Confirmar Password
         txtConfirmar = (JPasswordField) crearFilaConLabel(panelCards, "Confirmar:", new JPasswordField(), labelDim, campoDim);
         
-        // Fecha Nacimiento
+        //Fecha Nacimiento
         txtFechaNacimiento = (JTextField) crearFilaConLabel(panelCards, "Fecha Nacimiento (yyyy-mm-dd):", new JTextField(), labelDim, campoDim);
         
-        // Tipo de cuenta (FREE / PREMIUM)
+        //Tipo de cuenta (FREE / PREMIUM)
         JPanel pTipo = new JPanel();
         pTipo.setOpaque(false);
         pTipo.setLayout(new BorderLayout(0, 0));
         panelCards.add(pTipo);
-        JLabel lblTipo = new JLabel("Tipo de cuenta:");
+        JLabel lblTipo = new JLabel(" Tipo de cuenta:");
+        lblTipo.setFont(new Font("Arial", Font.BOLD, 14));
+        lblTipo.setForeground(new Color(51, 153, 102));
         lblTipo.setPreferredSize(labelDim);
         pTipo.add(lblTipo, BorderLayout.WEST);
         cmbTipo = new JComboBox<>(new String[]{"FREE", "PREMIUM"});
@@ -198,7 +202,7 @@ public class VentanaRegistro extends JFrame {
             BorderFactory.createEmptyBorder(2, 5, 2, 5)));
         pTipo.add(cmbTipo, BorderLayout.CENTER);
         
-        // Fecha Renovacion (solo para PREMIUM, inicialmente oculto/deshabilitado)
+        //Fecha Renovacion (solo para PREMIUM )
         txtFechaRenovacion = new JTextField();
         txtFechaRenovacion.setEditable(false);
         txtFechaRenovacion.setBackground(new Color(220, 220, 220));
@@ -207,21 +211,23 @@ public class VentanaRegistro extends JFrame {
         pRenovacion.setOpaque(false);
         pRenovacion.setLayout(new BorderLayout(0, 0));
         panelCards.add(pRenovacion);
-        JLabel lblRenovacion = new JLabel("Fecha Renovacion Premium:");
+        JLabel lblRenovacion = new JLabel(" Fecha Renovacion Premium:");
+        lblRenovacion.setFont(new Font("Arial", Font.BOLD, 14));
+        lblRenovacion.setForeground(new Color(51, 153, 102));
         lblRenovacion.setPreferredSize(labelDim);
         pRenovacion.add(lblRenovacion, BorderLayout.WEST);
         txtFechaRenovacion.setPreferredSize(campoDim);
         pRenovacion.add(txtFechaRenovacion, BorderLayout.CENTER);
 
-        // ==================== LISTENERS ====================
+//LISTENERS ---------------------------------------------------------------------------
         
-        // Atras
+        //Atras
         btnAtras.addActionListener(e -> {
             new VentanaLogin(controlador).setVisible(true);
             dispose();
         });
         
-        // Cuando cambia el tipo, habilitar/deshabilitar fecha renovacion
+        //Cuando cambia el tipo, habilitar/deshabilitar fecha renovacion
         cmbTipo.addActionListener(e -> {
             if ("PREMIUM".equals(cmbTipo.getSelectedItem())) {
                 txtFechaRenovacion.setEditable(true);
@@ -236,7 +242,7 @@ public class VentanaRegistro extends JFrame {
             }
         });
         
-        // Guardar
+        //Guardar ------
         btnGuardar.addActionListener(e -> doGuardar());
     }
     
@@ -249,11 +255,11 @@ public class VentanaRegistro extends JFrame {
         fila.setLayout(new BorderLayout(0, 0));
         panel.add(fila);
         
-        JLabel label = new JLabel(textoLabel);
-        label.setForeground(new Color(51, 153, 102));
-        label.setFont(new Font("Arial", Font.BOLD, 14));
-        label.setPreferredSize(labelDim);
-        fila.add(label, BorderLayout.WEST);
+        JLabel labelUsuario = new JLabel("  Usuario:");
+        labelUsuario.setForeground(new Color(51, 153, 102));
+        labelUsuario.setFont(new Font("Arial", Font.BOLD, 14));
+        labelUsuario.setPreferredSize(labelDim);
+        fila.add(labelUsuario, BorderLayout.WEST);
         
         campo.setPreferredSize(campoDim);
         campo.setBorder(BorderFactory.createCompoundBorder(
@@ -261,7 +267,7 @@ public class VentanaRegistro extends JFrame {
             BorderFactory.createEmptyBorder(2, 5, 2, 5)));
         fila.add(campo, BorderLayout.CENTER);
         
-        return campo;
+      return campo;
     }
     
     private void doGuardar() {
@@ -274,7 +280,7 @@ public class VentanaRegistro extends JFrame {
         String idioma = (String) cmbIdioma.getSelectedItem();
         String tipo = (String) cmbTipo.getSelectedItem();
         
-        // Validaciones basicas
+        //Validaciones --------------------
         if (nombre.isEmpty() || apellido.isEmpty() || usuario.isEmpty() || pass.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios", "Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -286,7 +292,7 @@ public class VentanaRegistro extends JFrame {
         }
         
         LocalDate fechaNac;
-        try {
+        try{
             fechaNac = LocalDate.parse(fechaNacStr);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Fecha invalida. Formato: yyyy-mm-dd", "Error", JOptionPane.ERROR_MESSAGE);
@@ -310,7 +316,7 @@ public class VentanaRegistro extends JFrame {
             new VentanaLogin(controlador).setVisible(true);
             dispose();
             
-        } catch (RegistroInvalidoException ex) {
+        }catch (RegistroInvalidoException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error en registro", JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
