@@ -1,65 +1,50 @@
 package Vista.AdminVentanas;
 
-import java.awt.EventQueue;
-
-import javax.swing.BorderFactory;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
 import Vista.ClienteVentanas.VentanaMenu;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.ImageIcon;
-import java.awt.GridLayout;
-import javax.swing.JButton;
-import java.awt.FlowLayout;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.*;
+import java.awt.event.*;
+import Controlador.Controlador;
+import Modelo.POO.Usuario;
 
 public class VentanaGestionMusica extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private Controlador controlador;
 
 	/**
-	 * Launch the application.
+	 * Constructor con Controlador. Se usa desde VentanaMenuAdmin para que las
+	 * ventanas de CRUD compartan el mismo controlador.
+	 *
+	 * @param controlador compartido
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaGestionMusica frame = new VentanaGestionMusica();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	public VentanaGestionMusica(Controlador controlador) {
+		this();
+		this.controlador = controlador;
 	}
 
 	/**
-	 * Create the frame.
+	 * Ventana Gestion Musica
 	 */
 	public VentanaGestionMusica() {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaGestionMusica.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(Toolkit.getDefaultToolkit()
+				.getImage(VentanaGestionMusica.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Gestion de Musica");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
 		setBounds(100, 100, 612, 505);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-// CABESERA --------------------------------------------------------
+//CABESERA --------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
@@ -116,7 +101,8 @@ public class VentanaGestionMusica extends JFrame {
 
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {}
+			public void actionPerformed(ActionEvent e) {
+			}
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
@@ -124,7 +110,7 @@ public class VentanaGestionMusica extends JFrame {
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelFooterRight.add(btnPerfil);
 
-// CENTER -----------------------------------------------------------------------
+// CENTERO -----------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
@@ -204,6 +190,91 @@ public class VentanaGestionMusica extends JFrame {
 		lblarrow3.setFont(new Font("Arial", Font.BOLD, 18));
 		panelCancion.add(lblarrow3, BorderLayout.EAST);
 
+//Eventos --------------------------------------------------------------------------------------
+		btnAtras.addActionListener(e -> {
+			new VentanaMenuAdmin(controlador).setVisible(true);
+			dispose();
+		});
+
+		btnPerfil.addActionListener(e -> mostrarPerfil());
+
+		/*
+		 * Click en cada tarjeta abre el CRUD correspondiente y cierra esta ventana.
+		 */
+		panelMusico.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent ev) {
+				new VentanaCRUDMusico(controlador).setVisible(true);
+				dispose();
+			}
+
+			@Override
+			public void mouseEntered(MouseEvent ev) {
+				panelMusico.setBackground(new Color(220, 245, 220));
+			}
+
+			@Override
+			public void mouseExited(MouseEvent ev) {
+				panelMusico.setBackground(new Color(245, 255, 250));
+			}
+		});
+
+		panelAlbum.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent ev) {
+				new VentanaCRUDAlbum(controlador).setVisible(true);
+				dispose();
+			}
+
+			@Override
+			public void mouseEntered(MouseEvent ev) {
+				panelAlbum.setBackground(new Color(220, 245, 220));
+			}
+
+			@Override
+			public void mouseExited(MouseEvent ev) {
+				panelAlbum.setBackground(new Color(245, 255, 250));
+			}
+		});
+
+		panelCancion.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent ev) {
+				new VentanaCRUDCancion(controlador).setVisible(true);
+				dispose();
+			}
+
+			@Override
+			public void mouseEntered(MouseEvent ev) {
+				panelCancion.setBackground(new Color(220, 245, 220));
+			}
+
+			@Override
+			public void mouseExited(MouseEvent ev) {
+				panelCancion.setBackground(new Color(245, 255, 250));
+			}
+		});
 	}
 
+	/*
+	 * mostrar Perfil activo
+	 */
+	private void mostrarPerfil() {
+		String mensaje;
+		String titulo = "Perfil de Administrador";
+		int tipo = JOptionPane.INFORMATION_MESSAGE;
+
+		if (controlador == null || controlador.getUsuarioActivo() == null) {
+			mensaje = "No hay sesion activa";
+			titulo = "Error";
+			tipo = JOptionPane.ERROR_MESSAGE;
+		} else {
+			Usuario admin = controlador.getUsuarioActivo();
+			mensaje = "Usuario: " + admin.getUsername() + "\n" + "Nombre: " + admin.getNombre() + " "
+					+ admin.getApellido() + "\n" + "Idioma: " + admin.getIdioma() + "\n" + "Tipo: ADMINISTRADOR";
+		}
+
+		JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+		return;
+	}
 }
