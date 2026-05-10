@@ -9,6 +9,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+<<<<<<< Updated upstream
+=======
+import Modelo.POO.Musico;
+import Modelo.POO.Podcast;
+import Modelo.POO.Podcaster;
+>>>>>>> Stashed changes
 import Modelo.DAO.*;
 import Modelo.POO.*;
 import Modelo.POO.enums.TipoUsuario;
