@@ -1,30 +1,49 @@
 package Modelo.DAO;
 
-import java.sql.CallableStatement;
-import java.sql.Connection;
-
-import Modelo.UTILS.DBUtils;
-import Modelo.UTILS.SQL_Queries;
+import java.sql.*;
+import Modelo.UTILS.*;
 
 public class FavoritoDAO {
+
+	/**
+	 * Marca una cancion como favorita.
+	 *
+	 * @param idUsuario id del usuario
+	 * @param idCancion id de la cancion
+	 * @return true si se ha marcado correctamente
+	 */
 	public boolean marcarFavorito(int idUsuario, int idCancion) {
+		boolean exito = false;
+
+		Connection con = null;
+		CallableStatement st = null;
+
 		try {
-			Connection conn = DBUtils.getConnection();
-			CallableStatement stmt = conn.prepareCall(SQL_Queries.CALL_MARCAR_FAVORITO);
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_MARCAR_FAVORITO);
+			st.setInt(1, idUsuario);
+			st.setInt(2, idCancion);
+			st.executeUpdate();
 
-			stmt.setInt(1, idUsuario);
-			stmt.setInt(2, idCancion);
+			exito = true;
 
-			stmt.execute();
-
-			stmt.close();
-			conn.close();
-
-			return true;
-
-		} catch (Exception e) {
-			System.out.println("Error marcarFavorito: " + e.getMessage());
-			return false;
+		} catch (SQLException e) {
+			System.out.println("Error SQL marcarFavorito: " + e.getMessage());
+		}catch (Exception e) {
+			System.out.println("Error general marcarFavorito: " + e.getMessage());
+		} finally{
+			try {
+				if (st != null)
+					st.close();
+			} catch(Exception e) {
+			}
+			try {
+				if(con != null)
+					con.close();
+			}catch (Exception e) {
+			}
 		}
+		return exito;
 	}
+
 }

@@ -15,15 +15,15 @@ public class AlbumDAO {
 
 		ArrayList<Album> lista = new ArrayList<>() ;
 
-		Connection conn = null;
-		PreparedStatement stmt = null;
+		Connection con = null;
+		PreparedStatement st = null;
 		ResultSet rs  = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA );
-			stmt.setInt(1, idArtista);
-			 rs = stmt.executeQuery();
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.SELECT_ALBUMES_POR_ARTISTA );
+			st.setInt(1, idArtista);
+			 rs = st.executeQuery();
 
 			while ( rs.next()) {
 				Musico m = new Musico();
@@ -40,13 +40,13 @@ public class AlbumDAO {
 			System.out.println("Error AlbumDAO: " + e.getMessage());
 		}finally {
 			try {
-				if (stmt != null)
-					stmt.close();
+				if (st != null)
+					st.close();
 			} catch (Exception e) {
 			}
 			try{
-				if (conn != null)
-					conn.close();
+				if (con != null)
+					con.close();
 			} catch(Exception e) {
 			}
 		}
@@ -61,13 +61,13 @@ public class AlbumDAO {
 
 		Album album = null;
 
-		Connection conn = null;
+		Connection con = null;
 		 PreparedStatement stmt = null;
 		ResultSet rs = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement( SQL_Queries.SELECT_ALBUM_BY_ID_CON_ARTISTA);
+			con = DBUtils.getConnection();
+			stmt = con.prepareStatement( SQL_Queries.SELECT_ALBUM_BY_ID_CON_ARTISTA);
 			stmt.setInt(1, idAlbum);
 			rs = stmt.executeQuery();
 
@@ -89,8 +89,8 @@ public class AlbumDAO {
 			} catch (Exception e) {
 			}
 			try{
-				if (conn != null)
-					conn.close();
+				if (con != null)
+					con.close();
 			} catch (Exception e){
 			}
 		}
@@ -107,14 +107,14 @@ public class AlbumDAO {
 		
 		ArrayList<Album> lista = new ArrayList<>() ;
 		
-		Connection conn = null;
-		PreparedStatement  stmt = null;
+		Connection con = null;
+		PreparedStatement  st = null;
 		ResultSet rs = null ;
 		
 		try{
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement( SQL_Queries.SELECT_TODOS_ALBUMES_CON_ARTISTA) ;
-			rs = stmt.executeQuery();
+			con = DBUtils.getConnection();
+			st = con.prepareStatement( SQL_Queries.SELECT_TODOS_ALBUMES_CON_ARTISTA) ;
+			rs = st.executeQuery();
 			
 			while(rs.next()) {
 				Musico m = new Musico();
@@ -134,13 +134,13 @@ public class AlbumDAO {
 			} catch(Exception e) {
 			}
 			try{
-				if (stmt != null)
-					stmt.close();
+				if (st != null)
+					st.close();
 			} catch(Exception e) {
 			}
 			try {
-				if (conn != null)
-					conn.close();
+				if (con != null)
+					con.close();
 			}catch (Exception e) {
 			}
 		}
@@ -155,20 +155,20 @@ public class AlbumDAO {
 	 */
 	public boolean insertar( Album album) {
 		boolean insertado = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
+		Connection con = null;
+		CallableStatement st = null;
 		
 		try{
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_INSERTAR_ALBUM);
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_INSERTAR_ALBUM);
 			
-			stmt.setString(1, album.getTitulo());
-			stmt.setString(2, album.getGenero());
-			stmt.setString(3, album.getDescripcion());
-			stmt.setInt(4, album.getAnioPublicacion());
-			stmt.setString(5, album.getImagenPortada());
-			stmt.setInt(6, album.getArtista().getIdArtista());
-			stmt.executeUpdate();
+			st.setString(1, album.getTitulo());
+			st.setString(2, album.getGenero());
+			st.setString(3, album.getDescripcion());
+			st.setInt(4, album.getAnioPublicacion());
+			st.setString(5, album.getImagenPortada());
+			st.setInt(6, album.getArtista().getIdArtista());
+			st.executeUpdate();
 			
 			insertado = true;
 			
@@ -178,13 +178,13 @@ public class AlbumDAO {
 			System.out.println("Error generico insertar album: " + e.getMessage());
 		}finally {
 			try {
-				if (stmt != null)
-					stmt.close();
+				if (st != null)
+					st.close();
 			} catch(Exception e) {
 			}
 			try {
-				if (conn != null)
-					conn.close();
+				if (con != null)
+					con.close();
 			} catch (Exception e){
 			}
 		}
@@ -199,27 +199,27 @@ public class AlbumDAO {
 	 */
 	public  boolean modificar(Album album) {
 		boolean modificado = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
-		PreparedStatement stmtArt = null;
+		Connection con = null;
+		CallableStatement st = null;
+		PreparedStatement stArt = null;
 		
 		try{
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_MODIFICAR_ALBUM);
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_MODIFICAR_ALBUM);
 			
-			stmt.setInt(1, album.getIdAlbum()) ;
-			stmt.setString(2, album.getTitulo());
-			stmt.setString(3, album.getGenero());
-			stmt.setString(4, album.getDescripcion());
-			stmt.setInt(5, album.getAnioPublicacion()) ;
-			stmt.setString(6, album.getImagenPortada());
-			stmt.executeUpdate() ;
+			st.setInt(1, album.getIdAlbum()) ;
+			st.setString(2, album.getTitulo());
+			st.setString(3, album.getGenero());
+			st.setString(4, album.getDescripcion());
+			st.setInt(5, album.getAnioPublicacion()) ;
+			st.setString(6, album.getImagenPortada());
+			st.executeUpdate() ;
 
 			if(album.getArtista() != null && album.getArtista().getIdArtista() > 0){
-				stmtArt = conn.prepareStatement(SQL_Queries.MODIFICAR_ALBUM_SET_ID_ARTISTA);
-				stmtArt.setInt(1, album.getArtista().getIdArtista());
-				stmtArt.setInt(2, album.getIdAlbum());
-				stmtArt.executeUpdate();
+				stArt = con.prepareStatement(SQL_Queries.MODIFICAR_ALBUM_SET_ID_ARTISTA);
+				stArt.setInt(1, album.getArtista().getIdArtista());
+				stArt.setInt(2, album.getIdAlbum());
+				stArt.executeUpdate();
 			}
 			modificado = true;
 			
@@ -229,18 +229,18 @@ public class AlbumDAO {
 			System.out.println("Error generico modificar album: " + e.getMessage());
 		} finally {
 			try {
-				if (stmtArt != null)
-					stmtArt.close();
+				if (stArt != null)
+					stArt.close();
 			}catch (Exception e) {
 			}
 			try {
-				if (stmt != null)
-					stmt.close();
+				if (st != null)
+					st.close();
 			} catch (Exception e) {
 			}
 			try {
-				if (conn != null)
-					conn.close();
+				if (con != null)
+					con.close();
 			}catch (Exception e) {
 			}
 		}
@@ -256,15 +256,15 @@ public class AlbumDAO {
 	public boolean borrar( int idAlbum){
 		
 		boolean borrado = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
+		Connection con = null;
+		CallableStatement st = null;
 		
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_BORRAR_ALBUM);
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_BORRAR_ALBUM);
 			
-			stmt.setInt(1, idAlbum);
-			stmt.executeUpdate();
+			st.setInt(1, idAlbum);
+			st.executeUpdate();
 			
 			borrado = true;
 			
@@ -274,13 +274,13 @@ public class AlbumDAO {
 			System.out.println("Error generico borrar album: " + e.getMessage());
 		} finally{
 			try {
-				if (stmt != null)
-					stmt.close();
+				if (st != null)
+					st.close();
 			} catch(Exception e) {
 			}
 			try {
-				if(conn != null)
-					conn.close();
+				if(con != null)
+					con.close();
 			}catch (Exception e){
 			}
 		}
