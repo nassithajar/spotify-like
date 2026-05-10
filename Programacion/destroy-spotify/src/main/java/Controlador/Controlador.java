@@ -385,4 +385,15 @@ public class Controlador {
 
 		return anuncio;
 	}
+	
+	public ArrayList<Cancion> getCancionesFavoritas() {
+
+		if (usuarioActivo == null) {
+			return new ArrayList<Cancion>();
+		}
+
+		FavoritoDAO dao = new FavoritoDAO();
+
+		return dao.obtenerFavoritos(usuarioActivo.getIdUsuario());
+	}
 }

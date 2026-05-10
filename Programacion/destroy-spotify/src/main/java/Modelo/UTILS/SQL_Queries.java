@@ -193,7 +193,9 @@ public class SQL_Queries {
 			"{CALL quitar_cancion_playlist(?, ?)}";
 
 	// ===== FAVORITOS =====
-
+	public static final String SELECT_CANCIONES_FAVORITAS =
+			"SELECT id_cancion FROM favoritos WHERE id_usuario = ?";
+	
 	public static final String SELECT_FAVORITOS_USUARIO =
 			"SELECT id_cancion FROM favoritos WHERE id_usuario = ?";
 

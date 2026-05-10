@@ -7,6 +7,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import Modelo.POO.Cancion;
 import Modelo.POO.Cliente;
 import Modelo.POO.Playlist;
@@ -74,11 +76,21 @@ public class PlayListDAO {
 
 		} catch (Exception e) {
 
-			System.out.println(e.getMessage());
+			String mensaje = e.getMessage();
+			if (mensaje != null && mensaje.contains("FREE")) {
+
+				JOptionPane.showMessageDialog(null, mensaje, "Limite FREE", JOptionPane.WARNING_MESSAGE);
+
+			} else {
+
+				JOptionPane.showMessageDialog(null, "No se pudo añadir la canción a la playlist", "Playlist",
+						JOptionPane.WARNING_MESSAGE);
+			}
 		}
 
 		return ok;
 	}
+
 //MOHAMMED -------------------------------------------------------------------------------------------
 // Crear playlist (limite FREE controlado por trigger)
 	public boolean crear(String titulo, int idUsuario) {

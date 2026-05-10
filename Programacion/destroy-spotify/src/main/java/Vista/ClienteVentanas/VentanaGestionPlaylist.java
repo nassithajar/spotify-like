@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import Controlador.Controlador;
+import Modelo.POO.Cancion;
 import Modelo.POO.Cliente;
 import Modelo.POO.Playlist;
 import Modelo.POO.enums.TipoUsuario;
@@ -14,6 +15,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VentanaGestionPlaylist extends JFrame {
@@ -29,6 +31,7 @@ public class VentanaGestionPlaylist extends JFrame {
 
     private Controlador controlador;
     private List<Playlist> playlists;
+    
 
     public VentanaGestionPlaylist(Controlador controlador) {
         this.controlador = controlador;
@@ -140,7 +143,7 @@ public class VentanaGestionPlaylist extends JFrame {
         // DERECHA: botones
         JPanel panelDer = new JPanel();
         panelDer.setOpaque(false);
-        panelDer.setLayout(new GridLayout(4, 1, 0, 15));
+        panelDer.setLayout(new GridLayout(5, 1, 0, 15));
         panelDer.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
         panelCentro.add(panelDer);
 
@@ -165,11 +168,17 @@ public class VentanaGestionPlaylist extends JFrame {
         btnExportar.setFont(new Font("Arial", Font.BOLD, 14));
         btnExportar.setForeground(new Color(51, 153, 0));
         btnExportar.setPreferredSize(dimBtn);
+        
+        JButton btnFavoritos = new JButton("Favoritos");
+        btnFavoritos.setFont(new Font("Arial", Font.BOLD, 14));
+        btnFavoritos.setForeground(new Color(51, 153, 0));
+        btnFavoritos.setPreferredSize(dimBtn);
 
         panelDer.add(btnNueva);
         panelDer.add(btnBorrar);
         panelDer.add(btnImportar);
         panelDer.add(btnExportar);
+        panelDer.add(btnFavoritos);
 
         // Cargar playlists
         recargarPlaylists();
@@ -197,6 +206,14 @@ public class VentanaGestionPlaylist extends JFrame {
                     }
                 }
             }
+        });
+        
+        btnFavoritos.addActionListener(e -> {
+        	ArrayList<Cancion> favoritas = controlador.getCancionesFavoritas();
+
+        	new VentanaPlaylist(controlador, favoritas).setVisible(true);
+
+        	dispose();
         });
     }
 

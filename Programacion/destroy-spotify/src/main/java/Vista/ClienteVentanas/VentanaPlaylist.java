@@ -32,7 +32,17 @@ public class VentanaPlaylist extends JFrame {
 	 *
 	 * @param controlador controlador principal
 	 * @param playlist playlist seleccionada
+	 *
 	 */
+	
+	public VentanaPlaylist(Controlador controlador, ArrayList<Cancion> cancionesFavoritas) {
+
+		this(controlador, (Playlist) null);
+
+		this.canciones = cancionesFavoritas;
+
+		setTitle("Favoritos");
+	}
 	public VentanaPlaylist(Controlador controlador, Playlist playlist) {
 
 		this.controlador = controlador;
@@ -70,7 +80,7 @@ public class VentanaPlaylist extends JFrame {
 		contentPane.add(panelHeader, BorderLayout.NORTH);
 		panelHeader.setLayout(new BorderLayout(0, 0));
 
-		String tituloPantalla = "PLAYLIST";
+		String tituloPantalla = "FAVORITOS";
 
 		if (playlist != null) {
 			tituloPantalla = playlist.getTitulo().toUpperCase();
