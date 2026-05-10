@@ -1,33 +1,15 @@
 package Vista.ClienteVentanas;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.Dimension;
-
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.Toolkit;
-
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JProgressBar;
-import javax.swing.SwingConstants;
+import java.awt.*;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.BoxLayout;
-import java.awt.GridLayout;
-import java.awt.Image;
-
 import javax.swing.border.LineBorder;
 
 import Controlador.Controlador;
+import Modelo.POO.Anuncio;
 import Modelo.POO.Cancion;
+import Modelo.POO.Playlist;
+import Modelo.POO.enums.TipoUsuario;
 import javazoom.jl.player.Player;
 
 import javax.swing.JTextArea;
@@ -39,6 +21,7 @@ import java.awt.event.MouseEvent;
 import java.io.FileWriter;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Random;
 
 import javax.swing.Timer;
 
@@ -49,6 +32,8 @@ public class VentanaReproduccion extends JFrame {
 	private JPanel contentPane;
 	private int segundosActuales = 0;
 	private int duracionTotal = 234; // 3:54
+	private int contadorSalto = 0;
+	private static final int TIEMPO_ENTRE_SALTOS_FREE = 600; // 10 munutos
 	private Timer timer;
 	private JLabel lblContador;
 	private JProgressBar progressBar;
@@ -58,6 +43,7 @@ public class VentanaReproduccion extends JFrame {
 	private int posicionActual;
 	private Player player;
 	private Thread hiloAudio;
+	private boolean reproduccionRegistrada = false;
 
 	/**
 	 * Launch the application.
@@ -68,6 +54,14 @@ public class VentanaReproduccion extends JFrame {
 		this.setPosicionActual(posicionActual);
 		this.cancionSeleccionada = canciones.get(posicionActual);
 
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			Random random = new Random();
+
+			this.posicionActual = random.nextInt(canciones.size());
+
+			cancionSeleccionada = canciones.get(this.posicionActual);
+		}
 		if (cancionSeleccionada != null && cancionSeleccionada.getDuracion() > 0) {
 			this.duracionTotal = cancionSeleccionada.getDuracion();
 		}
@@ -129,13 +123,7 @@ public class VentanaReproduccion extends JFrame {
 
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(e -> {
-			if (cancionSeleccionada != null && cancionSeleccionada.getAlbum() != null) {
-				new VentanaAlbum(controlador, cancionSeleccionada.getAlbum()).setVisible(true);
-			} else {
-				new VentanaMenu(controlador).setVisible(true);
-			}
-			pararMP3();
-			dispose();
+			volverAtras();
 		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
@@ -153,9 +141,7 @@ public class VentanaReproduccion extends JFrame {
 
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(e -> {
-			new VentanaPerfil(controlador).setVisible(true);
-			pararMP3();
-			dispose();
+			abrirPerfil();
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
@@ -176,39 +162,9 @@ public class VentanaReproduccion extends JFrame {
 
 		JLabel lblFichero = new JLabel("Exportar a Fichero");
 		lblFichero.addMouseListener(new MouseAdapter() {
-
 			@Override
 			public void mouseClicked(MouseEvent e) {
-
-				try {
-
-					FileWriter fw = new FileWriter("Fichero/ " + cancionSeleccionada.getTitulo() + ".txt");
-
-					fw.write("CANCION\n");
-					fw.write("-------------------\n");
-
-					fw.write("Titulo: " + cancionSeleccionada.getTitulo() + "\n");
-
-					if (cancionSeleccionada.getAlbum() != null) {
-
-						fw.write("Album: " + cancionSeleccionada.getAlbum().getTitulo() + "\n");
-
-						if (cancionSeleccionada.getAlbum().getArtista() != null) {
-
-							fw.write("Artista: " + cancionSeleccionada.getAlbum().getArtista().getNombre() + "\n");
-						}
-					}
-
-					fw.write("Duracion: " + formatearTiempo(duracionTotal));
-
-					fw.close();
-
-					javax.swing.JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
-
-				} catch (Exception ex) {
-
-					javax.swing.JOptionPane.showMessageDialog(null, "Error exportando fichero");
-				}
+				exportarCancionAFichero();
 			}
 		});
 		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -220,30 +176,9 @@ public class VentanaReproduccion extends JFrame {
 
 		JLabel lblFavorito = new JLabel("Favorito");
 		lblFavorito.addMouseListener(new MouseAdapter() {
-
 			@Override
 			public void mouseClicked(MouseEvent e) {
-
-				if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
-
-					int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
-					int idCancion = cancionSeleccionada.getIdAudio();
-
-					boolean ok = controlador.marcarFavorito(idUsuario, idCancion);
-
-					if (ok) {
-
-						javax.swing.JOptionPane.showMessageDialog(null, "Canción añadida a favoritos");
-
-					} else {
-
-						javax.swing.JOptionPane.showMessageDialog(null, "No se pudo añadir a favoritos");
-					}
-
-				} else {
-
-					javax.swing.JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
-				}
+				añadirCancionAFavoritos();
 			}
 		});
 		lblFavorito.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -255,36 +190,9 @@ public class VentanaReproduccion extends JFrame {
 
 		JLabel lblAñadir = new JLabel("Añadir a playlist");
 		lblAñadir.addMouseListener(new MouseAdapter() {
-
 			@Override
 			public void mouseClicked(MouseEvent e) {
-
-				if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
-
-					String nombrePlaylist = javax.swing.JOptionPane.showInputDialog(null, "Nombre de la playlist:");
-
-					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
-
-						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
-						int idCancion = cancionSeleccionada.getIdAudio();
-
-						boolean ok = controlador.añadirCancionPlaylist(idUsuario, nombrePlaylist, idCancion);
-
-						if (ok) {
-
-							javax.swing.JOptionPane.showMessageDialog(null, "Canción añadida a playlist");
-
-						} else {
-
-							javax.swing.JOptionPane.showMessageDialog(null,
-									"Esta canción ya está añadida en esta playlist o la playlist no existe");
-						}
-					}
-
-				} else {
-
-					javax.swing.JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
-				}
+				añadirCancionAPlaylist();
 			}
 		});
 		lblAñadir.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -355,16 +263,6 @@ public class VentanaReproduccion extends JFrame {
 		panelPlay.add(panelAnterior);
 
 		JLabel lblAnterior = new JLabel("            Anterior");
-		lblAnterior.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				if (posicionActual > 0) {
-					new VentanaReproduccion(controlador, canciones, posicionActual - 1).setVisible(true);
-					pararMP3();
-					dispose();
-				}
-			}
-		});
 		lblAnterior.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAnterior.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblAnterior.setOpaque(true);
@@ -381,6 +279,11 @@ public class VentanaReproduccion extends JFrame {
 			@Override
 			public void mouseExited(MouseEvent e) {
 				lblAnterior.setBackground(new Color(240, 240, 240));
+			}
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				irCancionAnterior();
 			}
 		});
 		panelAnterior.add(lblAnterior, BorderLayout.CENTER);
@@ -409,20 +312,7 @@ public class VentanaReproduccion extends JFrame {
 
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				if (!isPlaying) {
-					isPlaying = true;
-					lblPlay.setText("Pause");
-					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/pause.png")));
-					reproducirMP3();
-
-					timer.start();
-				} else {
-					isPlaying = false;
-					lblPlay.setText("Play");
-					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
-					pararMP3();
-					timer.stop();
-				}
+				controlarPlayPause();
 			}
 
 			@Override
@@ -453,11 +343,7 @@ public class VentanaReproduccion extends JFrame {
 
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				if (posicionActual < canciones.size() - 1) {
-					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
-					pararMP3();
-					dispose();
-				}
+				irCancionSiguiente();
 			}
 
 		});
@@ -482,19 +368,6 @@ public class VentanaReproduccion extends JFrame {
 		lblSimbolo.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/siguiente.png")));
 		panelSiguiente.add(lblSimbolo);
 
-		MouseAdapter siguienteListener = new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				if (posicionActual < canciones.size() - 1) {
-					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
-					pararMP3();
-					dispose();
-				}
-			}
-		};
-
-		lblSiguiente.addMouseListener(siguienteListener);
-		lblSimbolo.addMouseListener(siguienteListener);
 		panelCardsCenter.add(Box.createVerticalStrut(20));
 
 		JPanel panelInformacion = new JPanel();
@@ -527,18 +400,7 @@ public class VentanaReproduccion extends JFrame {
 		timer = new Timer(1000, new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				segundosActuales++;
-
-				lblContador.setText(formatearTiempo(segundosActuales) + " / " + formatearTiempo(duracionTotal));
-				progressBar.setValue(segundosActuales);
-
-				if (segundosActuales >= duracionTotal) {
-					timer.stop();
-					pararMP3();
-					isPlaying = false;
-					lblPlay.setText("Play");
-					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
-				}
+				actualizarTiempoCancion();
 			}
 		});
 	}
@@ -590,8 +452,7 @@ public class VentanaReproduccion extends JFrame {
 			if (cancionSeleccionada != null && cancionSeleccionada.getArchivoAudio() != null) {
 
 				String ruta = "/audios/canciones/" + cancionSeleccionada.getArchivoAudio();
-				System.out.println("ARCHIVO AUDIO = " + cancionSeleccionada.getArchivoAudio());
-				System.out.println("RUTA AUDIO = " + ruta);
+
 				InputStream inputStream = VentanaReproduccion.class.getResourceAsStream(ruta);
 
 				if (inputStream != null) {
@@ -640,10 +501,298 @@ public class VentanaReproduccion extends JFrame {
 		}
 	}
 
+	/**
+	 * Vuelve a la ventana anterior de la canción. Si la canción pertenece a un
+	 * álbum, abre la ventana del álbum. Si no tiene álbum, vuelve al menú
+	 * principal.
+	 */
+	private void volverAtras() {
+
+		if (cancionSeleccionada != null && cancionSeleccionada.getAlbum() != null) {
+
+			new VentanaAlbum(controlador, cancionSeleccionada.getAlbum()).setVisible(true);
+
+		} else {
+
+			new VentanaMenu(controlador).setVisible(true);
+		}
+
+		pararMP3();
+
+		dispose();
+	}
+
+	/**
+	 * Abre la ventana de perfil del usuario activo.
+	 */
+	private void abrirPerfil() {
+
+		new VentanaPerfil(controlador).setVisible(true);
+
+		pararMP3();
+
+		dispose();
+	}
+
+	/**
+	 * Exporta la información de la canción seleccionada a un fichero de texto.
+	 */
+	private void exportarCancionAFichero() {
+
+		try {
+
+			FileWriter fw = new FileWriter("Fichero/" + cancionSeleccionada.getTitulo() + ".txt");
+
+			fw.write("CANCION\n");
+			fw.write("-------------------\n");
+			fw.write("Titulo: " + cancionSeleccionada.getTitulo() + "\n");
+
+			if (cancionSeleccionada.getAlbum() != null) {
+
+				fw.write("Album: " + cancionSeleccionada.getAlbum().getTitulo() + "\n");
+
+				if (cancionSeleccionada.getAlbum().getArtista() != null) {
+
+					fw.write("Artista: " + cancionSeleccionada.getAlbum().getArtista().getNombre() + "\n");
+				}
+			}
+
+			fw.write("Duracion: " + formatearTiempo(duracionTotal));
+
+			fw.close();
+
+			JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
+
+		} catch (Exception ex) {
+
+			JOptionPane.showMessageDialog(null, "Error exportando fichero");
+		}
+	}
+
+	/**
+	 * Añade la canción seleccionada a favoritos del usuario activo.
+	 */
+	private void añadirCancionAFavoritos() {
+
+		if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
+
+			int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+			int idCancion = cancionSeleccionada.getIdAudio();
+
+			boolean ok = controlador.marcarFavorito(idUsuario, idCancion);
+
+			if (ok) {
+
+				JOptionPane.showMessageDialog(null, "Canción añadida a favoritos");
+
+			} else {
+
+				JOptionPane.showMessageDialog(null, "No se pudo añadir a favoritos");
+			}
+
+		} else {
+
+			JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
+		}
+	}
+
+	/**
+	 * Muestra las playlists del usuario activo en un JComboBox y añade la canción
+	 * seleccionada a la playlist elegida.
+	 */
+	private void añadirCancionAPlaylist() {
+
+		if (controlador.getUsuarioActivo() != null && cancionSeleccionada != null) {
+
+			ArrayList<Playlist> playlists = controlador.getPlaylistsUsuario();
+
+			if (playlists == null || playlists.isEmpty()) {
+
+				JOptionPane.showMessageDialog(null, "No tienes playlists creadas", "Playlist",
+						JOptionPane.WARNING_MESSAGE);
+
+			} else {
+
+				JComboBox<String> comboPlaylists = new JComboBox<String>();
+
+				for (Playlist playlist : playlists) {
+					comboPlaylists.addItem(playlist.getTitulo());
+				}
+
+				int respuesta = JOptionPane.showConfirmDialog(null, comboPlaylists, "Selecciona una playlist",
+						JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+				if (respuesta == JOptionPane.OK_OPTION) {
+
+					String nombrePlaylist = (String) comboPlaylists.getSelectedItem();
+
+					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
+
+						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+						int idCancion = cancionSeleccionada.getIdAudio();
+
+						boolean ok = controlador.añadirCancionPlaylist(idUsuario, nombrePlaylist, idCancion);
+
+						if (ok) {
+
+							JOptionPane.showMessageDialog(null, "Canción añadida a playlist");
+
+						} else {
+
+							JOptionPane.showMessageDialog(null, "Esta canción ya está añadida en esta playlist",
+									"Playlist", JOptionPane.WARNING_MESSAGE);
+						}
+					}
+				}
+			}
+
+		} else {
+
+			JOptionPane.showMessageDialog(null, "No hay usuario o canción seleccionada");
+		}
+	}
+
+	/**
+	 * Abre la canción anterior si existe.
+	 */
+	private void irCancionAnterior() {
+
+		if (posicionActual > 0) {
+
+			pararMP3();
+
+			new VentanaReproduccion(controlador, canciones, posicionActual - 1).setVisible(true);
+
+			dispose();
+		}
+	}
+
+	/**
+	 * Abre la canción siguiente si existe. Si el usuario es FREE, solo puede saltar
+	 * cada 10 minutos.
+	 */
+	private void irCancionSiguiente() {
+
+		boolean puedeSaltar = true;
+
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			if (contadorSalto < TIEMPO_ENTRE_SALTOS_FREE) {
+
+				puedeSaltar = false;
+
+				JOptionPane.showMessageDialog(null,
+						"Usuario FREE: tienes que esperar 10 minutos para saltar otra canción");
+			}
+		}
+
+		if (puedeSaltar && posicionActual < canciones.size() - 1) {
+			
+			contadorSalto = 0;
+			
+			pararMP3();
+
+			new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
+
+			dispose();
+		}
+	}
+
+	/**
+	 * Controla el Play y Pause de la canción. También registra la reproducción una
+	 * sola vez.
+	 */
+	private void controlarPlayPause() {
+
+		if (!isPlaying) {
+
+			isPlaying = true;
+
+			lblPlay.setText("Pause");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/pause.png")));
+
+			if (!reproduccionRegistrada) {
+
+				controlador.registrarReproduccion(cancionSeleccionada.getIdAudio());
+
+				reproduccionRegistrada = true;
+			}
+
+			reproducirMP3();
+
+			timer.start();
+
+		} else {
+
+			isPlaying = false;
+
+			lblPlay.setText("Play");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
+
+			pararMP3();
+
+			timer.stop();
+		}
+	}
+
+	/**
+	 * Actualiza el contador y la barra de progreso de la canción.
+	 */
+	private void actualizarTiempoCancion() {
+
+		segundosActuales++;
+		contadorSalto++;
+
+		lblContador.setText(formatearTiempo(segundosActuales) + " / " + formatearTiempo(duracionTotal));
+
+		progressBar.setValue(segundosActuales);
+
+		if (segundosActuales >= duracionTotal) {
+
+			timer.stop();
+
+			pararMP3();
+
+			isPlaying = false;
+
+			mostrarAnuncioFree();
+
+			lblPlay.setText("Play");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
+		}
+	}
+
+	/**
+	 * Convierte segundos a formato minutos:segundos.
+	 *
+	 * @param segundos cantidad total de segundos
+	 * @return texto con formato m:ss
+	 */
 	private String formatearTiempo(int segundos) {
 		int minutos = segundos / 60;
 		int seg = segundos % 60;
 		return minutos + ":" + String.format("%02d", seg);
+	}
+
+	/**
+	 * Muestra un anuncio aleatorio para usuarios FREE.
+	 */
+	private void mostrarAnuncioFree() {
+
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			Anuncio anuncio = controlador.getAnuncioAleatorio();
+
+			if (anuncio != null) {
+
+				VentanaAnuncio ventana = new VentanaAnuncio(anuncio);
+
+				ventana.setVisible(true);
+			}
+		}
 	}
 
 	public Controlador getControlador() {

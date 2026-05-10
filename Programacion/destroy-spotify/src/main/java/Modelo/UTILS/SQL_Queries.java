@@ -103,11 +103,9 @@ public class SQL_Queries {
 					+ "ORDER BY au.titulo";
 
 	public static final String SELECT_CANCIONES_POR_ALBUM =
-			"SELECT au.*, c.id_album "
-					+ "FROM audio au "
-					+ "JOIN cancion c ON au.id_audio = c.id_audio "
-					+ "WHERE c.id_album = ? "
-					+ "ORDER BY au.titulo";
+			"SELECT * FROM cancion c " +
+			"JOIN audio a ON c.id_audio = a.id_audio " +
+			"WHERE c.id_album = ?";
 
 	public static final String SELECT_INVITADOS =
 			"SELECT id_artista FROM cancion_artista_invitado WHERE id_cancion = ?";
@@ -127,19 +125,19 @@ public class SQL_Queries {
 	// ===== PODCAST =====
 
 	public static final String SELECT_PODCAST_BY_ID =
-			"SELECT au.*, p.id_podcaster, p.colaboradores "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "WHERE au.id_audio = ?";
 
 	public static final String SELECT_TODOS_PODCASTS =
-			"SELECT au.*, p.id_podcaster, p.colaboradores "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "ORDER BY au.titulo";
 
 	public static final String SELECT_PODCASTS_POR_PODCASTER =
-			"SELECT au.*, p.id_podcaster, p.colaboradores "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "WHERE p.id_podcaster = ? "
@@ -252,4 +250,9 @@ public class SQL_Queries {
 					+ "WHERE DATE(fecha) BETWEEN ? AND ? "
 					+ "GROUP BY DATE(fecha) "
 					+ "ORDER BY dia";
+	
+	// ===== ANUNCIO =====
+
+	public static final String SELECT_ANUNCIO_ALEATORIO =
+			"SELECT * FROM anuncio ORDER BY RAND() LIMIT 1";
 }

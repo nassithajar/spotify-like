@@ -25,10 +25,18 @@ public class CancionDAO {
 				Album album = new Album();
 				album.setIdAlbum(rs.getInt("id_album"));
 
-				Cancion c = new Cancion(rs.getInt("id_audio"), rs.getString("titulo"), rs.getInt("duracion"),
-						rs.getString("imagen"), album, new ArrayList<>());
+				Cancion c = new Cancion(
+						rs.getInt("id_audio"),
+						rs.getString("titulo"),
+						rs.getInt("duracion"),
+						rs.getString("imagen"),
+						album,
+						new ArrayList<>()
+					);
 
-				lista.add(c);
+					c.setArchivoAudio(rs.getString("archivo_audio"));
+
+					lista.add(c);
 			}
 
 			rs.close();

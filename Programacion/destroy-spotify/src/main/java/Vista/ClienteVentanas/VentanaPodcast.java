@@ -42,6 +42,7 @@ public class VentanaPodcast extends JFrame {
 	private Controlador controlador;
 	private Podcaster podcaster;
 	private List<Podcast> podcasts;
+	
 
 	public VentanaPodcast(Controlador controlador, Podcaster podcaster) {
 

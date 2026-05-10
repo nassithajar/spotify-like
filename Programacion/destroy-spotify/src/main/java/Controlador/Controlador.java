@@ -9,6 +9,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import Modelo.POO.Musico;
+import Modelo.POO.Podcast;
+import Modelo.POO.Podcaster;
+
 import Modelo.DAO.*;
 import Modelo.POO.*;
 import Modelo.POO.enums.TipoUsuario;
@@ -26,6 +30,7 @@ public class Controlador {
 	private UsuarioDAO usuarioDAO = new UsuarioDAO();
 	private PodcastDAO podcastDAO = new PodcastDAO();
 	private PlayListDAO playlistDAO = new PlayListDAO();
+	private AnuncioDAO anuncioDAO = new AnuncioDAO();
 
 	// Usuario que ha iniciado sesión
 	private Usuario usuarioActivo;
@@ -347,5 +352,37 @@ public class Controlador {
 
 	    return playlist;
 	}
+	/**
+	 * Registra una reproducción de un audio para el usuario activo.
+	 * Se usa cuando el cliente pulsa Play en una canción o podcast.
+	 *
+	 * @param idAudio identificador del audio reproducido
+	 * @return true si la reproducción se registra correctamente, false en caso contrario
+	 */
+	public boolean registrarReproduccion(int idAudio) {
 
+		boolean ok = false;
+
+		if (usuarioActivo != null) {
+
+			ReproduccionDAO dao = new ReproduccionDAO();
+
+			ok = dao.registrarReproduccion(usuarioActivo.getIdUsuario(), idAudio);
+		}
+
+		return ok;
+	}
+	/**
+	 * Obtiene un anuncio aleatorio desde la base de datos.
+	 *
+	 * @return anuncio aleatorio o null si no hay anuncios
+	 */
+	public Anuncio getAnuncioAleatorio() {
+
+		Anuncio anuncio = null;
+
+		anuncio = anuncioDAO.obtenerAleatorio();
+
+		return anuncio;
+	}
 }

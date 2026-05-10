@@ -229,6 +229,7 @@ public class VentanaLogin extends JFrame {
 			}
 		});
 	}
+	
 
 	private void doLogin() {
 		String user = txtUsuario.getText().trim();

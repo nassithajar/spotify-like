@@ -1,44 +1,27 @@
 package Vista.ClienteVentanas;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.Toolkit;
-
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JProgressBar;
-import javax.swing.SwingConstants;
-import javax.swing.Timer;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
 import Controlador.Controlador;
+import Modelo.POO.Anuncio;
+import Modelo.POO.Playlist;
 import Modelo.POO.Podcast;
 import Modelo.POO.Podcaster;
+import Modelo.POO.enums.TipoUsuario;
+import javazoom.jl.player.Player;
 
-import javax.swing.JTextArea;
+import java.awt.*;
 
-import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.FileWriter;
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class VentanaReproduccionPodcast extends JFrame {
 
@@ -58,6 +41,11 @@ public class VentanaReproduccionPodcast extends JFrame {
 	private Podcaster podcaster;
 	private ArrayList<Podcast> podcasts;
 	private int posicionActual;
+	private Player player;
+	private Thread hiloAudio;
+	private boolean reproduccionRegistrada = false;
+	private int contadorSalto = 0;
+	private static final int TIEMPO_ENTRE_SALTOS_FREE = 600; // 600 segundos = 10 minutos
 
 	public VentanaReproduccionPodcast(Controlador controlador, ArrayList<Podcast> podcasts, int posicionActual,
 			Podcaster podcaster) {
@@ -66,6 +54,15 @@ public class VentanaReproduccionPodcast extends JFrame {
 		this.setPosicionActual(posicionActual);
 		this.setPodcaster(podcaster);
 		this.podcastSeleccionado = podcasts.get(posicionActual);
+
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			Random random = new Random();
+
+			this.posicionActual = random.nextInt(podcasts.size());
+
+			podcastSeleccionado = podcasts.get(this.posicionActual);
+		}
 
 		if (podcastSeleccionado != null && podcastSeleccionado.getDuracion() > 0) {
 			this.duracionTotal = podcastSeleccionado.getDuracion();
@@ -126,9 +123,9 @@ public class VentanaReproduccionPodcast extends JFrame {
 
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(e -> {
-			new VentanaPodcast(controlador, podcaster).setVisible(true);
-			dispose();
+			volverAtras();
 		});
+
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
@@ -142,8 +139,7 @@ public class VentanaReproduccionPodcast extends JFrame {
 
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(e -> {
-			new VentanaPerfil(controlador).setVisible(true);
-			dispose();
+			abrirPerfil();
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
@@ -164,23 +160,7 @@ public class VentanaReproduccionPodcast extends JFrame {
 		lblFichero.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				try {
-					FileWriter fw = new FileWriter("Fichero/" + podcastSeleccionado.getTitulo() + ".txt");
-
-					fw.write("PODCAST\n");
-					fw.write("-------------------\n");
-					fw.write("Titulo: " + podcastSeleccionado.getTitulo() + "\n");
-					fw.write("Podcaster: " + podcaster.getNombre() + "\n");
-					fw.write("Descripcion: " + podcastSeleccionado.getColaboradores() + "\n");
-					fw.write("Duracion: " + formatearTiempo(duracionTotal));
-
-					fw.close();
-
-					JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
-
-				} catch (Exception ex) {
-					JOptionPane.showMessageDialog(null, "Error exportando fichero");
-				}
+				exportarPodcastAFichero();
 			}
 		});
 		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -192,31 +172,11 @@ public class VentanaReproduccionPodcast extends JFrame {
 
 		JLabel lblFavorito = new JLabel("Favorito");
 		lblFavorito.addMouseListener(new MouseAdapter() {
-
 			@Override
 			public void mouseClicked(MouseEvent e) {
-
-				if (controlador.getUsuarioActivo() != null && podcastSeleccionado != null) {
-
-					int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
-					int idPodcast = podcastSeleccionado.getIdAudio();
-
-					boolean ok = controlador.marcarFavorito(idUsuario, idPodcast);
-
-					if (ok) {
-
-						JOptionPane.showMessageDialog(null, "Podcast añadido a favoritos");
-
-					} else {
-
-						JOptionPane.showMessageDialog(null, "No se pudo añadir a favoritos");
-					}
-
-				} else {
-
-					JOptionPane.showMessageDialog(null, "No hay usuario o podcast seleccionado");
-				}
+				añadirPodcastAFavoritos();
 			}
+
 		});
 		lblFavorito.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblFavorito.setIcon(new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/favorito.png")));
@@ -227,31 +187,9 @@ public class VentanaReproduccionPodcast extends JFrame {
 
 		JLabel lblAñadir = new JLabel("Añadir a playlist");
 		lblAñadir.addMouseListener(new MouseAdapter() {
-
 			@Override
 			public void mouseClicked(MouseEvent e) {
-
-				if (controlador.getUsuarioActivo() != null && podcastSeleccionado != null) {
-
-					String nombrePlaylist = JOptionPane.showInputDialog(null, "Nombre de la playlist:");
-
-					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
-
-						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
-						int idPodcast = podcastSeleccionado.getIdAudio();
-
-						boolean ok = controlador.añadirCancionPlaylist(idUsuario, nombrePlaylist, idPodcast);
-
-						if (ok) {
-
-							JOptionPane.showMessageDialog(null, "Podcast añadido a playlist");
-
-						} else {
-
-							JOptionPane.showMessageDialog(null, "No se pudo añadir");
-						}
-					}
-				}
+				añadirPodcastAPlaylist();
 			}
 		});
 		lblAñadir.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -329,16 +267,6 @@ public class VentanaReproduccionPodcast extends JFrame {
 		panelPlay.add(panelAnterior);
 
 		JLabel lblAnterior = new JLabel("            Anterior");
-		lblAnterior.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				if (posicionActual > 0) {
-					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual - 1, podcaster)
-							.setVisible(true);
-					dispose();
-				}
-			}
-		});
 		lblAnterior.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAnterior.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		lblAnterior.setOpaque(true);
@@ -355,6 +283,11 @@ public class VentanaReproduccionPodcast extends JFrame {
 			@Override
 			public void mouseExited(MouseEvent e) {
 				lblAnterior.setBackground(new Color(240, 240, 240));
+			}
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				irPodcastAnterior();
 			}
 		});
 		panelAnterior.add(lblAnterior, BorderLayout.CENTER);
@@ -394,11 +327,7 @@ public class VentanaReproduccionPodcast extends JFrame {
 
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				if (posicionActual < podcasts.size() - 1) {
-					new VentanaReproduccionPodcast(controlador, podcasts, posicionActual + 1, podcaster)
-							.setVisible(true);
-					dispose();
-				}
+				irPodcastSiguiente();
 			}
 
 		});
@@ -475,45 +404,14 @@ public class VentanaReproduccionPodcast extends JFrame {
 		timer = new Timer(1000, new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				String velocidad = comboVelocidad.getSelectedItem().toString();
-
-				if (velocidad.equals("0.5x")) {
-					segundosActuales += 0.5;
-				} else if (velocidad.equals("1x")) {
-					segundosActuales += 1;
-				} else if (velocidad.equals("1.5x")) {
-					segundosActuales += 1.5;
-				}
-
-				lblContador.setText(formatearTiempo((int) segundosActuales) + " / " + formatearTiempo(duracionTotal));
-				progressBar.setValue((int) segundosActuales);
-
-				if (segundosActuales >= duracionTotal) {
-					timer.stop();
-					isPlaying = false;
-					lblPlay.setText("Play");
-					lblPlay.setIcon(
-							new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/play.png")));
-				}
+				actualizarTiempoPodcast();
 			}
 		});
 
 		lblPlay.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				if (!isPlaying) {
-					isPlaying = true;
-					lblPlay.setText("Pause");
-					lblPlay.setIcon(
-							new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/pause.png")));
-					timer.start();
-				} else {
-					isPlaying = false;
-					lblPlay.setText("Play");
-					lblPlay.setIcon(
-							new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/play.png")));
-					timer.stop();
-				}
+				controlarPlayPause();
 			}
 
 			@Override
@@ -528,6 +426,347 @@ public class VentanaReproduccionPodcast extends JFrame {
 		});
 	}
 
+	/**
+	 * Vuelve a la ventana de podcasts y detiene el audio actual.
+	 */
+	private void volverAtras() {
+
+		pararMP3();
+
+		new VentanaPodcast(controlador, podcaster).setVisible(true);
+
+		dispose();
+	}
+
+	/**
+	 * Abre la ventana de perfil y detiene el audio actual.
+	 */
+	private void abrirPerfil() {
+
+		pararMP3();
+
+		new VentanaPerfil(controlador).setVisible(true);
+
+		dispose();
+	}
+
+	/**
+	 * Exporta la información del podcast seleccionado a un fichero de texto.
+	 */
+	private void exportarPodcastAFichero() {
+
+		try {
+
+			FileWriter fw = new FileWriter("Fichero/" + podcastSeleccionado.getTitulo() + ".txt");
+
+			fw.write("PODCAST\n");
+			fw.write("-------------------\n");
+			fw.write("Titulo: " + podcastSeleccionado.getTitulo() + "\n");
+			fw.write("Podcaster: " + podcaster.getNombre() + "\n");
+			fw.write("Descripcion: " + podcastSeleccionado.getColaboradores() + "\n");
+			fw.write("Duracion: " + formatearTiempo(duracionTotal));
+
+			fw.close();
+
+			JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
+
+		} catch (Exception ex) {
+
+			JOptionPane.showMessageDialog(null, "Error exportando fichero");
+		}
+	}
+
+	/**
+	 * Añade el podcast seleccionado a favoritos del usuario activo.
+	 */
+	private void añadirPodcastAFavoritos() {
+
+		if (controlador.getUsuarioActivo() != null && podcastSeleccionado != null) {
+
+			int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+			int idPodcast = podcastSeleccionado.getIdAudio();
+
+			boolean ok = controlador.marcarFavorito(idUsuario, idPodcast);
+
+			if (ok) {
+
+				JOptionPane.showMessageDialog(null, "Podcast añadido a favoritos");
+
+			} else {
+
+				JOptionPane.showMessageDialog(null, "No se pudo añadir a favoritos");
+			}
+
+		} else {
+
+			JOptionPane.showMessageDialog(null, "No hay usuario o podcast seleccionado");
+		}
+	}
+
+	/**
+	 * Muestra las playlists del usuario activo en un JComboBox y añade el podcast
+	 * seleccionado a la playlist elegida.
+	 */
+	private void añadirPodcastAPlaylist() {
+
+		if (controlador.getUsuarioActivo() != null && podcastSeleccionado != null) {
+
+			ArrayList<Playlist> playlists = controlador.getPlaylistsUsuario();
+
+			if (playlists == null || playlists.isEmpty()) {
+
+				JOptionPane.showMessageDialog(null, "No tienes playlists creadas", "Playlist",
+						JOptionPane.WARNING_MESSAGE);
+
+			} else {
+
+				JComboBox<String> comboPlaylists = new JComboBox<String>();
+
+				for (Playlist playlist : playlists) {
+					comboPlaylists.addItem(playlist.getTitulo());
+				}
+
+				int respuesta = JOptionPane.showConfirmDialog(null, comboPlaylists, "Selecciona una playlist",
+						JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+				if (respuesta == JOptionPane.OK_OPTION) {
+
+					String nombrePlaylist = (String) comboPlaylists.getSelectedItem();
+
+					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
+
+						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
+						int idPodcast = podcastSeleccionado.getIdAudio();
+
+						boolean ok = controlador.añadirCancionPlaylist(idUsuario, nombrePlaylist, idPodcast);
+
+						if (ok) {
+
+							JOptionPane.showMessageDialog(null, "Podcast añadido a playlist");
+
+						} else {
+
+							JOptionPane.showMessageDialog(null, "Este podcast ya está añadido en esta playlist",
+									"Playlist", JOptionPane.WARNING_MESSAGE);
+						}
+					}
+				}
+			}
+
+		} else {
+
+			JOptionPane.showMessageDialog(null, "No hay usuario o podcast seleccionado");
+		}
+	}
+
+	/**
+	 * Abre el podcast anterior si existe.
+	 */
+	private void irPodcastAnterior() {
+
+		if (posicionActual > 0) {
+
+			pararMP3();
+
+			new VentanaReproduccionPodcast(controlador, podcasts, posicionActual - 1, podcaster).setVisible(true);
+
+			dispose();
+		}
+	}
+
+	/**
+	 * Abre el podcast siguiente si existe. Si el usuario es FREE, debe esperar 10
+	 * minutos de reproducción antes de poder saltar al siguiente podcast.
+	 */
+	private void irPodcastSiguiente() {
+
+		boolean puedeSaltar = true;
+
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			if (contadorSalto < TIEMPO_ENTRE_SALTOS_FREE) {
+
+				puedeSaltar = false;
+
+				JOptionPane.showMessageDialog(null,
+						"Usuario FREE: tienes que esperar 10 minutos para saltar otro podcast");
+			}
+		}
+
+		if (puedeSaltar && posicionActual < podcasts.size() - 1) {
+
+			contadorSalto = 0;
+
+			pararMP3();
+
+			new VentanaReproduccionPodcast(controlador, podcasts, posicionActual + 1, podcaster).setVisible(true);
+
+			dispose();
+		}
+	}
+
+	/**
+	 * Controla la reproducción y pausa del podcast. También registra la
+	 * reproducción una sola vez.
+	 */
+	private void controlarPlayPause() {
+
+		if (!isPlaying) {
+
+			isPlaying = true;
+
+			lblPlay.setText("Pause");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/pause.png")));
+
+			if (!reproduccionRegistrada) {
+
+				controlador.registrarReproduccion(podcastSeleccionado.getIdAudio());
+
+				reproduccionRegistrada = true;
+			}
+
+			reproducirMP3();
+
+			timer.start();
+
+		} else {
+
+			isPlaying = false;
+
+			lblPlay.setText("Play");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/play.png")));
+
+			pararMP3();
+
+			timer.stop();
+		}
+	}
+
+	/**
+	 * Reproduce el archivo mp3 del podcast seleccionado.
+	 */
+	private void reproducirMP3() {
+
+		try {
+			
+			if (podcastSeleccionado != null && podcastSeleccionado.getArchivoAudio() != null) {
+
+				String ruta = "/audios/podcasts/" + podcastSeleccionado.getArchivoAudio();
+
+				InputStream inputStream = VentanaReproduccionPodcast.class.getResourceAsStream(ruta);
+				if (inputStream != null) {
+					System.out.println("MP3 encontrado");
+				} else {
+					System.out.println("MP3 NO encontrado");
+				}
+				if (inputStream != null) {
+
+					player = new Player(inputStream);
+
+					hiloAudio = new Thread(new Runnable() {
+						@Override
+						public void run() {
+							try {
+								player.play();
+							} catch (Exception e) {
+								System.out.println("Error reproduciendo podcast: " + e.getMessage());
+							}
+						}
+					});
+
+					hiloAudio.start();
+
+				} else {
+
+					System.out.println("Podcast no encontrado: " + ruta);
+				}
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error MP3 podcast: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Para la reproducción del mp3 actual.
+	 */
+	private void pararMP3() {
+
+		try {
+
+			if (player != null) {
+				player.close();
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error parando podcast: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Actualiza el contador y la barra de progreso según la velocidad seleccionada.
+	 */
+	private void actualizarTiempoPodcast() {
+
+		String velocidad = comboVelocidad.getSelectedItem().toString();
+
+		contadorSalto++;
+
+		if (velocidad.equals("0.5x")) {
+			segundosActuales += 0.5;
+		} else if (velocidad.equals("1x")) {
+			segundosActuales += 1;
+		} else if (velocidad.equals("1.5x")) {
+			segundosActuales += 1.5;
+		}
+
+		lblContador.setText(formatearTiempo((int) segundosActuales) + " / " + formatearTiempo(duracionTotal));
+		progressBar.setValue((int) segundosActuales);
+
+		if (segundosActuales >= duracionTotal) {
+
+			timer.stop();
+
+			pararMP3();
+
+			isPlaying = false;
+
+			mostrarAnuncioFree();
+
+			lblPlay.setText("Play");
+
+			lblPlay.setIcon(new ImageIcon(VentanaReproduccionPodcast.class.getResource("/images/icones/play.png")));
+		}
+	}
+
+	/**
+	 * Muestra un anuncio aleatorio para usuarios FREE cuando termina el podcast.
+	 */
+	private void mostrarAnuncioFree() {
+
+		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			Anuncio anuncio = controlador.getAnuncioAleatorio();
+
+			if (anuncio != null) {
+
+				VentanaAnuncio ventana = new VentanaAnuncio(anuncio);
+
+				ventana.setVisible(true);
+			}
+		}
+	}
+
+	/**
+	 * Convierte segundos a formato minutos:segundos.
+	 *
+	 * @param segundos cantidad total de segundos
+	 * @return texto con formato m:ss
+	 */
 	private String formatearTiempo(int segundos) {
 		int minutos = segundos / 60;
 		int seg = segundos % 60;
