@@ -45,7 +45,7 @@ public class VentanaReproduccionPodcast extends JFrame {
 	private Thread hiloAudio;
 	private boolean reproduccionRegistrada = false;
 	private int contadorSalto = 0;
-	private static final int TIEMPO_ENTRE_SALTOS_FREE = 10; // 600 segundos = 10 minutos
+	private static final int TIEMPO_ENTRE_SALTOS_FREE = 600; // 600 segundos = 10 minutos
 
 	public VentanaReproduccionPodcast(Controlador controlador, ArrayList<Podcast> podcasts, int posicionActual,
 			Podcaster podcaster) {
@@ -65,7 +65,7 @@ public class VentanaReproduccionPodcast extends JFrame {
 		}
 
 		if (podcastSeleccionado != null && podcastSeleccionado.getDuracion() > 0) {
-			this.duracionTotal = 10;
+			this.duracionTotal = podcastSeleccionado.getDuracion();
 		}
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
@@ -650,9 +650,6 @@ public class VentanaReproduccionPodcast extends JFrame {
 	private void reproducirMP3() {
 
 		try {
-			System.out.println("Play podcast clicked");
-			System.out.println("Podcast: " + podcastSeleccionado.getTitulo());
-			System.out.println("Archivo: " + podcastSeleccionado.getArchivoAudio());
 			
 			if (podcastSeleccionado != null && podcastSeleccionado.getArchivoAudio() != null) {
 

@@ -125,19 +125,19 @@ public class SQL_Queries {
 	// ===== PODCAST =====
 
 	public static final String SELECT_PODCAST_BY_ID =
-			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "WHERE au.id_audio = ?";
 
 	public static final String SELECT_TODOS_PODCASTS =
-			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "ORDER BY au.titulo";
 
 	public static final String SELECT_PODCASTS_POR_PODCASTER =
-			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio "
+			"SELECT au.*, p.id_podcaster, p.colaboradores, p.archivo_audio AS archivo_podcast "
 					+ "FROM audio au "
 					+ "JOIN podcast p ON au.id_audio = p.id_audio "
 					+ "WHERE p.id_podcaster = ? "
