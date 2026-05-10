@@ -44,6 +44,7 @@ public class VentanaRegistro extends JFrame {
     private JButton btnGuardar;
     private JButton btnAtras;
     
+    
     private Controlador controlador;
 
     public VentanaRegistro(Controlador controlador) {

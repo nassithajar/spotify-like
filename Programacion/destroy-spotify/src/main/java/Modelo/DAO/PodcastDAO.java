@@ -241,6 +241,7 @@ public class PodcastDAO {
 		podcast.setDuracion(rs.getInt("duracion"));
 		podcast.setImagen(rs.getString("imagen"));
 		podcast.setPodcaster((Podcaster) artistaDAO.obtenerPorId(rs.getInt("id_podcaster")));
+		podcast.setArchivoAudio(rs.getString("archivo_audio"));
 		podcast.setColaboradores(rs.getString("colaboradores"));
 		return podcast;
 	}
