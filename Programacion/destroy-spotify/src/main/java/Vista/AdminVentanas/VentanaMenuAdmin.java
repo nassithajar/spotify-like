@@ -1,10 +1,12 @@
 package Vista.AdminVentanas;
 
-import java.awt.Cursor;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import Controlador.Controlador;
+import Modelo.POO.Cliente;
+import Modelo.POO.Usuario;
+import Modelo.POO.enums.TipoUsuario;
 import Vista.ClienteVentanas.*;
 import java.awt.*;
 
@@ -107,29 +109,21 @@ public class VentanaMenuAdmin extends JFrame {
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
 
-		JPanel panelRight = new JPanel();
-		panelRight.setOpaque(false);
-		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		panelFooter.add(panelRight, BorderLayout.EAST);
-		try {
-		} catch(Exception e) {
-			
-		}
-		
 		//Perfil ---
-		JPanel panelFooterRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		panelFooterRight.setOpaque(false);
-		panelFooter.add(panelFooterRight, BorderLayout.EAST);
+		JPanel panelRight = new JPanel();
+        panelRight.setOpaque(false);
+        panelFooter.add(panelRight, BorderLayout.EAST);
+        panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
-		JButton btnPerfil = new JButton("Perfil");
-		btnPerfil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {}
-		});
-		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
-		btnPerfil.setForeground(new Color(51, 153, 0));
-		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
-		btnPerfil.setPreferredSize(new Dimension(135, 35));
-		panelFooterRight.add(btnPerfil);
+        JButton btnPerfil = new JButton("Perfil");
+        btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
+        btnPerfil.setForeground(new Color(51, 153, 0));
+        try {
+            btnPerfil.setIcon(new ImageIcon(
+                VentanaMenu.class.getResource("/images/icones/profil.png")));
+        } catch (Exception e) {}
+        btnPerfil.setPreferredSize(new Dimension(135, 35));
+        panelRight.add(btnPerfil);
 
 //CENTRO ---------------------------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
@@ -152,7 +146,7 @@ public class VentanaMenuAdmin extends JFrame {
 		panelCards.add(panelEstadisticas);
 
 //EVENTOS -------------------------------------------------------------------------------------------------
-	
+		btnPerfil.addActionListener(e -> mostrarPerfil());
 		/**
 		 * Atras cierra sesion y vuelve al login) 
 		 */
@@ -248,4 +242,27 @@ public class VentanaMenuAdmin extends JFrame {
 
 	return panel;
 	}
+	
+	/*
+	 * mostrar Perfil activo
+	 */
+	 private void mostrarPerfil() {
+		    if (controlador == null || controlador.getUsuarioActivo() == null) {
+		        JOptionPane.showMessageDialog(this, 
+		            "No hay sesión activa",
+		            "Error", JOptionPane.ERROR_MESSAGE);
+		        return;
+		    } 
+		    Usuario admin = controlador.getUsuarioActivo();
+		   
+		    JOptionPane.showMessageDialog(this,
+		        "Usuario: " + admin.getUsername() + "\n" +
+		        "Nombre: " + admin.getNombre() + " " + admin.getApellido() + "\n" +
+		        "Idioma: " + admin.getIdioma() + "\n" +
+		        "Tipo: ADMINISTRADOR\n\n" +
+		        "",
+		        "Perfil de Administrador",
+		        JOptionPane.INFORMATION_MESSAGE);
+	 }
+	 
 }
