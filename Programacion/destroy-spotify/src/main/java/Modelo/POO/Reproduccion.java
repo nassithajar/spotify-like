@@ -20,6 +20,7 @@ public class Reproduccion {
 	public int getIdReproduccion() {
 		return idReproduccion;
 	}
+	
 	public void setIdReproduccion(int idReproduccion) {
 		this.idReproduccion = idReproduccion;
 	}

@@ -34,6 +34,7 @@ public class CancionDAO {
 			rs.close();
 			stmt.close();
 			conn.close();
+			
 
 		} catch (Exception e) {
 			System.out.println("Error CancionDAO: " + e.getMessage());
@@ -48,7 +49,6 @@ public class CancionDAO {
 
 		try {
 
-			
 			Connection conn = DBUtils.getConnection();
 
 			PreparedStatement stmt = conn.prepareStatement(SQL_Queries.SELECT_CANCION_BY_ID);
@@ -68,6 +68,7 @@ public class CancionDAO {
 				cancion.setTitulo(rs.getString("titulo"));
 				cancion.setDuracion(rs.getInt("duracion"));
 				cancion.setImagen(rs.getString("imagen"));
+				cancion.setArchivoAudio(rs.getString("archivo_audio"));
 				cancion.setAlbum(album);
 				cancion.setArtistasInvitados(new ArrayList<>());
 			}

@@ -28,6 +28,7 @@ import javax.swing.border.LineBorder;
 
 import Controlador.Controlador;
 import Modelo.POO.Cancion;
+import javazoom.jl.player.Player;
 
 import javax.swing.JTextArea;
 
@@ -36,6 +37,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.FileWriter;
+import java.io.InputStream;
 import java.util.ArrayList;
 
 import javax.swing.Timer;
@@ -54,6 +56,8 @@ public class VentanaReproduccion extends JFrame {
 	private JLabel lblPlay;
 	private ArrayList<Cancion> canciones;
 	private int posicionActual;
+	private Player player;
+	private Thread hiloAudio;
 
 	/**
 	 * Launch the application.
@@ -130,6 +134,7 @@ public class VentanaReproduccion extends JFrame {
 			} else {
 				new VentanaMenu(controlador).setVisible(true);
 			}
+			pararMP3();
 			dispose();
 		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
@@ -149,6 +154,7 @@ public class VentanaReproduccion extends JFrame {
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(e -> {
 			new VentanaPerfil(controlador).setVisible(true);
+			pararMP3();
 			dispose();
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
@@ -176,7 +182,7 @@ public class VentanaReproduccion extends JFrame {
 
 				try {
 
-					FileWriter fw = new FileWriter( "Fichero/ " + cancionSeleccionada.getTitulo() + ".txt");
+					FileWriter fw = new FileWriter("Fichero/ " + cancionSeleccionada.getTitulo() + ".txt");
 
 					fw.write("CANCION\n");
 					fw.write("-------------------\n");
@@ -354,6 +360,7 @@ public class VentanaReproduccion extends JFrame {
 			public void mouseClicked(MouseEvent e) {
 				if (posicionActual > 0) {
 					new VentanaReproduccion(controlador, canciones, posicionActual - 1).setVisible(true);
+					pararMP3();
 					dispose();
 				}
 			}
@@ -406,11 +413,14 @@ public class VentanaReproduccion extends JFrame {
 					isPlaying = true;
 					lblPlay.setText("Pause");
 					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/pause.png")));
+					reproducirMP3();
+
 					timer.start();
 				} else {
 					isPlaying = false;
 					lblPlay.setText("Play");
 					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
+					pararMP3();
 					timer.stop();
 				}
 			}
@@ -445,6 +455,7 @@ public class VentanaReproduccion extends JFrame {
 			public void mouseClicked(MouseEvent e) {
 				if (posicionActual < canciones.size() - 1) {
 					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
+					pararMP3();
 					dispose();
 				}
 			}
@@ -476,6 +487,7 @@ public class VentanaReproduccion extends JFrame {
 			public void mouseClicked(MouseEvent e) {
 				if (posicionActual < canciones.size() - 1) {
 					new VentanaReproduccion(controlador, canciones, posicionActual + 1).setVisible(true);
+					pararMP3();
 					dispose();
 				}
 			}
@@ -522,6 +534,7 @@ public class VentanaReproduccion extends JFrame {
 
 				if (segundosActuales >= duracionTotal) {
 					timer.stop();
+					pararMP3();
 					isPlaying = false;
 					lblPlay.setText("Play");
 					lblPlay.setIcon(new ImageIcon(VentanaReproduccion.class.getResource("/images/icones/play.png")));
@@ -565,6 +578,66 @@ public class VentanaReproduccion extends JFrame {
 				+ "\nArtista: " + artista + "\nDuracion: " + formatearTiempo(duracionTotal));
 
 		panelInformacion.add(textAreaInformacion);
+	}
+
+	/**
+	 * Reproduce el archivo mp3 de la canción seleccionada.
+	 */
+	private void reproducirMP3() {
+
+		try {
+
+			if (cancionSeleccionada != null && cancionSeleccionada.getArchivoAudio() != null) {
+
+				String ruta = "/audios/canciones/" + cancionSeleccionada.getArchivoAudio();
+				System.out.println("ARCHIVO AUDIO = " + cancionSeleccionada.getArchivoAudio());
+				System.out.println("RUTA AUDIO = " + ruta);
+				InputStream inputStream = VentanaReproduccion.class.getResourceAsStream(ruta);
+
+				if (inputStream != null) {
+
+					player = new Player(inputStream);
+
+					hiloAudio = new Thread(new Runnable() {
+						@Override
+						public void run() {
+							try {
+								player.play();
+							} catch (Exception e) {
+								System.out.println("Error reproduciendo audio: " + e.getMessage());
+							}
+						}
+					});
+
+					hiloAudio.start();
+
+				} else {
+
+					System.out.println("Audio no encontrado: " + ruta);
+				}
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error MP3: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Para la reproducción del mp3 actual.
+	 */
+	private void pararMP3() {
+
+		try {
+
+			if (player != null) {
+				player.close();
+			}
+
+		} catch (Exception e) {
+
+			System.out.println("Error parando audio: " + e.getMessage());
+		}
 	}
 
 	private String formatearTiempo(int segundos) {
