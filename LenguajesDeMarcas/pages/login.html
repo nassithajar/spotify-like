@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intranet - Music Corp</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="texto">
+        <h1>
+          <span class="titulo-1">DESTRUYE</span>
+          <span class="titulo-2">SPOTIFY</span>
+        </h1>
+        <p>
+          Sistema corporativo de gestión musical<br />Acceso exclusivo para
+          personal autorizado
+        </p>
+      </div>
+
+      <div class="login-box">
+        <div class="logo">
+          <h1>Bienvenido</h1>
+          <p>Ingrese sus credenciales</p>
+        </div>
+
+        <div id="error-message" class="error-message" style="display: none">
+          Usuario o contraseña incorrectos
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="usuario">Usuario</label>
+            <input
+              type="text"
+              id="usuario"
+              class="form-control"
+              placeholder="admin"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="contrasena">Contraseña</label>
+            <input
+              type="password"
+              id="contrasena"
+              class="form-control"
+              placeholder="••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-login">Ingresar</button>
+        </form>
+
+        <div class="register-link">
+          <p>¿No tienes cuenta? <a href="#">Contacta con administración</a></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
