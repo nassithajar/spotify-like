@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<albumes>
+    <album>
+        <id>1</id>
+        <titulo>Ecos de Cristal</titulo>
+        <artistaId>1</artistaId>
+        <artista>Luna Vega</artista>
+        <anio>2022</anio>
+        <genero>Pop Alternativo</genero>
+        <numCanciones>10</numCanciones>
+    </album>
+    <album>
+        <id>2</id>
+        <titulo>Noche Eterna</titulo>
+        <artistaId>1</artistaId>
+        <artista>Luna Vega</artista>
+        <anio>2024</anio>
+        <genero>Pop Alternativo</genero>
+        <numCanciones>12</numCanciones>
+    </album>
+    <album>
+        <id>3</id>
+        <titulo>Iron Hearts</titulo>
+        <artistaId>2</artistaId>
+        <artista>The Rusty Chains</artista>
+        <anio>2018</anio>
+        <genero>Rock</genero>
+        <numCanciones>9</numCanciones>
+    </album>
+    <album>
+        <id>4</id>
+        <titulo>Cosmos</titulo>
+        <artistaId>3</artistaId>
+        <artista>DJ Nebula</artista>
+        <anio>2023</anio>
+        <genero>Electronica</genero>
+        <numCanciones>8</numCanciones>
+    </album>
+    <album>
+        <id>5</id>
+        <titulo>Raices y Viento</titulo>
+        <artistaId>4</artistaId>
+        <artista>Maria del Sol</artista>
+        <anio>2021</anio>
+        <genero>Flamenco</genero>
+        <numCanciones>11</numCanciones>
+    </album>
+    <album>
+        <id>6</id>
+        <titulo>Whispered Pines</titulo>
+        <artistaId>5</artistaId>
+        <artista>Cold Remedy</artista>
+        <anio>2020</anio>
+        <genero>Indie Folk</genero>
+        <numCanciones>10</numCanciones>
+    </album>
+    <album>
+        <id>7</id>
+        <titulo>Tokyo Midnight</titulo>
+        <artistaId>6</artistaId>
+        <artista>Kazuki Tanaka</artista>
+        <anio>2023</anio>
+        <genero>Jazz</genero>
+        <numCanciones>9</numCanciones>
+    </album>
+</albumes>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="artistas.xsl"?>
+<artistas xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="artistas.xsd">
+    <artista>
+        <id>1</id>
+        <nombre>Luna Vega</nombre>
+        <genero>Pop Alternativo</genero>
+        <pais>España</pais>
+        <descripcion>Cantante de pop alternativo con influencias electronicas</descripcion>
+        <activo>true</activo>
+    </artista>
+    <artista>
+        <id>2</id>
+        <nombre>The Rusty Chains</nombre>
+        <genero>Rock</genero>
+        <pais>Reino Unido</pais>
+        <descripcion>Banda de rock clasico formada en 2010</descripcion>
+        <activo>true</activo>
+    </artista>
+    <artista>
+        <id>3</id>
+        <nombre>DJ Nebula</nombre>
+        <genero>Electronica</genero>
+        <pais>Alemania</pais>
+        <descripcion>Productor de musica electronica</descripcion>
+        <activo>true</activo>
+    </artista>
+    <artista>
+        <id>4</id>
+        <nombre>Maria del Sol</nombre>
+        <genero>Flamenco</genero>
+        <pais>España</pais>
+        <descripcion>Cantautora flamenca</descripcion>
+        <activo>true</activo>
+    </artista>
+    <artista>
+        <id>5</id>
+        <nombre>Cold Remedy</nombre>
+        <genero>Indie Folk</genero>
+        <pais>Canada</pais>
+        <descripcion>Duo indie folk</descripcion>
+        <activo>false</activo>
+    </artista>
+    <artista>
+        <id>6</id>
+        <nombre>Kazuki Tanaka</nombre>
+        <genero>Jazz</genero>
+        <pais>Japon</pais>
+        <descripcion>Pianista de jazz contemporaneo</descripcion>
+        <activo>true</activo>
+    </artista>
+</artistas>

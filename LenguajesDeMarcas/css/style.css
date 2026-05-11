@@ -15,7 +15,7 @@ body {
   min-height: 100vh;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/images/background.jpg");
+    url("/images/ChatGPT\ Image\ 11\ may\ 2026\,\ 19_40_08.png");
   padding: 20px;
   background-repeat: no-repeat;
   background-size: cover;
@@ -345,7 +345,8 @@ body {
 
 body {
     font-family: 'Inter', Arial, Helvetica, sans-serif;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url("https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+    url("../images/background.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
@@ -370,14 +371,14 @@ body {
 
 .header-left h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 28px;
+    font-size: 50px;
     color: white;
     letter-spacing: 2px;
 }
 
 .header-left p {
-    font-size: 12px;
-    color: #e63946;
+    font-size: 20px;
+    color: #20702e;
     letter-spacing: 2px;
 }
 
@@ -393,7 +394,7 @@ body {
 }
 
 .btn-salir {
-    background: linear-gradient(135deg, #e63946 0%, #d62839 100%);
+    background: linear-gradient(135deg, #3976e6 0%, #4e28d6 100%);
     color: white;
     border: none;
     padding: 10px 20px;
@@ -407,7 +408,7 @@ body {
 
 .btn-salir:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+    box-shadow: 0 5px 15px rgba(29, 163, 74, 0.4);
 }
 
 .dashboard-nav {
@@ -434,8 +435,8 @@ body {
 }
 
 .nav-link.activo {
-    color: #e63946;
-    border-bottom: 2px solid #e63946;
+    color:white;
+    border-bottom: 2px solid green;
 }
 
 .dashboard-main {
@@ -450,7 +451,7 @@ body {
     text-align: center;
     padding: 20px;
     background: rgba(0, 0, 0, 0.7);
-    border-top: 1px solid rgba(230, 57, 70, 0.3);
+    border-top: 1px solid rgba(20, 141, 71, 0.3);
     font-size: 12px;
     color: #888;
 }
@@ -462,22 +463,22 @@ body {
 }
 
 .tarjeta {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(59, 53, 53, 0.6);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 15px;
-    border: 1px solid rgba(230, 57, 70, 0.2);
+    border: 1px solid rgba(252, 255, 253, 0.3);
     transition: all 0.3s;
 }
 
 .tarjeta:hover {
     transform: translateY(-3px);
-    border-color: rgba(230, 57, 70, 0.5);
+    border-color: rgba(20, 141, 71, 0.3);
 }
 
 .tarjeta h3 {
     font-family: 'Playfair Display', serif;
-    color: #e63946;
+    color:#20702e;
     margin-bottom: 10px;
     font-size: 20px;
 }

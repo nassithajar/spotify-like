@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="canciones.xslt"?>
+<canciones xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="canciones.xsd">
+    <cancion>
+        <id>1</id>
+        <titulo>Cristales Rotos</titulo>
+        <albumId>1</albumId>
+        <album>Ecos de Cristal</album>
+        <artista>Luna Vega</artista>
+        <duracion>3:42</duracion>
+        <numero>1</numero>
+        <genero>Pop Alternativo</genero>
+    </cancion>
+    <cancion>
+        <id>2</id>
+        <titulo>Reflejos</titulo>
+        <albumId>1</albumId>
+        <album>Ecos de Cristal</album>
+        <artista>Luna Vega</artista>
+        <duracion>4:15</duracion>
+        <numero>2</numero>
+        <genero>Pop Alternativo</genero>
+    </cancion>
+    <cancion>
+        <id>3</id>
+        <titulo>Luz Artificial</titulo>
+        <albumId>1</albumId>
+        <album>Ecos de Cristal</album>
+        <artista>Luna Vega</artista>
+        <duracion>3:58</duracion>
+        <numero>3</numero>
+        <genero>Pop Alternativo</genero>
+    </cancion>
+    <cancion>
+        <id>4</id>
+        <titulo>Sombras que Bailan</titulo>
+        <albumId>2</albumId>
+        <album>Noche Eterna</album>
+        <artista>Luna Vega</artista>
+        <duracion>4:30</duracion>
+        <numero>1</numero>
+        <genero>Pop Alternativo</genero>
+    </cancion>
+    <cancion>
+        <id>5</id>
+        <titulo>Eclipse</titulo>
+        <albumId>2</albumId>
+        <album>Noche Eterna</album>
+        <artista>Luna Vega</artista>
+        <duracion>3:22</duracion>
+        <numero>2</numero>
+        <genero>Pop Alternativo</genero>
+    </cancion>
+    <cancion>
+        <id>6</id>
+        <titulo>Burning Road</titulo>
+        <albumId>3</albumId>
+        <album>Iron Hearts</album>
+        <artista>The Rusty Chains</artista>
+        <duracion>4:05</duracion>
+        <numero>1</numero>
+        <genero>Rock</genero>
+    </cancion>
+    <cancion>
+        <id>7</id>
+        <titulo>Thunderstrike</titulo>
+        <albumId>3</albumId>
+        <album>Iron Hearts</album>
+        <artista>The Rusty Chains</artista>
+        <duracion>3:48</duracion>
+        <numero>2</numero>
+        <genero>Rock</genero>
+    </cancion>
+    <cancion>
+        <id>8</id>
+        <titulo>Rust and Glory</titulo>
+        <albumId>3</albumId>
+        <album>Iron Hearts</album>
+        <artista>The Rusty Chains</artista>
+        <duracion>5:12</duracion>
+        <numero>3</numero>
+        <genero>Rock</genero>
+    </cancion>
+    <cancion>
+        <id>9</id>
+        <titulo>Stellar Drift</titulo>
+        <albumId>4</albumId>
+        <album>Cosmos</album>
+        <artista>DJ Nebula</artista>
+        <duracion>6:30</duracion>
+        <numero>1</numero>
+        <genero>Electronica</genero>
+    </cancion>
+    <cancion>
+        <id>10</id>
+        <titulo>Nebula Core</titulo>
+        <albumId>4</albumId>
+        <album>Cosmos</album>
+        <artista>DJ Nebula</artista>
+        <duracion>5:45</duracion>
+        <numero>2</numero>
+        <genero>Electronica</genero>
+    </cancion>
+    <cancion>
+        <id>11</id>
+        <titulo>Aire de Jerez</titulo>
+        <albumId>5</albumId>
+        <album>Raices y Viento</album>
+        <artista>Maria del Sol</artista>
+        <duracion>4:20</duracion>
+        <numero>1</numero>
+        <genero>Flamenco</genero>
+    </cancion>
+    <cancion>
+        <id>12</id>
+        <titulo>Palmas al Viento</titulo>
+        <albumId>5</albumId>
+        <album>Raices y Viento</album>
+        <artista>Maria del Sol</artista>
+        <duracion>3:55</duracion>
+        <numero>2</numero>
+        <genero>Flamenco</genero>
+    </cancion>
+    <cancion>
+        <id>13</id>
+        <titulo>Morning Fog</titulo>
+        <albumId>6</albumId>
+        <album>Whispered Pines</album>
+        <artista>Cold Remedy</artista>
+        <duracion>4:10</duracion>
+        <numero>1</numero>
+        <genero>Indie Folk</genero>
+    </cancion>
+    <cancion>
+        <id>14</id>
+        <titulo>Cabin Lights</titulo>
+        <albumId>6</albumId>
+        <album>Whispered Pines</album>
+        <artista>Cold Remedy</artista>
+        <duracion>3:35</duracion>
+        <numero>2</numero>
+        <genero>Indie Folk</genero>
+    </cancion>
+    <cancion>
+        <id>15</id>
+        <titulo>Shinjuku Rain</titulo>
+        <albumId>7</albumId>
+        <album>Tokyo Midnight</album>
+        <artista>Kazuki Tanaka</artista>
+        <duracion>5:02</duracion>
+        <numero>1</numero>
+        <genero>Jazz</genero>
+    </cancion>
+    <cancion>
+        <id>16</id>
+        <titulo>Blue Lantern</titulo>
+        <albumId>7</albumId>
+        <album>Tokyo Midnight</album>
+        <artista>Kazuki Tanaka</artista>
+        <duracion>4:48</duracion>
+        <numero>2</numero>
+        <genero>Jazz</genero>
+    </cancion>
+</canciones>
