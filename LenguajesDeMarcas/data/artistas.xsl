@@ -19,10 +19,14 @@
                             <h3>
                                 <xsl:value-of select="nombre" />
                             </h3>
-                            <p>Género: <xsl:value-of select="genero" /></p>
-                            <p>País: <xsl:value-of select="pais" /></p>
-                            <p>Descripción: <xsl:value-of select="descripcion" /></p>
-                            <p> Estado: <xsl:choose>
+                            <p>Género: 
+                                <xsl:value-of select="genero" /></p>
+                            <p>País: 
+                                <xsl:value-of select="pais" /></p>
+                            <p>Descripción: 
+                                <xsl:value-of select="descripcion" /></p>
+                            <p> Estado: 
+                                <xsl:choose>
                                     <xsl:when test="activo = true()">Activo</xsl:when>
                                     <xsl:otherwise>Inactivo</xsl:otherwise>
                                 </xsl:choose>

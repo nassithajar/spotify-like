@@ -1,4 +1,4 @@
-// ===== LOGIN CHECK =====
+// =====comprobar el login=====
 var user = sessionStorage.getItem("usuarioActual");
 
 if (!user) {
@@ -7,20 +7,19 @@ if (!user) {
 
 document.getElementById("nombre-usuario").innerHTML = user;
 
-// ===== LOGOUT =====
+// =====salir=====
 function salir() {
   sessionStorage.removeItem("usuarioActual");
   window.location.href = "login.html";
 }
 
-// ===== NAVIGATION =====
+// =====navigacion=====
 function cambiar(pagina) {
-  var links = document.getElementsByClassName("nav-link");
+  var enlace = document.getElementsByClassName("nav-link");
 
   for (var i = 0; i < links.length; i++) {
-    links[i].classList.remove("activo");
+    enlace[i].classList.remove("activo");
   }
-
   event.target.classList.add("activo");
 
   if (pagina === "artistas") {
@@ -36,92 +35,89 @@ function cambiar(pagina) {
 
 // ===== ARTISTAS =====
 function cargarArtistas() {
-  var request = new XMLHttpRequest();
-  request.open("GET", "../data/artistas.xml", true);
+  var dataXml = new XMLHttpRequest();
+  dataXml.open("GET", "../data/artistas.xml", true);
+  dataXml.onload = function () {
+    var xml = dataXml.responseXML;
+    var listaArtistas = xml.getElementsByTagName("artista");
 
-  request.onload = function () {
-    var xml = request.responseXML;
-    var lista = xml.getElementsByTagName("artista");
+    var tituloArtistas = "<h2>Artistas</h2>";
 
-    var html = "<h2>Artistas</h2>";
+    for (var i = 0; i < listaArtistas.length; i++) {
+      var nombre = listaArtistas[i].getElementsByTagName("nombre")[0].textContent;
+      var genero = listaArtistas[i].getElementsByTagName("genero")[0].textContent;
+      var pais = listaArtistas[i].getElementsByTagName("pais")[0].textContent;
 
-    for (var i = 0; i < lista.length; i++) {
-      var nombre = lista[i].getElementsByTagName("nombre")[0].textContent;
-      var genero = lista[i].getElementsByTagName("genero")[0].textContent;
-      var pais = lista[i].getElementsByTagName("pais")[0].textContent;
-
-      html += "<div class='tarjeta'>";
-      html += "<h3>" + nombre + "</h3>";
-      html += "<p>" + genero + "</p>";
-      html += "<p>" + pais + "</p>";
-      html += "</div>";
+      tituloArtistas += "<div class='tarjeta'>";
+      tituloArtistas += "<h3>" + nombre + "</h3>";
+      tituloArtistas += "<p>" + genero + "</p>";
+      tituloArtistas += "<p>" + pais + "</p>";
+      tituloArtistas += "</div>";
     }
 
-    document.getElementById("contenido-principal").innerHTML = html;
+    document.getElementById("contenido-principal").innerHTML = tituloArtistas;
   };
 
-  request.send();
+  dataXml.send();
 }
 
 // ===== ALBUMES =====
 function cargarAlbumes() {
-  var request = new XMLHttpRequest();
-  request.open("GET", "../data/albumes.xml", true);
+  var dataXml = new XMLHttpRequest();
+  dataXml.open("GET", "../data/albumes.xml", true);
 
-  request.onload = function () {
-    var xml = request.responseXML;
-    var lista = xml.getElementsByTagName("album");
+  dataXml.onload = function () {
+    var xml = dataXml.responseXML;
+    var listaAlbumes = xml.getElementsByTagName("album");
 
-    var html = "<h2>Álbumes</h2>";
+    var tituloAlbumes = "<h2>Álbumes</h2>";
 
-    for (var i = 0; i < lista.length; i++) {
-      var titulo = lista[i].getElementsByTagName("titulo")[0].textContent;
-      var artista = lista[i].getElementsByTagName("artista")[0].textContent;
-      var anio = lista[i].getElementsByTagName("anio")[0].textContent;
+    for (var i = 0; i < listaAlbumes.length; i++) {
+      var titulo = listaAlbumes[i].getElementsByTagName("titulo")[0].textContent;
+      var artista = listaAlbumes[i].getElementsByTagName("artista")[0].textContent;
+      var anio = listaAlbumes[i].getElementsByTagName("anio")[0].textContent;
 
-      html += "<div class='tarjeta'>";
-      html += "<h3>" + titulo + "</h3>";
-      html += "<p>" + artista + "</p>";
-      html += "<p>" + anio + "</p>";
-      html += "</div>";
+      tituloAlbumes += "<div class='tarjeta'>";
+      tituloAlbumes += "<h3>" + titulo + "</h3>";
+      tituloAlbumes += "<p>" + artista + "</p>";
+      tituloAlbumes += "<p>" + anio + "</p>";
+      tituloAlbumes += "</div>";
     }
 
-    document.getElementById("contenido-principal").innerHTML = html;
+    document.getElementById("contenido-principal").innerHTML = tituloAlbumes;
   };
 
-  request.send();
+  dataXml.send();
 }
 
 // ===== CANCIONES =====
 function cargarCanciones() {
-  var request = new XMLHttpRequest();
-  request.open("GET", "../data/canciones.xml", true);
+  var dataXml = new XMLHttpRequest();
+  dataXml.open("GET", "../data/canciones.xml", true);
 
-  request.onload = function () {
-    var xml = request.responseXML;
-    var lista = xml.getElementsByTagName("cancion");
+  dataXml.onload = function () {
+    var xml = dataXml.responseXML;
+    var listaCanciones = xml.getElementsByTagName("cancion");
 
-    var html = "<h2>Canciones</h2>";
+    var tituloCanciones = "<h2>Canciones</h2>";
 
-    for (var i = 0; i < lista.length; i++) {
-      var titulo = lista[i].getElementsByTagName("titulo")[0].textContent;
-      var artista = lista[i].getElementsByTagName("artista")[0].textContent;
-      var duracion = lista[i].getElementsByTagName("duracion")[0].textContent;
+    for (var i = 0; i < listaCanciones.length; i++) {
+      var titulo = listaCanciones[i].getElementsByTagName("titulo")[0].textContent;
+      var artista = listaCanciones[i].getElementsByTagName("artista")[0].textContent;
+      var duracion = listaCanciones[i].getElementsByTagName("duracion")[0].textContent;
 
-      html += `
-        <div class="tarjeta">
-          <h3>${titulo}</h3>
-          <p>${artista}</p>
-          <p>${duracion}</p>
-        </div>
-      `;
+      tituloCanciones += "<div class='tarjeta'>";
+      tituloCanciones += "<h3>" + titulo + "</h3>";
+      tituloCanciones += "<p>" + artista + "</p>";
+      tituloCanciones += "<p>" + duracion + "</p>";
+      tituloCanciones += "</div>";
     }
 
-    document.getElementById("contenido-principal").innerHTML = html;
+    document.getElementById("contenido-principal").innerHTML = tituloCanciones;
   };
 
-  request.send();
+  dataXml.send();
 }
 
-// default page
+//la pagina que se aparese por defecto 
 cargarArtistas();
