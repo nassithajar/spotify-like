@@ -13,12 +13,10 @@
         <xs:sequence>
             <xs:element name="id" type="xs:integer"/>
             <xs:element name="titulo" type="xs:string"/>
-            <xs:element name="albumId" type="xs:integer"/>
-            <xs:element name="album" type="xs:string"/>
             <xs:element name="artista" type="xs:string"/>
-            <xs:element name="duracion" type="xs:string"/>
-            <xs:element name="numero" type="xs:integer"/>
+            <xs:element name="album" type="xs:string"/>
             <xs:element name="genero" type="xs:string"/>
+            <xs:element name="duracion" type="xs:string"/>
         </xs:sequence>
     </xs:complexType>
 
