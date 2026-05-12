@@ -6,43 +6,7 @@
             <head>
                 <meta charset="UTF-8"/>
                 <title>Lista de Álbumes</title>
-                <style>
-                    * {
-                        margin: 0;
-                        padding: 0;
-                        box-sizing: border-box;
-                    }
-                    body {
-                        font-family: Arial, sans-serif;
-                        background: #1a1a1a;
-                        color: white;
-                        padding: 20px;
-                    }
-                    h1 {
-                        color: #e63946;
-                        margin-bottom: 20px;
-                    }
-                    .grid {
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 20px;
-                    }
-                    .tarjeta {
-                        background: #222;
-                        border-radius: 8px;
-                        padding: 15px;
-                        width: 250px;
-                        border: 1px solid #333;
-                    }
-                    .tarjeta h3 {
-                        color: #e63946;
-                        margin-bottom: 10px;
-                    }
-                    .tarjeta p {
-                        color: #ccc;
-                        margin: 5px 0;
-                    }
-                </style>
+               <link rel="stylesheet" href="estiloAlbumes.css"/>
             </head>
             <body>
                 <h1>Lista de Álbumes</h1>

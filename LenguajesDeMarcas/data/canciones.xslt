@@ -6,42 +6,7 @@
             <head>
                 <meta charset="UTF-8"/>
                 <title>Lista de Canciones</title>
-                <style>
-                    * {
-                        margin: 0;
-                        padding: 0;
-                        box-sizing: border-box;
-                    }
-                    body {
-                        font-family: Arial, sans-serif;
-                        background: #1a1a1a;
-                        color: white;
-                        padding: 20px;
-                    }
-                    h1 {
-                        color: #e63946;
-                        margin-bottom: 20px;
-                    }
-                    table {
-                        width: 100%;
-                        border-collapse: collapse;
-                        background: #222;
-                    }
-                    th {
-                        background: #e63946;
-                        color: white;
-                        padding: 10px;
-                        text-align: left;
-                    }
-                    td {
-                        padding: 10px;
-                        border-bottom: 1px solid #333;
-                        color: #ccc;
-                    }
-                    tr:hover td {
-                        background: #333;
-                    }
-                </style>
+                <link rel="stylesheet" href="estiloCanciones.css"/>
             </head>
             <body>
                 <h1>Lista de Canciones</h1>

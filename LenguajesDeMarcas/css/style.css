@@ -15,7 +15,7 @@ body {
   min-height: 100vh;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/images/ChatGPT\ Image\ 11\ may\ 2026\,\ 19_40_08.png");
+    url("../images/background.png");
   padding: 20px;
   background-repeat: no-repeat;
   background-size: cover;
@@ -336,12 +336,6 @@ body {
   
 }
 /**dashboard**/
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
 body {
     font-family: 'Inter', Arial, Helvetica, sans-serif;
