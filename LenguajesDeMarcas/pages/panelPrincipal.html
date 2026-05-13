@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Music Corp</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .contenedor-principal {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        /* Header */
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: #000;
+            border-bottom: 1px solid #282828;
+            flex-shrink: 0;
+        }
+
+        .area-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .area-logo h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .area-usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #b3b3b3;
+        }
+
+        .boton-salir {
+            background: #282828;
+            border: none;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .boton-salir:hover {
+            background: #1DB954;
+        }
+
+        /* Navegacion */
+        .navegacion {
+            display: flex;
+            gap: 4px;
+            padding: 10px 24px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a1a;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .enlace-nav {
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .enlace-nav:hover {
+            color: #fff;
+            background: #282828;
+        }
+
+        .enlace-nav.activo {
+            background: #1DB954;
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* Contenido */
+        .contenido-principal {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        /* Footer */
+        .pie-pagina {
+            padding: 14px 24px;
+            background: #000;
+            border-top: 1px solid #282828;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6a6a6a;
+            flex-shrink: 0;
+        }
+
+        /* Tarjetas de estadisticas */
+        .grilla-estadisticas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-estadistica {
+            background: #181818;
+            border-radius: 12px;
+            padding: 20px 24px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .icono-estadistica {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .numero-grande {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            color: #1DB954;
+        }
+
+        .etiqueta-tarjeta {
+            font-size: 0.8rem;
+            color: #6a6a6a;
+            margin-top: 4px;
+        }
+
+        /* Tabla de Top Canciones */
+        .tabla-canciones {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .tabla-canciones th {
+            text-align: left;
+            color: #6a6a6a;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #282828;
+        }
+
+        .tabla-canciones td {
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .tabla-canciones tr:hover td {
+            background: #1a1a1a;
+        }
+
+        .numero-cancion {
+            color: #6a6a6a;
+            width: 40px;
+        }
+
+        .titulo-cancion {
+            color: #fff;
+        }
+
+        .artista-cancion {
+            color: #b3b3b3;
+        }
+
+        .reproducciones-cancion {
+            color: #6a6a6a;
+            text-align: right;
+        }
+
+        /* Mensaje bienvenida */
+        .mensaje-bienvenida {
+            background: rgba(29, 185, 84, 0.1);
+            border-left: 4px solid #1DB954;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        /* Titulos */
+        .titulo-seccion {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+
+        .subtitulo-seccion {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        /* Enlaces rapidos */
+        .enlaces-rapidos {
+            background: rgba(29, 185, 84, 0.1);
+            border-left: 4px solid #1DB954;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .enlaces-rapidos a {
+            color: #1DB954;
+            text-decoration: none;
+        }
+
+        .enlaces-rapidos a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cabecera {
+                padding: 10px 16px;
+            }
+            .contenido-principal {
+                padding: 16px;
+            }
+            .grilla-estadisticas {
+                flex-direction: column;
+            }
+            .tabla-canciones {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- Header -->
+        <header class="cabecera">
+            <div class="area-logo">
+                 <img src="../Multi/images/spotify-icon.png" width="48" height="48" style="margin-bottom:16px" alt="Spotify Icon">
+                <h1>Music Corp</h1>
+            </div>
+            <div class="area-usuario">
+                <span id="nombre-usuario"></span>
+                <button class="boton-salir" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </header>
+
+        <!-- Navegacion -->
+        <nav class="navegacion">
+            <a href="panelPrincipal.html" class="enlace-nav activo">Inicio</a>
+            <a href="artistas.html" class="enlace-nav">   <img src="../Multi/images/spotify-icon.png" width="40" height="40" style="margin-top:29px" alt="Spotify Icon">Artistas</a>
+            <a href="albumes.html" class="enlace-nav">Albumes</a>
+            <a href="canciones.html" class="enlace-nav">Canciones</a>
+            <a href="podcasts.html" class="enlace-nav">Podcasts</a>
+        </nav>
+
+        <!-- Contenido -->
+        <main class="contenido-principal">
+            <div class="mensaje-bienvenida">
+                <p>Bienvenido, <strong id="usuario-bienvenida"></strong> al panel de administracion</p>
+            </div>
+
+            <h2 class="titulo-seccion">Panel de Control</h2>
+
+            <!-- Estadisticas con iconos -->
+            <div class="grilla-estadisticas" id="contenedor-estadisticas">
+                <div class="tarjeta-estadistica">
+                    <div class="icono-estadistica">Cargando...</div>
+                    <div class="numero-grande"></div>
+                    <div class="etiqueta-tarjeta"></div>
+                </div>
+            </div>
+
+            <!-- Top Canciones -->
+            <h3 class="subtitulo-seccion">Top 5 Canciones mas escuchadas</h3>
+            <div id="contenedor-top-canciones">
+                <div class="tarjeta-estadistica">
+                    <div class="numero-grande">Cargando...</div>
+                </div>
+            </div>
+
+            <!-- Enlaces rapidos con iconos -->
+            <div class="enlaces-rapidos">
+                <p><strong>Accesos rapidos:</strong></p>
+                <p>
+                     <a href="artistas.html">Ver todos los artistas</a> |
+                     <a href="albumes.html">Explorar albumes</a> |
+                     <a href="canciones.html">Todas las canciones</a> |
+                     <a href="podcasts.html">Escuchar podcasts</a>
+                </p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="pie-pagina">
+            <p>© 2024 Music Corp - Intranet Corporativa</p>
+        </footer>
+    </div>
+
+    <script>
+        function cerrarSesion() {
+            sessionStorage.removeItem("usuarioActual");
+            window.location.href = "login.html";
+        }
+
+        function mostrarUsuario() {
+            let usuario = sessionStorage.getItem("usuarioActual");
+
+            if (usuario == null) {
+                window.location.href = "login.html";
+            } else {
+                document.getElementById("nombre-usuario").innerHTML = usuario;
+                document.getElementById("usuario-bienvenida").innerHTML = usuario;
+            }
+        }
+
+        function formatearNumero(numero) {
+            let resultado = "";
+            
+            if (numero >= 1000000000) {
+                resultado = (numero / 1000000000).toFixed(1) + "B";
+            } else if (numero >= 1000000) {
+                resultado = (numero / 1000000).toFixed(0) + "M";
+            } else if (numero >= 1000) {
+                resultado = (numero / 1000).toFixed(0) + "K";
+            } else {
+                resultado = numero.toString();
+            }
+            
+            return resultado;
+        }
+
+        function cargarEstadisticas() {
+            let peticion = new XMLHttpRequest();
+
+            peticion.onreadystatechange = function() {
+                if (peticion.readyState == 4) {
+                    if (peticion.status == 200) {
+                        let procesador = new DOMParser();
+                        let documentoXml = procesador.parseFromString(peticion.responseText, "text/xml");
+
+                        let cantidadArtistas = documentoXml.querySelectorAll("artistas artista").length;
+                        let cantidadAlbumes = documentoXml.querySelectorAll("album").length;
+                        let cantidadCanciones = documentoXml.querySelectorAll("cancion").length;
+                        let cantidadPodcasters = documentoXml.querySelectorAll("podcaster").length;
+                        let cantidadPodcasts = documentoXml.querySelectorAll("podcast").length;
+
+                        let codigoHtml = "";
+
+                        // Tarjeta Artistas
+                        codigoHtml = codigoHtml + '<div class="tarjeta-estadistica">';
+                        codigoHtml = codigoHtml + '<div class="icono-estadistica">🎤</div>';
+                        codigoHtml = codigoHtml + '<div class="numero-grande">' + cantidadArtistas + '</div>';
+                        codigoHtml = codigoHtml + '<div class="etiqueta-tarjeta">Artistas Registrados</div>';
+                        codigoHtml = codigoHtml + '</div>';
+
+                        // Tarjeta Albumes
+                        codigoHtml = codigoHtml + '<div class="tarjeta-estadistica">';
+                        codigoHtml = codigoHtml + '<div class="icono-estadistica">💿</div>';
+                        codigoHtml = codigoHtml + '<div class="numero-grande">' + cantidadAlbumes + '</div>';
+                        codigoHtml = codigoHtml + '<div class="etiqueta-tarjeta">Albumes</div>';
+                        codigoHtml = codigoHtml + '</div>';
+
+                        // Tarjeta Canciones
+                        codigoHtml = codigoHtml + '<div class="tarjeta-estadistica">';
+                        codigoHtml = codigoHtml + '<div class="icono-estadistica">🎵</div>';
+                        codigoHtml = codigoHtml + '<div class="numero-grande">' + cantidadCanciones + '</div>';
+                        codigoHtml = codigoHtml + '<div class="etiqueta-tarjeta">Canciones</div>';
+                        codigoHtml = codigoHtml + '</div>';
+
+                        // Tarjeta Podcasters
+                        codigoHtml = codigoHtml + '<div class="tarjeta-estadistica">';
+                        codigoHtml = codigoHtml + '<div class="icono-estadistica">🎙️</div>';
+                        codigoHtml = codigoHtml + '<div class="numero-grande">' + cantidadPodcasters + '</div>';
+                        codigoHtml = codigoHtml + '<div class="etiqueta-tarjeta">Podcasters</div>';
+                        codigoHtml = codigoHtml + '</div>';
+
+                        // Tarjeta Podcasts
+                        codigoHtml = codigoHtml + '<div class="tarjeta-estadistica">';
+                        codigoHtml = codigoHtml + '<div class="icono-estadistica">📻</div>';
+                        codigoHtml = codigoHtml + '<div class="numero-grande">' + cantidadPodcasts + '</div>';
+                        codigoHtml = codigoHtml + '<div class="etiqueta-tarjeta">Episodios</div>';
+                        codigoHtml = codigoHtml + '</div>';
+
+                        document.getElementById("contenedor-estadisticas").innerHTML = codigoHtml;
+                        
+                        // Cargar Top Canciones
+                        cargarTopCanciones(documentoXml);
+                    } else {
+                        document.getElementById("contenedor-estadisticas").innerHTML = '<div class="tarjeta-estadistica"><div class="numero-grande">Error</div><div class="etiqueta-tarjeta">Error al cargar los datos</div></div>';
+                    }
+                }
+            };
+
+            peticion.open("GET", "../data/datos.xml", true);
+            peticion.send();
+        }
+
+        function cargarTopCanciones(documentoXml) {
+            let canciones = documentoXml.querySelectorAll("cancion");
+            let listaCanciones = [];
+            
+            for (let i = 0; i < canciones.length; i++) {
+                let cancion = canciones[i];
+                let titulo = "";
+                let artista = "";
+                let duracion = "";
+                
+                let nodoTitulo = cancion.getElementsByTagName("titulo");
+                if (nodoTitulo.length > 0) {
+                    titulo = nodoTitulo[0].textContent;
+                }
+                
+                let nodoArtista = cancion.parentNode.parentNode.parentNode.parentNode.getElementsByTagName("nombre");
+                if (nodoArtista.length > 0) {
+                    artista = nodoArtista[0].textContent;
+                }
+                
+                let nodoDuracion = cancion.getElementsByTagName("duracion");
+                if (nodoDuracion.length > 0) {
+                    duracion = nodoDuracion[0].textContent;
+                }
+                
+                listaCanciones.push({
+                    titulo: titulo,
+                    artista: artista,
+                    duracion: duracion
+                });
+            }
+            
+            // Ordenar por duracion (ejemplo) y tomar las primeras 5
+            let top5 = listaCanciones.slice(0, 5);
+            
+            let codigoHtml = '<table class="tabla-canciones">';
+            codigoHtml = codigoHtml + '<thead>';
+            codigoHtml = codigoHtml + '<tr>';
+            codigoHtml = codigoHtml + '<th>#</th>';
+            codigoHtml = codigoHtml + '<th>Titulo</th>';
+            codigoHtml = codigoHtml + '<th>Artista</th>';
+            codigoHtml = codigoHtml + '<th style="text-align:right">Duracion</th>';
+            codigoHtml = codigoHtml + '</tr>';
+            codigoHtml = codigoHtml + '</thead>';
+            codigoHtml = codigoHtml + '<tbody>';
+            
+            for (let i = 0; i < top5.length; i++) {
+                let cancion = top5[i];
+                let duracionFormateada = "";
+                
+                if (cancion.duracion != "") {
+                    let minutos = Math.floor(cancion.duracion / 60);
+                    let segundos = cancion.duracion % 60;
+                    
+                    if (segundos < 10) {
+                        duracionFormateada = minutos + ":0" + segundos;
+                    } else {
+                        duracionFormateada = minutos + ":" + segundos;
+                    }
+                } else {
+                    duracionFormateada = "0:00";
+                }
+                
+                codigoHtml = codigoHtml + '<tr>';
+                codigoHtml = codigoHtml + '<td class="numero-cancion">' + (i + 1) + '</td>';
+                codigoHtml = codigoHtml + '<td class="titulo-cancion">' + cancion.titulo + '</td>';
+                codigoHtml = codigoHtml + '<td class="artista-cancion">' + cancion.artista + '</td>';
+                codigoHtml = codigoHtml + '<td class="reproducciones-cancion">' + duracionFormateada + '</td>';
+                codigoHtml = codigoHtml + '</tr>';
+            }
+            
+            codigoHtml = codigoHtml + '</tbody>';
+            codigoHtml = codigoHtml + '</table>';
+            
+            document.getElementById("contenedor-top-canciones").innerHTML = codigoHtml;
+        }
+
+        mostrarUsuario();
+        cargarEstadisticas();
+    </script>
+</body>
+</html>
