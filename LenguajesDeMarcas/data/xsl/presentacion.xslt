@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:output method="html" encoding="UTF-8" indent="yes" />
+
+    <xsl:template match="/plataforma_musica">
+        <html lang="es">
+            <head>
+                <meta charset="UTF-8" />
+                <title>Datos Music Corp</title>
+                <link rel="stylesheet" href="../../css/style.css" />
+                <script src="../../js/filtros.js" defer="defer"></script>
+            </head>
+            <body>
+                <div class="contenedor-principal">
+
+                    <!-- HEADER -->
+                    <header class="cabecera">
+                        <div class="area-logo">
+                            <img class="logo-header"
+                                src="../../Multi/images/spotify-icon.png"
+                                width="48"
+                                height="48"
+                                alt="Spotify Icon" />
+
+                            <h1>Universo Musical</h1>
+                        </div>
+                    </header>
+
+                    <!-- NAV -->
+                    <nav class="navegacion">
+                        <a class="enlace-nav activo" href="../xml/datos.xml">Catálogo</a>
+                    </nav>
+
+                    <!-- CONTENIDO -->
+                    <main class="contenido-principal">
+
+                        <div class="filtros">
+                            <select id="filtroGenero">
+                                <option value="todos">Todos los géneros</option>
+                                <option value="Pop">Pop</option>
+                                <option value="Rock">Rock</option>
+                                <option value="Trap">Trap</option>
+                                <option value="Urbano">Urbano</option>
+                                <option value="Reggaeton">Reggaeton</option>
+                            </select>
+                        </div>
+
+                        <div class="mensaje-bienvenida">
+                            <p>
+                                Bienvenido al catálogo de Universo Musical
+                            </p>
+                        </div>
+
+                        <section id="artistas" class="seccion-spotify">
+                            <div class="cabecera-seccion">
+                                <h2 class="titulo-seccion">Artistas populares</h2>
+                            </div>
+
+                            <div class="fila-horizontal">
+                                <xsl:for-each select="artistas/artista">
+                                    <article class="card-spotify artista">
+                                        <xsl:attribute name="data-genero">
+                                            <xsl:value-of select="genero" />
+                                        </xsl:attribute>
+                                        <a>
+                                            <xsl:attribute name="href">
+                                                <xsl:value-of
+                                                    select="concat('../../pages/artista.html?id=', @id)" />
+                                            </xsl:attribute>
+
+                                            <img>
+                                                <xsl:attribute name="src">
+                                                    <xsl:value-of
+                                                        select="concat('../../Multi/images/artistas/', substring-after(imagen, 'img/'))" />
+                                                </xsl:attribute>
+                                                <xsl:attribute name="alt">
+                                                    <xsl:value-of select="nombre" />
+                                                </xsl:attribute>
+                                            </img>
+
+                                            <h3>
+                                                <xsl:value-of select="nombre" />
+                                            </h3>
+                                            <p>Artista</p>
+                                        </a>
+                                    </article>
+                                </xsl:for-each>
+                            </div>
+                        </section>
+
+                        <section id="albumes" class="seccion-spotify">
+                            <h2 class="titulo-seccion">Álbumes</h2>
+
+                            <div class="fila-horizontal">
+                                <xsl:for-each select="artistas/artista">
+                                    <article class="card-spotify">
+                                        <a>
+                                            <xsl:attribute name="href">
+                                                <xsl:value-of
+                                                    select="concat('../../pages/album.html?id=', albumes/album[1]/@id)" />
+                                            </xsl:attribute>
+
+                                            <img>
+                                                <xsl:attribute name="src">
+                                                    <xsl:value-of
+                                                        select="concat('../../Multi/images/albumes/', substring-after(albumes/album[1]/imagen_portada, 'img/'))" />
+                                                </xsl:attribute>
+                                                <xsl:attribute name="alt">
+                                                    <xsl:value-of select="albumes/album[1]/titulo" />
+                                                </xsl:attribute>
+                                            </img>
+
+                                            <h3>
+                                                <xsl:value-of select="albumes/album[1]/titulo" />
+                                            </h3>
+                                            <p>
+                                                <xsl:value-of select="nombre" />
+                                            </p>
+                                            <p><xsl:value-of
+                                                    select="albumes/album[1]/anio_publicacion" /> ·
+        Álbum</p>
+                                        </a>
+                                    </article>
+                                </xsl:for-each>
+                            </div>
+                        </section>
+
+                        <section id="podcasters" class="seccion-spotify">
+                            <h2 class="titulo-seccion">Podcasts populares</h2>
+
+                            <div class="fila-horizontal">
+                                <xsl:for-each select="podcasters/podcaster">
+                                    <article class="card-spotify artista">
+                                        <a>
+                                            <xsl:attribute name="href">
+                                                <xsl:value-of
+                                                    select="concat('../../pages/podcasts.html?id=', @id)" />
+                                            </xsl:attribute>
+
+                                            <img>
+                                                <xsl:attribute name="src">
+                                                    <xsl:value-of
+                                                        select="concat('../../Multi/images/podcasters/', substring-after(imagen, 'img/'))" />
+                                                </xsl:attribute>
+                                                <xsl:attribute name="alt">
+                                                    <xsl:value-of select="nombre" />
+                                                </xsl:attribute>
+                                            </img>
+
+                                            <h3>
+                                                <xsl:value-of select="nombre" />
+                                            </h3>
+                                            <p>Podcaster</p>
+                                        </a>
+                                    </article>
+                                </xsl:for-each>
+                            </div>
+                        </section>
+                    </main>
+
+                    <!-- FOOTER -->
+                    <footer class="pie-pagina">
+                        <p>© 2026 Music Corp - Intranet Corporativa</p>
+                    </footer>
+
+                </div>
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>

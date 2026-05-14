@@ -1,26 +1,21 @@
-var formulario = document.getElementById("login-form");
+function iniciarSesion() {
+  let nombreUsuario = document.getElementById("campo-usuario").value;
+  let contrasenaUsuario = document.getElementById("campo-contrasena").value;
+  let elementoError = document.getElementById("mensaje-error");
 
-function login() {
-
-  var user = document.getElementById("usuario").value;
-  var pass = document.getElementById("contrasena").value;
-  var error = document.getElementById("error-message");
-
-  if (user === "admin" && pass === "admin123") {
-    sessionStorage.setItem("usuarioActual", user);
-    window.location.href = "panelPrincipal.html";
-  }
-
-  else if (user === "empleado" && pass === "empleado456") {
-    sessionStorage.setItem("usuarioActual", user);
-    window.location.href = "panelPrincipal.html";
-  }
-  else if (user === "cliente" && pass === "cliente789") {
-    sessionStorage.setItem("usuarioActual", user);
-    window.location.href = "panelPrincipal.html";
-  }
-
-  else {
-    error.style.display = "block";
+  if (nombreUsuario == "admin" && contrasenaUsuario == "admin123") {
+    sessionStorage.setItem("usuarioActual", nombreUsuario);
+    window.location.href = "../data/xml/datos.xml";
+  } else if (
+    nombreUsuario == "empleado" &&
+    contrasenaUsuario == "empleado456"
+  ) {
+    sessionStorage.setItem("usuarioActual", nombreUsuario);
+    window.location.href = "../data/xml/datos.xml";
+  } else if (nombreUsuario == "cliente" && contrasenaUsuario == "cliente789") {
+    sessionStorage.setItem("usuarioActual", nombreUsuario);
+    window.location.href = "../data/xml/datos.xml";
+  } else {
+    elementoError.textContent = "Usuario o contraseña incorrectos";
   }
 }
