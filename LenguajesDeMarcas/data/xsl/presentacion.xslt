@@ -36,17 +36,6 @@
                     <!-- CONTENIDO -->
                     <main class="contenido-principal">
 
-                        <div class="filtros">
-                            <select id="filtroGenero">
-                                <option value="todos">Todos los géneros</option>
-                                <option value="Pop">Pop</option>
-                                <option value="Rock">Rock</option>
-                                <option value="Trap">Trap</option>
-                                <option value="Urbano">Urbano</option>
-                                <option value="Reggaeton">Reggaeton</option>
-                            </select>
-                        </div>
-
                         <div class="mensaje-bienvenida">
                             <p>
                                 Bienvenido al catálogo de Universo Musical
@@ -54,6 +43,18 @@
                         </div>
 
                         <section id="artistas" class="seccion-spotify">
+                                <div class="filtros">
+                                    <select id="filtroGeneroArtista">
+                                        <option value="todos">Todos los géneros</option>
+                                        <option value="Pop">Pop</option>
+                                        <option value="Rock">Rock</option>
+                                        <option value="Trap">Trap</option>
+                                        <option value="Urbano">Urbano</option>
+                                        <option value="Reggaeton">Reggaeton</option>
+                                        <option value="Electrónica">Electrónica</option>
+                                        <option value="Alternative">Alternative</option>
+                                    </select>
+                                </div>
                             <div class="cabecera-seccion">
                                 <h2 class="titulo-seccion">Artistas populares</h2>
                             </div>
