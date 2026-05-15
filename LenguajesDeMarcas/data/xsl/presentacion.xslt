@@ -43,9 +43,15 @@
                         </div>
 
                         <section id="artistas" class="seccion-spotify">
-                                <div class="filtros">
+                            <div class="filtros-globales">
+
+                                <div class="grupo-filtro">
+                                    <label for="filtroGeneroArtista" class="titulo-filtro">
+                                        Filtrar artistas
+                                    </label>
+
                                     <select id="filtroGeneroArtista">
-                                        <option value="todos">Todos los géneros</option>
+                                        <option value="todos">Todos</option>
                                         <option value="Pop">Pop</option>
                                         <option value="Rock">Rock</option>
                                         <option value="Trap">Trap</option>
@@ -55,6 +61,39 @@
                                         <option value="Alternative">Alternative</option>
                                     </select>
                                 </div>
+
+                                <div class="grupo-filtro">
+                                    <label for="filtroAlbum" class="titulo-filtro">
+                                        Filtrar álbumes
+                                    </label>
+
+                                    <select id="filtroAlbum">
+                                        <option value="todos">Todos</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                    </select>
+                                </div>
+
+                                <div class="grupo-filtro">
+                                    <label for="filtroPodcast" class="titulo-filtro">
+                                        Filtrar podcasts
+                                    </label>
+
+                                    <select id="filtroPodcast">
+                                        <option value="todos">Todos</option>
+                                        <option value="Tecnología">Tecnología</option>
+                                        <option value="Comedia">Comedia</option>
+                                        <option value="Historia">Historia</option>
+                                        <option value="Cine">Cine</option>
+                                        <option value="Deportes">Deportes</option>
+                                    </select>
+                                </div>
+
+                            </div>
                             <div class="cabecera-seccion">
                                 <h2 class="titulo-seccion">Artistas populares</h2>
                             </div>
@@ -96,7 +135,13 @@
 
                             <div class="fila-horizontal">
                                 <xsl:for-each select="artistas/artista">
+
                                     <article class="card-spotify">
+
+                                        <xsl:attribute name="data-anio">
+                                            <xsl:value-of select="albumes/album[1]/anio_publicacion" />
+                                        </xsl:attribute>
+
                                         <a>
                                             <xsl:attribute name="href">
                                                 <xsl:value-of
@@ -108,6 +153,7 @@
                                                     <xsl:value-of
                                                         select="concat('../../Multi/images/albumes/', substring-after(albumes/album[1]/imagen_portada, 'img/'))" />
                                                 </xsl:attribute>
+
                                                 <xsl:attribute name="alt">
                                                     <xsl:value-of select="albumes/album[1]/titulo" />
                                                 </xsl:attribute>
@@ -116,14 +162,17 @@
                                             <h3>
                                                 <xsl:value-of select="albumes/album[1]/titulo" />
                                             </h3>
+
                                             <p>
                                                 <xsl:value-of select="nombre" />
                                             </p>
-                                            <p><xsl:value-of
-                                                    select="albumes/album[1]/anio_publicacion" /> ·
-        Álbum</p>
+
+                                            <p> <xsl:value-of select="albumes/album[1]/anio_publicacion" /> · Álbum </p>
+
                                         </a>
+
                                     </article>
+
                                 </xsl:for-each>
                             </div>
                         </section>
@@ -133,7 +182,13 @@
 
                             <div class="fila-horizontal">
                                 <xsl:for-each select="podcasters/podcaster">
+
                                     <article class="card-spotify artista">
+
+                                        <xsl:attribute name="data-genero">
+                                            <xsl:value-of select="genero" />
+                                        </xsl:attribute>
+
                                         <a>
                                             <xsl:attribute name="href">
                                                 <xsl:value-of
@@ -145,6 +200,7 @@
                                                     <xsl:value-of
                                                         select="concat('../../Multi/images/podcasters/', substring-after(imagen, 'img/'))" />
                                                 </xsl:attribute>
+
                                                 <xsl:attribute name="alt">
                                                     <xsl:value-of select="nombre" />
                                                 </xsl:attribute>
@@ -153,9 +209,15 @@
                                             <h3>
                                                 <xsl:value-of select="nombre" />
                                             </h3>
-                                            <p>Podcaster</p>
+
+                                            <p>
+                                                <xsl:value-of select="genero" />
+                                            </p>
+
                                         </a>
+
                                     </article>
+
                                 </xsl:for-each>
                             </div>
                         </section>

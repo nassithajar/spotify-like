@@ -479,15 +479,29 @@ body {
   }
 }
 
-.filtros {
-  margin-bottom: 25px;
+.filtros-globales {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
 }
 
-.filtros select {
+.grupo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titulo-filtro {
+  color: #b3b3b3;
+  font-size: 0.85rem;
+}
+
+.grupo-filtro select {
   background: #181818;
-  color: white;
+  color: #fff;
   border: 1px solid #333;
-  padding: 10px 16px;
   border-radius: 8px;
-  font-family: "DM Sans", sans-serif;
+  padding: 10px 14px;
+  min-width: 180px;
 }
