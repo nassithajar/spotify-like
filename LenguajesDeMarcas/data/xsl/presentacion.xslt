@@ -26,6 +26,7 @@
 
                             <h1>Universo Musical</h1>
                         </div>
+                         <a class="boton-salir" href="../../pages/login.html">Salir</a>
                     </header>
 
                     <!-- NAV -->
@@ -94,7 +95,7 @@
                         </section>
 
                         <section id="albumes" class="seccion-spotify">
-                            <h2 class="titulo-seccion">Álbumes</h2>
+                            <h2 class="titulo-seccion">Álbumes y sencillos populares</h2>
 
                             <div class="fila-horizontal">
                                 <xsl:for-each select="artistas/artista">
@@ -188,7 +189,7 @@
 
                     <!-- FOOTER -->
                     <footer class="pie-pagina">
-                        <p>© 2026 Music Corp - Intranet Corporativa</p>
+                        <p>© 2026 Universo Musical - Intranet Corporativa</p>
                     </footer>
 
                 </div>

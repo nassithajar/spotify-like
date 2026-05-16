@@ -2,6 +2,9 @@ const params = new URLSearchParams(window.location.search);
 const idPodcaster = params.get("id");
 const contenedor = document.getElementById("contenedor-podcasts");
 
+let audioPodcastActual = new Audio();
+let podcastActual = null;
+
 fetch("../data/xml/datos.xml")
   .then((r) => r.text())
   .then((textoXML) => {
@@ -48,13 +51,16 @@ function mostrarPodcaster(podcaster) {
     const titulo = texto(podcast, "titulo");
     const img = texto(podcast, "imagen").replace("img/", "../Multi/images/podcasters/");
     const duracion = texto(podcast, "duracion");
+    const colaboradores = texto(podcast, "colaboradores");
+    const audio = texto(podcast, "audio");
 
     htmlPodcasts += `
-      <article class="card-spotify">
+      <article class="card-spotify podcast-card" data-audio="../Multi/${audio}">
+        <button class="boton-play-podcast" type="button">▶</button>
         <img src="${img}" alt="${titulo}">
         <h3>${titulo}</h3>
         <p>${convertirDuracion(duracion)}</p>
-        <p>${texto(podcast, "colaboradores")}</p>
+        <p>${colaboradores}</p>
       </article>
     `;
   }
@@ -79,3 +85,42 @@ function mostrarPodcaster(podcaster) {
     </section>
   `;
 }
+
+document.addEventListener("click", function (e) {
+  if (!e.target.classList.contains("boton-play-podcast")) return;
+
+  const boton = e.target;
+  const card = boton.closest(".podcast-card");
+  const rutaAudio = card.dataset.audio;
+
+  if (!rutaAudio || rutaAudio === "../Multi/") {
+    alert("No hay audio disponible para este podcast");
+    return;
+  }
+
+  if (podcastActual === card && !audioPodcastActual.paused) {
+    audioPodcastActual.pause();
+    boton.textContent = "▶";
+    card.classList.remove("podcast-activo");
+    return;
+  }
+
+  if (podcastActual) {
+    podcastActual.classList.remove("podcast-activo");
+    const botonAnterior = podcastActual.querySelector(".boton-play-podcast");
+    if (botonAnterior) botonAnterior.textContent = "▶";
+  }
+
+  audioPodcastActual.pause();
+  audioPodcastActual = new Audio(rutaAudio);
+  audioPodcastActual.play();
+
+  boton.textContent = "⏸";
+  card.classList.add("podcast-activo");
+  podcastActual = card;
+
+  audioPodcastActual.addEventListener("ended", function () {
+    boton.textContent = "▶";
+    card.classList.remove("podcast-activo");
+  });
+});

@@ -155,12 +155,15 @@
                             <titulo>Levitating</titulo>
                             <duracion>203</duracion>
                             <imagen>img/levitating.jpg</imagen>
+                            <!-- Dua Lipa -->
+                            <audio>audios/canciones/dualipa/Dua Lipa - Levitating (Lyrics) - MusiCat.mp3</audio>
                             <reproducciones>18700000</reproducciones>
                         </cancion>
                         <cancion id="131">
                             <titulo>Physical</titulo>
                             <duracion>193</duracion>
                             <imagen>img/physical.jpg</imagen>
+                            <audio>audios/canciones/dualipa/Dua Lipa - Physical (Lyrics) - TrendingTracks.mp3</audio>
                             <reproducciones>12300000</reproducciones>
                         </cancion>
                     </canciones>
@@ -176,6 +179,7 @@
                             <titulo>Training Season</titulo>
                             <duracion>209</duracion>
                             <imagen>img/training.jpg</imagen>
+                            <audio>audios/canciones/dualipa/Dua Lipa - Training Season - LatinHype.mp3</audio>
                             <reproducciones>6000000</reproducciones>
                         </cancion>
                     </canciones>
@@ -202,6 +206,7 @@
                             <titulo>Happier Than Ever</titulo>
                             <duracion>298</duracion>
                             <imagen>img/happier-song.jpg</imagen>
+                            <audio>audios/canciones/billie/Billie Eilish - Happier Than Ever - Pizza Music.mp3</audio>
                             <reproducciones>5000000</reproducciones>
                         </cancion>
                     </canciones>
@@ -217,6 +222,8 @@
                             <titulo>Lunch</titulo>
                             <duracion>180</duracion>
                             <imagen>img/lunch.jpg</imagen>
+                            <!-- Billie - Lunch -->
+                            <audio>audios/canciones/billie/Billie Eilish - LUNCH (Official Music Video) - BillieEilishVEVO.mp3</audio>
                             <reproducciones>9500000</reproducciones>
                         </cancion>
                     </canciones>
@@ -232,6 +239,8 @@
                             <titulo>TV</titulo>
                             <duracion>221</duracion>
                             <imagen>img/tv.jpg</imagen>
+                            <!-- Billie - TV -->
+                            <audio>audios/canciones/billie/Billie Eilish - TV (Lyrics) - Dan Music.mp3</audio>
                             <reproducciones>2500000</reproducciones>
                         </cancion>
                     </canciones>
@@ -288,6 +297,7 @@
                             <titulo>Oreka</titulo>
                             <duracion>210</duracion>
                             <imagen>img/berri_oreka.jpg</imagen>
+                            <audio>audios/canciones/berri/Oreka (Berri txarrak) - Gabi de la Maza.mp3</audio>
                             <reproducciones>450000</reproducciones>
                         </cancion>
                     </canciones>
@@ -370,6 +380,8 @@
                             <titulo>Malbec</titulo>
                             <duracion>190</duracion>
                             <imagen>img/malbec.jpg</imagen>
+                            <!-- Duki / Malbec -->
+                            <audio>audios/canciones/Biz/DUKI - Malbec (prod. Bizarrap, Yesan, Asan) - Duki.mp3</audio>
                             <reproducciones>7200000</reproducciones>
                         </cancion>
                     </canciones>
@@ -533,6 +545,7 @@
                     <titulo>English Tech Talk</titulo>
                     <duracion>1800</duracion>
                     <imagen>img/tech/englishTech.jpg</imagen>
+                      <audio>audios/podcasts/frensh.mp3</audio>
                     <colaboradores>Invitado: Sam Altman</colaboradores>
                     <reproducciones>890000</reproducciones>
                 </podcast>
@@ -541,6 +554,7 @@
                     <titulo>French Tech Podcast</titulo>
                     <duracion>2100</duracion>
                     <imagen>img/tech/frenshTech.jpg</imagen>
+                    <audio>audios/podcasts/frensh.mp3</audio>
                     <colaboradores>Invitado: Hacker Ético</colaboradores>
                     <reproducciones>650000</reproducciones>
                 </podcast>
@@ -560,6 +574,7 @@
                     <titulo>Monólogo Comedy</titulo>
                     <duracion>1500</duracion>
                     <imagen>img/comedia/monologo.jpg</imagen>
+                    <audio>audios/podcasts/comedia.mp3</audio>
                     <colaboradores>Invitado: Cómico</colaboradores>
                     <reproducciones>1250000</reproducciones>
                 </podcast>
@@ -568,6 +583,7 @@
                     <titulo>Nadie Sabe Nada</titulo>
                     <duracion>1800</duracion>
                     <imagen>img/comedia/nadieSabeNada.jpg</imagen>
+                    <audio>audios/podcasts/comedia1.mp3</audio>
                     <colaboradores>Invitado: Humorista</colaboradores>
                     <reproducciones>1180000</reproducciones>
                 </podcast>
@@ -586,6 +602,7 @@
                     <titulo>Curiosidad Historia</titulo>
                     <duracion>2400</duracion>
                     <imagen>img/historia/curiosidadHistoria.png</imagen>
+                    <audio>audios/podcasts/NADIE SABE NADA 13x24 ｜ Onomatopeyafunk - Nadie Sabe Nada.mp3</audio>
                     <colaboradores>Colaborador: Historiador</colaboradores>
                     <reproducciones>820000</reproducciones>
                 </podcast>
@@ -612,6 +629,7 @@
                     <titulo>Cinema Movie</titulo>
                     <duracion>2700</duracion>
                     <imagen>img/cinema/cinemaMovie.jpg</imagen>
+                    <audio>audios/podcasts/65 Curiosidades del MUNDO que debes conocer 🌎 - YetiViral.mp3</audio>
                     <colaboradores>Invitado: Director</colaboradores>
                     <reproducciones>950000</reproducciones>
                 </podcast>
@@ -620,6 +638,7 @@
                     <titulo>Cinema Talk</titulo>
                     <duracion>3000</duracion>
                     <imagen>img/cinema/cinemaTalk.png</imagen>
+                    <audio>audios/podcasts/65 Curiosidades del MUNDO que debes conocer 🌎 - YetiViral.mp3</audio>
                     <colaboradores>Invitado: Actor</colaboradores>
                     <reproducciones>1420000</reproducciones>
                 </podcast>

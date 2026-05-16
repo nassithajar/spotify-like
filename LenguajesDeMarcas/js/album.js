@@ -114,8 +114,6 @@ function mostrarAlbum(album, artista) {
           ${htmlCanciones}
         </tbody>
       </table>
-
-      <p class="fecha-album">${anio} · Universo Musical</p>
     </section>
   `;
 }

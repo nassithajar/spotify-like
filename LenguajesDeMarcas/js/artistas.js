@@ -65,12 +65,6 @@ function mostrarArtista(artista) {
         </div>
       </div>
 
-      <div class="controles-album">
-        <button class="boton-play-grande">▶</button>
-        <button class="boton-icono">＋</button>
-        <button class="boton-icono">...</button>
-      </div>
-
       <section style="padding: 0 32px 32px;">
         <div class="filtro-spotify">
           <span>Filtrar álbumes</span>

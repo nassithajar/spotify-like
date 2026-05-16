@@ -65,6 +65,7 @@
             <xs:element name="titulo" type="xs:string"/>
             <xs:element name="duracion" type="xs:positiveInteger"/>
             <xs:element name="imagen" type="xs:string"/>
+             <xs:element name="audio" type="xs:string" minOccurs="0"/>
             <xs:element name="colaboradores" type="xs:string"/>
             <xs:element name="reproducciones" type="xs:positiveInteger"/>
         </xs:sequence>
