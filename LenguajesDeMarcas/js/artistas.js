@@ -46,7 +46,7 @@ function mostrarArtista(artista) {
     const canciones = album.getElementsByTagName("cancion").length;
 
     htmlAlbumes += `
-      <a class="card-spotify" href="album.html?id=${idAlbum}">
+      <a class="card-spotify" data-anio="${anio}" href="album.html?id=${idAlbum}">
         <img src="${portada}" alt="${titulo}">
         <h3>${titulo}</h3>
         <p>${anio} · ${canciones} canciones</p>
@@ -72,6 +72,27 @@ function mostrarArtista(artista) {
       </div>
 
       <section style="padding: 0 32px 32px;">
+        <div class="filtro-spotify">
+          <span>Filtrar álbumes</span>
+
+          <select id="filtroAnioAlbum">
+            <option value="todos">Todos los años</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2017">2017</option>
+            <option value="2014">2014</option>
+            <option value="2009">2009</option>
+            <option value="2005">2005</option>
+            <option value="2002">2002</option>
+            <option value="2000">2000</option>
+          </select>
+        </div>
+
         <h2 class="subtitulo-seccion">Álbumes</h2>
         <div class="fila-horizontal">
           ${htmlAlbumes}
@@ -80,3 +101,19 @@ function mostrarArtista(artista) {
     </section>
   `;
 }
+
+document.addEventListener("change", function (e) {
+  if (e.target.id === "filtroAnioAlbum") {
+    const anioSeleccionado = e.target.value;
+    const albumes = document.querySelectorAll(".card-spotify[data-anio]");
+
+    albumes.forEach((album) => {
+      const anio = album.dataset.anio;
+
+      album.style.display =
+        anioSeleccionado === "todos" || anio === anioSeleccionado
+          ? "block"
+          : "none";
+    });
+  }
+});

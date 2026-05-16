@@ -2,6 +2,9 @@ const params = new URLSearchParams(window.location.search);
 const idAlbum = params.get("id");
 const contenedor = document.getElementById("contenedor-album");
 
+let audioActual = new Audio();
+let filaActual = null;
+
 fetch("../data/xml/datos.xml")
   .then((respuesta) => respuesta.text())
   .then((textoXML) => {
@@ -15,7 +18,8 @@ fetch("../data/xml/datos.xml")
     for (let album of albumes) {
       if (album.getAttribute("id") === idAlbum) {
         albumSeleccionado = album;
-        artistaAlbum = album.parentNode.parentNode.getElementsByTagName("nombre")[0].textContent;
+        artistaAlbum =
+          album.parentNode.parentNode.getElementsByTagName("nombre")[0].textContent;
       }
     }
 
@@ -41,7 +45,10 @@ function convertirDuracion(segundos) {
 function mostrarAlbum(album, artista) {
   const titulo = texto(album, "titulo");
   const anio = texto(album, "anio_publicacion");
-  const portada = texto(album, "imagen_portada").replace("img/", "../Multi/images/albumes/");
+  const portada = texto(album, "imagen_portada").replace(
+    "img/",
+    "../Multi/images/albumes/"
+  );
   const canciones = album.getElementsByTagName("cancion");
 
   let htmlCanciones = "";
@@ -49,14 +56,19 @@ function mostrarAlbum(album, artista) {
 
   for (let i = 0; i < canciones.length; i++) {
     const cancion = canciones[i];
+    const tituloCancion = texto(cancion, "titulo");
     const duracion = texto(cancion, "duracion");
+    const audio = texto(cancion, "audio");
+
     totalSegundos += parseInt(duracion);
 
     htmlCanciones += `
-      <tr>
-        <td class="numero-track">${i + 1}</td>
+      <tr class="fila-cancion" data-duracion="${duracion}" data-audio="../Multi/${audio}">
+        <td class="numero-track">
+          <button class="boton-play-cancion" type="button">▶</button>
+        </td>
         <td class="nombre-track">
-          <strong>${texto(cancion, "titulo")}</strong>
+          <strong>${tituloCancion}</strong>
           <span>${artista}</span>
         </td>
         <td class="duracion-track">${convertirDuracion(duracion)}</td>
@@ -80,10 +92,14 @@ function mostrarAlbum(album, artista) {
         </div>
       </div>
 
-      <div class="controles-album">
-        <button class="boton-play-grande">▶</button>
-        <button class="boton-icono">＋</button>
-        <button class="boton-icono">...</button>
+      <div class="filtro-spotify" style="margin-left:32px;">
+        <span>Filtrar canciones</span>
+
+        <select id="filtroDuracionCancion">
+          <option value="todas">Todas</option>
+          <option value="cortas">Menos de 3 minutos</option>
+          <option value="largas">3 minutos o más</option>
+        </select>
       </div>
 
       <table class="tabla-spotify">
@@ -99,7 +115,67 @@ function mostrarAlbum(album, artista) {
         </tbody>
       </table>
 
-      <p class="fecha-album">${anio} · Music Corp</p>
+      <p class="fecha-album">${anio} · Universo Musical</p>
     </section>
   `;
 }
+
+document.addEventListener("change", function (e) {
+  if (e.target.id === "filtroDuracionCancion") {
+    const valor = e.target.value;
+    const canciones = document.querySelectorAll("tr[data-duracion]");
+
+    canciones.forEach((cancion) => {
+      const duracion = parseInt(cancion.dataset.duracion);
+
+      if (
+        valor === "todas" ||
+        (valor === "cortas" && duracion < 180) ||
+        (valor === "largas" && duracion >= 180)
+      ) {
+        cancion.style.display = "table-row";
+      } else {
+        cancion.style.display = "none";
+      }
+    });
+  }
+});
+
+document.addEventListener("click", function (e) {
+  if (!e.target.classList.contains("boton-play-cancion")) return;
+
+  const boton = e.target;
+  const fila = boton.closest(".fila-cancion");
+  const rutaAudio = fila.dataset.audio;
+
+  if (!rutaAudio || rutaAudio === "../Multi/") {
+    alert("No hay audio disponible para esta canción");
+    return;
+  }
+
+  if (filaActual === fila && !audioActual.paused) {
+    audioActual.pause();
+    boton.textContent = "▶";
+    fila.classList.remove("cancion-activa");
+    return;
+  }
+
+  if (filaActual) {
+    filaActual.classList.remove("cancion-activa");
+    const botonAnterior = filaActual.querySelector(".boton-play-cancion");
+    if (botonAnterior) botonAnterior.textContent = "▶";
+  }
+
+  audioActual.pause();
+  audioActual = new Audio(rutaAudio);
+  audioActual.play();
+
+  boton.textContent = "⏸";
+  fila.classList.add("cancion-activa");
+  filaActual = fila;
+
+  audioActual.addEventListener("ended", function () {
+    boton.textContent = "▶";
+    fila.classList.remove("cancion-activa");
+  });
+});

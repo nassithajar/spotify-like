@@ -25,12 +25,14 @@
                             <titulo>Teléfono</titulo>
                             <duracion>180</duracion>
                             <imagen>img/telefono.jpg</imagen>
+                             <audio>audios/canciones/aitana/telefono.mp3</audio>
                             <reproducciones>3450000</reproducciones>
                         </cancion>
                         <cancion id="25">
                             <titulo>Vas a Quedarte</titulo>
                             <duracion>210</duracion>
                             <imagen>img/vas.jpg</imagen>
+                            <audio>audios/canciones/aitana/vas a quedarte.mp3</audio>
                             <reproducciones>2890000</reproducciones>
                         </cancion>
                     </canciones>
@@ -46,6 +48,7 @@
                             <titulo>CUARTO AZUL</titulo>
                             <duracion>190</duracion>
                             <imagen>img/cancion-aitana-1.jpg</imagen>
+                            <audio>audios/canciones/aitana/cuatro azul.mp3</audio>
                             <reproducciones>1200000</reproducciones>
                         </cancion>
                     </canciones>
@@ -61,6 +64,7 @@
                             <titulo>La Última</titulo>
                             <duracion>210</duracion>
                             <imagen>img/cancion-aitana-2.jpg</imagen>
+                            <audio>audios/canciones/aitana/la ultima.mp3</audio>
                             <reproducciones>980000</reproducciones>
                         </cancion>
                     </canciones>
@@ -76,6 +80,7 @@
                             <titulo>11 Razones</titulo>
                             <duracion>185</duracion>
                             <imagen>img/cancion-aitana-3.jpg</imagen>
+                               <audio>audios/canciones/aitana/11 razones.mp3</audio>
                             <reproducciones>1500000</reproducciones>
                         </cancion>
                     </canciones>
@@ -91,6 +96,7 @@
                             <titulo>Me Quedo</titulo>
                             <duracion>200</duracion>
                             <imagen>img/cancion-aitana-4.jpg</imagen>
+                            <audio>audios/canciones/aitana/me quedo.mp3</audio>
                             <reproducciones>1750000</reproducciones>
                         </cancion>
                     </canciones>

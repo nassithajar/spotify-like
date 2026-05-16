@@ -2,15 +2,16 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
     <!-- ================= DEFINICIÓN DE CANCIÓN ================= -->
-    <xs:complexType name="cancionType">
-        <xs:sequence>
-            <xs:element name="titulo" type="xs:string"/>
-            <xs:element name="duracion" type="xs:positiveInteger"/>
-            <xs:element name="imagen" type="xs:string"/>
-            <xs:element name="reproducciones" type="xs:positiveInteger"/>
-        </xs:sequence>
-        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
-    </xs:complexType>
+   <xs:complexType name="cancionType">
+    <xs:sequence>
+        <xs:element name="titulo" type="xs:string"/>
+        <xs:element name="duracion" type="xs:positiveInteger"/>
+        <xs:element name="imagen" type="xs:string"/>
+        <xs:element name="audio" type="xs:string" minOccurs="0"/>
+        <xs:element name="reproducciones" type="xs:positiveInteger"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+</xs:complexType>
 
     <!-- ================= DEFINICIÓN DE ÁLBUM ================= -->
     <xs:complexType name="albumType">

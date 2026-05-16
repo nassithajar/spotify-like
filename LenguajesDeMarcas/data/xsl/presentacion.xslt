@@ -43,57 +43,20 @@
                         </div>
 
                         <section id="artistas" class="seccion-spotify">
-                            <div class="filtros-globales">
+                         <div class="filtro-spotify">
+                            <span>Filtrar artistas</span>
 
-                                <div class="grupo-filtro">
-                                    <label for="filtroGeneroArtista" class="titulo-filtro">
-                                        Filtrar artistas
-                                    </label>
-
-                                    <select id="filtroGeneroArtista">
-                                        <option value="todos">Todos</option>
-                                        <option value="Pop">Pop</option>
-                                        <option value="Rock">Rock</option>
-                                        <option value="Trap">Trap</option>
-                                        <option value="Urbano">Urbano</option>
-                                        <option value="Reggaeton">Reggaeton</option>
-                                        <option value="Electrónica">Electrónica</option>
-                                        <option value="Alternative">Alternative</option>
-                                    </select>
-                                </div>
-
-                                <div class="grupo-filtro">
-                                    <label for="filtroAlbum" class="titulo-filtro">
-                                        Filtrar álbumes
-                                    </label>
-
-                                    <select id="filtroAlbum">
-                                        <option value="todos">Todos</option>
-                                        <option value="2025">2025</option>
-                                        <option value="2024">2024</option>
-                                        <option value="2023">2023</option>
-                                        <option value="2022">2022</option>
-                                        <option value="2021">2021</option>
-                                        <option value="2020">2020</option>
-                                    </select>
-                                </div>
-
-                                <div class="grupo-filtro">
-                                    <label for="filtroPodcast" class="titulo-filtro">
-                                        Filtrar podcasts
-                                    </label>
-
-                                    <select id="filtroPodcast">
-                                        <option value="todos">Todos</option>
-                                        <option value="Tecnología">Tecnología</option>
-                                        <option value="Comedia">Comedia</option>
-                                        <option value="Historia">Historia</option>
-                                        <option value="Cine">Cine</option>
-                                        <option value="Deportes">Deportes</option>
-                                    </select>
-                                </div>
-
-                            </div>
+                            <select id="filtroGeneroArtista">
+                                <option value="todos">Todos los géneros</option>
+                                <option value="Pop">Pop</option>
+                                <option value="Rock">Rock</option>
+                                <option value="Trap">Trap</option>
+                                <option value="Urbano">Urbano</option>
+                                <option value="Reggaeton">Reggaeton</option>
+                                <option value="Electrónica">Electrónica</option>
+                                <option value="Alternative">Alternative</option>
+                            </select>
+                        </div>
                             <div class="cabecera-seccion">
                                 <h2 class="titulo-seccion">Artistas populares</h2>
                             </div>
