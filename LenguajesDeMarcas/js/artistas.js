@@ -1,113 +1,91 @@
-const params = new URLSearchParams(window.location.search);
-const idArtista = params.get("id");
-const contenedor = document.getElementById("contenedor-artista");
+// Cogemos el id del artista desde la URL
+const parametros = new URLSearchParams(window.location.search);
+const idArtista = parametros.get("id");
 
-fetch("../data/xml/datos.xml")
-  .then((respuesta) => respuesta.text())
-  .then((textoXML) => {
-    const parser = new DOMParser();
-    const xml = parser.parseFromString(textoXML, "text/xml");
+// Elementos de la pagina
+const imagenArtista = document.getElementById("imagen-artista");
+const nombreArtista = document.getElementById("nombre-artista");
+const infoArtista = document.getElementById("info-artista");
+const listaAlbumes = document.getElementById("lista-albumes");
 
-    const artistas = xml.getElementsByTagName("artista");
-    let artistaSeleccionado = null;
+// Leemos el archivo XML
+const xmlrequest = new XMLHttpRequest();
+xmlrequest.open("GET", "../data/xml/datos.xml", true);
+xmlrequest.send();
 
-    for (let artista of artistas) {
-      if (artista.getAttribute("id") === idArtista) {
-        artistaSeleccionado = artista;
-      }
+xmlrequest.onload = function () {
+  const xml = xmlrequest.responseXML;
+  buscarArtista(xml);
+};
+
+// Busca el artista dentro del XML
+function buscarArtista(xml) {
+  const artistas = xml.getElementsByTagName("artista");
+
+  let artistaEncontrado = null;
+
+  for (let i = 0; i < artistas.length; i++) {
+    if (artistas[i].getAttribute("id") === idArtista) {
+      artistaEncontrado = artistas[i];
     }
+  }
 
-    if (!artistaSeleccionado) {
-      contenedor.innerHTML = "<h2>Artista no encontrado</h2>";
-      return;
-    }
-
-    mostrarArtista(artistaSeleccionado);
-  });
-
-function texto(elemento, etiqueta) {
-  return elemento.getElementsByTagName(etiqueta)[0]?.textContent || "";
+  if (artistaEncontrado === null) {
+    nombreArtista.textContent = "Artista no encontrado";
+  } else {
+    mostrarArtista(artistaEncontrado);
+  }
 }
 
+// Devuelve el texto de una etiqueta
+function obtenerTexto(elemento, etiqueta) {
+  let resultado = "";
+  const datos = elemento.getElementsByTagName(etiqueta);
+
+  if (datos.length > 0) {
+    resultado = datos[0].textContent;
+  }
+
+  return resultado;
+}
+
+// mostrar los datos del artista
 function mostrarArtista(artista) {
-  const nombre = texto(artista, "nombre");
-  const genero = texto(artista, "genero");
-  const descripcion = texto(artista, "descripcion");
-  const imagen = texto(artista, "imagen").replace("img/", "../Multi/images/artistas/");
+  const nombre = obtenerTexto(artista, "nombre");
+  const genero = obtenerTexto(artista, "genero");
+  const descripcion = obtenerTexto(artista, "descripcion");
+  const imagen = obtenerTexto(artista, "imagen").replace("img/", "../Multi/images/artistas/");
   const albumes = artista.getElementsByTagName("album");
 
-  let htmlAlbumes = "";
+  imagenArtista.src = imagen;
+  imagenArtista.alt = nombre;
+  nombreArtista.textContent = nombre;
+  infoArtista.textContent = genero + " · " + descripcion;
 
-  for (let album of albumes) {
+  mostrarAlbumes(albumes);
+}
+
+// Mmostrar los albumes del artista
+function mostrarAlbumes(albumes) {
+  let tarjetasAlbumes = "";
+
+  for (let i = 0; i < albumes.length; i++) {
+    const album = albumes[i];
+
     const idAlbum = album.getAttribute("id");
-    const titulo = texto(album, "titulo");
-    const anio = texto(album, "anio_publicacion");
-    const portada = texto(album, "imagen_portada").replace("img/", "../Multi/images/albumes/");
-    const canciones = album.getElementsByTagName("cancion").length;
+    const titulo = obtenerTexto(album, "titulo");
+    const anio = obtenerTexto(album, "anio_publicacion");
+    const portada = obtenerTexto(album, "imagen_portada").replace("img/", "../Multi/images/albumes/");
+    const numeroCanciones = album.getElementsByTagName("cancion").length;
 
-    htmlAlbumes += `
-      <a class="card-spotify" data-anio="${anio}" href="album.html?id=${idAlbum}">
+    tarjetasAlbumes = tarjetasAlbumes + `
+      <a class="card-spotify" href="album.html?id=${idAlbum}">
         <img src="${portada}" alt="${titulo}">
         <h3>${titulo}</h3>
-        <p>${anio} · ${canciones} canciones</p>
+        <p>${anio} · ${numeroCanciones} canciones</p>
       </a>
     `;
   }
 
-  contenedor.innerHTML = `
-    <section class="pagina-album">
-      <div class="hero-album">
-        <img src="${imagen}" alt="${nombre}">
-        <div>
-          <p class="tipo-album">Artista</p>
-          <h1 class="titulo-album">${nombre}</h1>
-          <p class="meta-album">${genero} · ${descripcion}</p>
-        </div>
-      </div>
-
-      <section style="padding: 0 32px 32px;">
-        <div class="filtro-spotify">
-          <span>Filtrar álbumes</span>
-
-          <select id="filtroAnioAlbum">
-            <option value="todos">Todos los años</option>
-            <option value="2025">2025</option>
-            <option value="2024">2024</option>
-            <option value="2023">2023</option>
-            <option value="2022">2022</option>
-            <option value="2021">2021</option>
-            <option value="2020">2020</option>
-            <option value="2019">2019</option>
-            <option value="2017">2017</option>
-            <option value="2014">2014</option>
-            <option value="2009">2009</option>
-            <option value="2005">2005</option>
-            <option value="2002">2002</option>
-            <option value="2000">2000</option>
-          </select>
-        </div>
-
-        <h2 class="subtitulo-seccion">Álbumes</h2>
-        <div class="fila-horizontal">
-          ${htmlAlbumes}
-        </div>
-      </section>
-    </section>
-  `;
+  listaAlbumes.innerHTML = tarjetasAlbumes;
 }
-
-document.addEventListener("change", function (e) {
-  if (e.target.id === "filtroAnioAlbum") {
-    const anioSeleccionado = e.target.value;
-    const albumes = document.querySelectorAll(".card-spotify[data-anio]");
-
-    albumes.forEach((album) => {
-      const anio = album.dataset.anio;
-
-      album.style.display =
-        anioSeleccionado === "todos" || anio === anioSeleccionado
-          ? "block"
-          : "none";
-    });
-  }
-});

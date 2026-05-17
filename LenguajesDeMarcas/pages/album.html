@@ -1,30 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Álbum - Music Corp</title>
+  <title>Álbum - Universo Musical</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
   <div class="contenedor-principal">
+
+    <!-- Header -->
     <header class="cabecera">
       <div class="area-logo">
         <img class="logo-header" src="../Multi/images/spotify-icon.png" width="48" height="48" alt="Spotify Icon">
-       <h1>Universo Musical</h1>
+        <h1>Universo Musical</h1>
       </div>
-      <div class="area-usuario">
-        <a class="enlace-nav" href="../data/xml/datos.xml">Catálogo</a>
-      </div>
+
+      <a class="boton-salir" href="login.html">Salir</a>
     </header>
 
-    <main class="contenido-principal" id="contenedor-album">
-      <p>Cargando álbum...</p>
+    <!-- Navegacion -->
+    <nav class="navegacion">
+      <a class="enlace-nav" href="../data/xml/datos.xml">Catálogo</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#artistas">Artistas</a>
+      <a class="enlace-nav activo" href="../data/xml/datos.xml#albumes">Álbumes</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#canciones">Canciones</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#podcasters">Podcasts</a>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+
+      <!-- Página del álbum -->
+      <section class="pagina-album">
+
+        <!-- Información del album -->
+        <div class="hero-album">
+          <img id="imagen-album" src="" alt="Portada del álbum">
+
+          <div>
+            <p class="tipo-album">Álbum</p>
+            <h1 class="titulo-album" id="titulo-album">Cargando álbum...</h1>
+            <p class="meta-album" id="info-album"></p>
+          </div>
+        </div>
+
+        <!-- Tabla de canciones -->
+        <table class="tabla-spotify">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Título</th>
+              <th class="duracion-track">Duración</th>
+            </tr>
+          </thead>
+
+          <tbody id="tabla-canciones">
+          </tbody>
+        </table>
+
+      </section>
     </main>
 
-     <footer class="pie-pagina">
+    <!-- Footer -->
+    <footer class="pie-pagina">
       <p>© 2026 Universo Musical - Intranet Corporativa</p>
     </footer>
+
   </div>
 
   <script src="../js/album.js"></script>

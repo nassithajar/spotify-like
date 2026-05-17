@@ -1,29 +1,65 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Podcasts - Universo Musical</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
   <div class="contenedor-principal">
-   <header class="cabecera">
+
+    <!-- Header -->
+    <header class="cabecera">
       <div class="area-logo">
         <img class="logo-header" src="../Multi/images/spotify-icon.png" width="48" height="48" alt="Spotify Icon">
         <h1>Universo Musical</h1>
       </div>
-      <div class="area-usuario">
-        <a class="enlace-nav" href="../data/xml/datos.xml">Catálogo</a>
-      </div>
+
+      <a class="boton-salir" href="login.html">Salir</a>
     </header>
 
-    <main class="contenido-principal" id="contenedor-podcasts">
-      <p>Cargando podcasts...</p>
+    <!-- Navegacion -->
+    <nav class="navegacion">
+      <a class="enlace-nav" href="../data/xml/datos.xml">Catalogo</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#artistas">Artistas</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#albumes">Albumes</a>
+      <a class="enlace-nav" href="../data/xml/datos.xml#canciones">Canciones</a>
+      <a class="enlace-nav activo" href="../data/xml/datos.xml#podcasters">Podcasts</a>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+
+      <!-- Informacion del podcaster -->
+      <section class="pagina-album">
+        <div class="hero-album">
+          <img id="imagen-podcaster" src="" alt="Imagen del podcaster">
+
+          <div>
+            <p class="tipo-album">Podcasts</p>
+            <h1 class="titulo-album" id="nombre-podcaster">Cargando podcasts...</h1>
+            <p class="meta-album" id="info-podcaster"></p>
+          </div>
+        </div>
+
+        <!-- Lista de podcasts -->
+        <section class="seccion-detalle-podcast">
+          <h2 class="subtitulo-seccion">Podcasts</h2>
+
+          <div class="fila-horizontal" id="lista-podcasts">
+          </div>
+        </section>
+      </section>
+
     </main>
 
-     <footer class="pie-pagina">
+    <!-- Footer -->
+    <footer class="pie-pagina">
       <p>© 2026 Universo Musical - Intranet Corporativa</p>
     </footer>
+
   </div>
 
   <script src="../js/podcasts.js"></script>

@@ -1,63 +1,99 @@
-const params = new URLSearchParams(window.location.search);
-const idPodcaster = params.get("id");
-const contenedor = document.getElementById("contenedor-podcasts");
+// Cogemos el id del podcaster desde la URL
+const parametros = new URLSearchParams(window.location.search);
+const idPodcaster = parametros.get("id");
 
+// Elementos de la pagina
+const imagenPodcaster = document.getElementById("imagen-podcaster");
+const nombrePodcaster = document.getElementById("nombre-podcaster");
+const infoPodcaster = document.getElementById("info-podcaster");
+const listaPodcasts = document.getElementById("lista-podcasts");
+
+// Variables para controlar el audio
 let audioPodcastActual = new Audio();
 let podcastActual = null;
 
-fetch("../data/xml/datos.xml")
-  .then((r) => r.text())
-  .then((textoXML) => {
-    const xml = new DOMParser().parseFromString(textoXML, "text/xml");
-    const podcasters = xml.getElementsByTagName("podcaster");
+// Leemos el archivo XML
+const xmlrequest = new XMLHttpRequest();
+xmlrequest.open("GET", "../data/xml/datos.xml", true);
+xmlrequest.send();
 
-    let seleccionado = null;
+xmlrequest.onload = function () {
+  const xml = xmlrequest.responseXML;
+  buscarPodcaster(xml);
+};
 
-    for (let podcaster of podcasters) {
-      if (podcaster.getAttribute("id") === idPodcaster) {
-        seleccionado = podcaster;
-      }
+// Busca el podcaster dentro del XML
+function buscarPodcaster(xml) {
+  const podcasters = xml.getElementsByTagName("podcaster");
+
+  let podcasterEncontrado = null;
+
+  for (let i = 0; i < podcasters.length; i++) {
+    if (podcasters[i].getAttribute("id") === idPodcaster) {
+      podcasterEncontrado = podcasters[i];
     }
+  }
 
-    if (!seleccionado) {
-      contenedor.innerHTML = "<h2>Podcaster no encontrado</h2>";
-      return;
-    }
-
-    mostrarPodcaster(seleccionado);
-  });
-
-function texto(elemento, etiqueta) {
-  return elemento.getElementsByTagName(etiqueta)[0]?.textContent || "";
+  if (podcasterEncontrado === null) {
+    nombrePodcaster.textContent = "Podcaster no encontrado";
+  } else {
+    mostrarPodcaster(podcasterEncontrado);
+  }
 }
 
+// Devuelve el texto de una etiqueta
+function obtenerTexto(elemento, etiqueta) {
+  let resultado = "";
+  const datos = elemento.getElementsByTagName(etiqueta);
+
+  if (datos.length > 0) {
+    resultado = datos[0].textContent;
+  }
+
+  return resultado;
+}
+
+// Convierte segundos a minutos
 function convertirDuracion(segundos) {
   const total = parseInt(segundos);
   const minutos = Math.floor(total / 60);
+
   return minutos + " min";
 }
 
+// Muestra los datos del podcaster
 function mostrarPodcaster(podcaster) {
-  const nombre = texto(podcaster, "nombre");
-  const genero = texto(podcaster, "genero");
-  const descripcion = texto(podcaster, "descripcion");
-  const imagen = texto(podcaster, "imagen").replace("img/", "../Multi/images/podcasters/");
+  const nombre = obtenerTexto(podcaster, "nombre");
+  const genero = obtenerTexto(podcaster, "genero");
+  const descripcion = obtenerTexto(podcaster, "descripcion");
+  const imagen = obtenerTexto(podcaster, "imagen").replace("img/", "../Multi/images/podcasters/");
   const podcasts = podcaster.getElementsByTagName("podcast");
 
-  let htmlPodcasts = "";
+  imagenPodcaster.src = imagen;
+  imagenPodcaster.alt = nombre;
+  nombrePodcaster.textContent = nombre;
+  infoPodcaster.textContent = genero + " · " + descripcion;
 
-  for (let i = 0; i < podcasts.length && i < 2; i++) {
+  mostrarPodcasts(podcasts);
+}
+
+// Muestra los podcasts del podcaster
+function mostrarPodcasts(podcasts) {
+  let tarjetasPodcasts = "";
+
+  for (let i = 0; i < podcasts.length; i++) {
     const podcast = podcasts[i];
-    const titulo = texto(podcast, "titulo");
-    const img = texto(podcast, "imagen").replace("img/", "../Multi/images/podcasters/");
-    const duracion = texto(podcast, "duracion");
-    const colaboradores = texto(podcast, "colaboradores");
-    const audio = texto(podcast, "audio");
 
-    htmlPodcasts += `
+    const titulo = obtenerTexto(podcast, "titulo");
+    const imagen = obtenerTexto(podcast, "imagen").replace("img/", "../Multi/images/podcasters/");
+    const duracion = obtenerTexto(podcast, "duracion");
+    const colaboradores = obtenerTexto(podcast, "colaboradores");
+    const audio = obtenerTexto(podcast, "audio");
+
+    tarjetasPodcasts = tarjetasPodcasts + `
       <article class="card-spotify podcast-card" data-audio="../Multi/${audio}">
-        <button class="boton-play-podcast" type="button">▶</button>
-        <img src="${img}" alt="${titulo}">
+        <button class="boton-play-podcast" type="button" onclick="reproducirPodcast(this)">▶</button>
+        <img src="${imagen}" alt="${titulo}">
         <h3>${titulo}</h3>
         <p>${convertirDuracion(duracion)}</p>
         <p>${colaboradores}</p>
@@ -65,62 +101,55 @@ function mostrarPodcaster(podcaster) {
     `;
   }
 
-  contenedor.innerHTML = `
-    <section class="pagina-album">
-      <div class="hero-album">
-        <img src="${imagen}" alt="${nombre}">
-        <div>
-          <p class="tipo-album">Podcasts</p>
-          <h1 class="titulo-album">${nombre}</h1>
-          <p class="meta-album">${genero} · ${descripcion}</p>
-        </div>
-      </div>
-
-      <section style="padding: 32px;">
-        <h2 class="subtitulo-seccion">Podcasts</h2>
-        <div class="fila-horizontal">
-          ${htmlPodcasts}
-        </div>
-      </section>
-    </section>
-  `;
+  listaPodcasts.innerHTML = tarjetasPodcasts;
 }
 
-document.addEventListener("click", function (e) {
-  if (!e.target.classList.contains("boton-play-podcast")) return;
+// Reproduce o pausa un podcast
+function reproducirPodcast(boton) {
+  const tarjeta = boton.parentNode;
+  const rutaAudio = tarjeta.dataset.audio;
 
-  const boton = e.target;
-  const card = boton.closest(".podcast-card");
-  const rutaAudio = card.dataset.audio;
-
-  if (!rutaAudio || rutaAudio === "../Multi/") {
+  if (rutaAudio === "../Multi/") {
     alert("No hay audio disponible para este podcast");
-    return;
+  } else {
+    if (podcastActual === tarjeta && audioPodcastActual.paused === false) {
+      pausarPodcast(boton, tarjeta);
+    } else {
+      reproducirNuevoPodcast(boton, tarjeta, rutaAudio);
+    }
   }
+}
 
-  if (podcastActual === card && !audioPodcastActual.paused) {
-    audioPodcastActual.pause();
-    boton.textContent = "▶";
-    card.classList.remove("podcast-activo");
-    return;
-  }
-
-  if (podcastActual) {
-    podcastActual.classList.remove("podcast-activo");
-    const botonAnterior = podcastActual.querySelector(".boton-play-podcast");
-    if (botonAnterior) botonAnterior.textContent = "▶";
-  }
-
+// Pausa el podcast actual
+function pausarPodcast(boton, tarjeta) {
   audioPodcastActual.pause();
+  boton.textContent = "▶";
+  tarjeta.classList.remove("podcast-activo");
+}
+
+// Reproduce un nuevo podcast
+function reproducirNuevoPodcast(boton, tarjeta, rutaAudio) {
+  pararPodcastAnterior();
+
   audioPodcastActual = new Audio(rutaAudio);
   audioPodcastActual.play();
 
   boton.textContent = "⏸";
-  card.classList.add("podcast-activo");
-  podcastActual = card;
+  tarjeta.classList.add("podcast-activo");
+  podcastActual = tarjeta;
+}
 
-  audioPodcastActual.addEventListener("ended", function () {
-    boton.textContent = "▶";
-    card.classList.remove("podcast-activo");
-  });
-});
+// Para el podcast anterior
+function pararPodcastAnterior() {
+  if (podcastActual !== null) {
+    podcastActual.classList.remove("podcast-activo");
+
+    const botonAnterior = podcastActual.querySelector(".boton-play-podcast");
+
+    if (botonAnterior !== null) {
+      botonAnterior.textContent = "▶";
+    }
+  }
+
+  audioPodcastActual.pause();
+}
