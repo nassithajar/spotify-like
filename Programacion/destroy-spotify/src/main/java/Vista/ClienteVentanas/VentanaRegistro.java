@@ -1,327 +1,437 @@
 package Vista.ClienteVentanas;
 
 import java.awt.*;
+import java.awt.event.*;
 import java.time.LocalDate;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+
 import Controlador.Controlador;
 import Modelo.POO.excepciones.RegistroInvalidoException;
 import Vista.VentanaLogin;
 
-import java.awt.Component;
-
 public class VentanaRegistro extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
-    
-//Campos del formulario ------------------------------------------
-    private JTextField txtNombre;
-    private JTextField txtApellido;
-    private JTextField txtUsuario;
-    private JPasswordField txtPassword;
-    private JPasswordField txtConfirmar;
-    private JTextField txtFechaNacimiento;
-    private JComboBox<String> cmbIdioma;
-    private JComboBox<String> cmbTipo;  // FREE / PREMIUM
-    private JTextField txtFechaRenovacion;  // Solo si es PREMIUM
-    
-    private JButton btnGuardar;
-    private JButton btnAtras;
-    
-    
-    private Controlador controlador;
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private Controlador controlador;
 
-    public VentanaRegistro(Controlador controlador) {
-        this.controlador = controlador;
+	private JTextField txtNombre;
+	private JTextField txtApellido;
+	private JTextField txtUsuario;
+	private JPasswordField txtPassword;
+	private JPasswordField txtConfirmar;
+	private JTextField txtFechaNacimiento;
+	private JTextField txtFechaRegistro;
+	private JTextField txtFechaPremium;
+	private JTextField txtTipoCuenta;
+	private JComboBox<String> cmbIdioma;
 
-        setFont(new Font("Dialog", Font.BOLD, 14));
-        setForeground(new Color(0, 102, 0));
-        setIconImage(Toolkit.getDefaultToolkit().getImage(
-            VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
-        setTitle("Registro de Usuario");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 800, 700);
+	private JButton btnAtras;
+	private JButton btnGuardar;
+	private JButton btnComprarPremium;
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        setContentPane(contentPane);
-        contentPane.setLayout(new BorderLayout(0, 0));
+	private boolean premiumComprado = false;
 
- // CABECERA -----------------------------------------------
-        JPanel panelHeader = new JPanel();
-        panelHeader.setBackground(new Color(46, 139, 87));
-        panelHeader.setPreferredSize(new Dimension(0, 70));
-        contentPane.add(panelHeader, BorderLayout.NORTH);
-        panelHeader.setLayout(new BorderLayout(0, 0));
+	public VentanaRegistro(Controlador controlador) {
+		this.controlador = controlador;
 
-        JLabel lblTitulo = new JLabel("REGISTRO DE USUARIO");
-        lblTitulo.setForeground(new Color(240, 248, 255));
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        panelHeader.add(lblTitulo, BorderLayout.CENTER);
+		setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(
+				VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Registro de Usuario");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 800, 720);
 
-        JLabel lblIconMusic = new JLabel("");
-        try {
-            lblIconMusic.setIcon(new ImageIcon(
-                VentanaRegistro.class.getResource("/images/icones/music.png")));
-        }catch(Exception e) {
-        	
-        }
-        panelHeader.add(lblIconMusic, BorderLayout.WEST);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
 
-        JLabel lblIconUser = new JLabel("");
-        try {
-            lblIconUser.setIcon(new ImageIcon(
-                VentanaRegistro.class.getResource("/images/icones/profil.png")));
-        }catch (Exception e) {
-        	
-        }
-        panelHeader.add(lblIconUser, BorderLayout.EAST);
+		// CABECERA ---------------------------------------------------------------------
+		JPanel panelHeader = new JPanel();
+		panelHeader.setBackground(new Color(46, 139, 87));
+		panelHeader.setPreferredSize(new Dimension(0, 70));
+		panelHeader.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelHeader, BorderLayout.NORTH);
 
-//FOOTER -------------------------------------------------------------------------------------------
-        JPanel panelFooter = new JPanel();
-        panelFooter.setBackground(new Color(153, 204, 153));
-        panelFooter.setPreferredSize(new Dimension(0, 70));
-        panelFooter.setLayout(new BorderLayout(0, 0));
-        contentPane.add(panelFooter, BorderLayout.SOUTH);
+		JLabel lblTitulo = new JLabel("REGISTRO DE USUARIO");
+		lblTitulo.setForeground(new Color(240, 248, 255));
+		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblTitulo, BorderLayout.CENTER);
 
-        JPanel panelLeft = new JPanel();
-        panelLeft.setOpaque(false);
-        panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
-        panelFooter.add(panelLeft, BorderLayout.WEST);
-        
-        btnAtras = new JButton("Atras");
-        btnAtras.setFont(new Font("Arial", Font.BOLD, 14));
-        btnAtras.setForeground(new Color(51, 153, 0));
-        try {
-            btnAtras.setIcon(new ImageIcon(
-                VentanaRegistro.class.getResource("/images/icones/iconAtras (1).png")));
-        } catch(Exception e) {
-        	
-        }
-        btnAtras.setPreferredSize(new Dimension(140, 35));
-        panelLeft.add(btnAtras);
+		JLabel lblIconMusic = new JLabel("");
+		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		try {
+			lblIconMusic.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/music.png")));
+		} catch(Exception e) {
+			lblIconMusic.setText("");
+		}
+		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
-        JPanel panelRight = new JPanel();
-        panelRight.setOpaque(false);
-        panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-        panelFooter.add(panelRight, BorderLayout.EAST);
-        
-        btnGuardar = new JButton("Guardar");
-        btnGuardar.setFont(new Font("Arial", Font.BOLD, 14));
-        btnGuardar.setForeground(new Color(51, 153, 0));
-        btnGuardar.setPreferredSize(new Dimension(140, 35));
-        panelRight.add(btnGuardar);
+		JLabel lblIconUser = new JLabel("");
+		lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		try {
+			lblIconUser.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/profil.png")));
+		} catch(Exception e) {
+			lblIconUser.setText("");
+		}
+		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-  //CENTRO ---------------------------------------------------------------------
-        JPanel panelCentro = new JPanel();
-        panelCentro.setBackground(new Color(240, 255, 240));
-        contentPane.add(panelCentro, BorderLayout.CENTER);
-        
-        JPanel panelCards = new JPanel();
-        panelCards.setBackground(new Color(240, 240, 240));
-        panelCentro.add(panelCards, BorderLayout.CENTER);
-        panelCards.setLayout(new GridLayout(0, 1, 10, 10));
-        panelCards.setBorder(BorderFactory.createEmptyBorder(80, 80, 20, 80));
+		// FOOTER --------------------------------------------------------------------------
+		JPanel panelFooter = new JPanel();
+		panelFooter.setBackground(new Color(153, 204, 153));
+		panelFooter.setPreferredSize(new Dimension(0, 70));
+		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+		panelFooter.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-        Dimension campoDim = new Dimension(250, 35);
-        Dimension labelDim = new Dimension(242, 0);
+		JPanel panelLeft = new JPanel();
+		panelLeft.setOpaque(false);
+		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
+		panelFooter.add(panelLeft, BorderLayout.WEST);
 
-        //Nombre + Apellido en una fila
-        JPanel pNombreApellido = new JPanel();
-        pNombreApellido.setOpaque(false);
-        pNombreApellido.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        panelCards.add(pNombreApellido);
-        
-        JLabel lblNombre = new JLabel("Nombre:");
-        lblNombre.setFont(new Font("Arial", Font.BOLD, 14));
-        lblNombre.setForeground(new Color(51, 153, 102));
-        pNombreApellido.add(lblNombre);
-        
-        JLabel label = new JLabel("Usuario:");
-        label.setPreferredSize(new Dimension(150, 0));
-        label.setForeground(new Color(51, 153, 102));
-        label.setFont(new Font("Arial", Font.BOLD, 14));
-        
-        pNombreApellido.add(label);
-        txtNombre = new JTextField();
-        txtNombre.setPreferredSize(new Dimension(180, 40));
-        pNombreApellido.add(txtNombre);
-        
-        JLabel lblApellido = new JLabel("Apellido:");
-        lblApellido.setFont(new Font("Arial", Font.BOLD, 14));
-        lblApellido.setForeground(new Color(51, 153, 102));
-        pNombreApellido.add(lblApellido);
-        txtApellido = new JTextField();
-        txtApellido.setPreferredSize(new Dimension(200, 40));
-        pNombreApellido.add(txtApellido);
+		btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				volverLogin();
+			}
+		});
+		btnAtras.setFont(new Font("Arial", Font.BOLD, 12));
+		btnAtras.setForeground(new Color(51, 153, 0));
+		btnAtras.setPreferredSize(new Dimension(135, 35));
+		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
+		try {
+			btnAtras.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/iconAtras (1).png")));
+		} catch(Exception e) {
+			
+		}
+		panelLeft.add(btnAtras);
 
-        //Usuario
-        txtUsuario = crearFilaConLabel(panelCards, "Usuario:", new JTextField(), labelDim, campoDim);
-        txtUsuario.setAlignmentX(Component.LEFT_ALIGNMENT);
-        
-        //Idioma 
-        JPanel pIdioma = new JPanel();
-        pIdioma.setOpaque(false);
-        pIdioma.setLayout(new BorderLayout(0, 0));
-        panelCards.add(pIdioma);
-        JLabel lblIdioma = new JLabel("  Idioma:");
-        lblIdioma.setFont(new Font("Arial", Font.BOLD, 14));
-        lblIdioma.setForeground(new Color(51, 153, 102));
-        lblIdioma.setPreferredSize(labelDim);
-        pIdioma.add(lblIdioma, BorderLayout.WEST);
-        cmbIdioma = new JComboBox<>(new String[]{"Euskara", "Castellano", "English"});
-        cmbIdioma.setPreferredSize(campoDim);
-        cmbIdioma.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-        pIdioma.add(cmbIdioma, BorderLayout.CENTER);
-        
-        //Password
-        txtPassword = (JPasswordField) crearFilaConLabel(panelCards, "Contrasena:", new JPasswordField(), labelDim, campoDim);
-        
-        //Confirmar Password
-        txtConfirmar = (JPasswordField) crearFilaConLabel(panelCards, "Confirmar:", new JPasswordField(), labelDim, campoDim);
-        
-        //Fecha Nacimiento
-        txtFechaNacimiento = (JTextField) crearFilaConLabel(panelCards, "Fecha Nacimiento (yyyy-mm-dd):", new JTextField(), labelDim, campoDim);
-        
-        //Tipo de cuenta (FREE / PREMIUM)
-        JPanel pTipo = new JPanel();
-        pTipo.setOpaque(false);
-        pTipo.setLayout(new BorderLayout(0, 0));
-        panelCards.add(pTipo);
-        JLabel lblTipo = new JLabel(" Tipo de cuenta:");
-        lblTipo.setFont(new Font("Arial", Font.BOLD, 14));
-        lblTipo.setForeground(new Color(51, 153, 102));
-        lblTipo.setPreferredSize(labelDim);
-        pTipo.add(lblTipo, BorderLayout.WEST);
-        cmbTipo = new JComboBox<>(new String[]{"FREE", "PREMIUM"});
-        cmbTipo.setPreferredSize(campoDim);
-        cmbTipo.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-        pTipo.add(cmbTipo, BorderLayout.CENTER);
-        
-        //Fecha Renovacion (solo para PREMIUM )
-        txtFechaRenovacion = new JTextField();
-        txtFechaRenovacion.setEditable(false);
-        txtFechaRenovacion.setBackground(new Color(220, 220, 220));
-        txtFechaRenovacion.setForeground(Color.GRAY);
-        JPanel pRenovacion = new JPanel();
-        pRenovacion.setOpaque(false);
-        pRenovacion.setLayout(new BorderLayout(0, 0));
-        panelCards.add(pRenovacion);
-        JLabel lblRenovacion = new JLabel(" Fecha Renovacion Premium:");
-        lblRenovacion.setFont(new Font("Arial", Font.BOLD, 14));
-        lblRenovacion.setForeground(new Color(51, 153, 102));
-        lblRenovacion.setPreferredSize(labelDim);
-        pRenovacion.add(lblRenovacion, BorderLayout.WEST);
-        txtFechaRenovacion.setPreferredSize(campoDim);
-        pRenovacion.add(txtFechaRenovacion, BorderLayout.CENTER);
+		JPanel panelRight = new JPanel();
+		panelRight.setOpaque(false);
+		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		panelFooter.add(panelRight, BorderLayout.EAST);
 
-//LISTENERS ---------------------------------------------------------------------------
-        
-        //Atras
-        btnAtras.addActionListener(e -> {
-            new VentanaLogin(controlador).setVisible(true);
-            dispose();
-        });
-        
-        //Cuando cambia el tipo, habilitar/deshabilitar fecha renovacion
-        cmbTipo.addActionListener(e -> {
-            if ("PREMIUM".equals(cmbTipo.getSelectedItem())) {
-                txtFechaRenovacion.setEditable(true);
-                txtFechaRenovacion.setBackground(Color.WHITE);
-                txtFechaRenovacion.setForeground(Color.BLACK);
-                txtFechaRenovacion.setText(LocalDate.now().plusYears(1).toString());
-            } else {
-                txtFechaRenovacion.setEditable(false);
-                txtFechaRenovacion.setBackground(new Color(220, 220, 220));
-                txtFechaRenovacion.setForeground(Color.GRAY);
-                txtFechaRenovacion.setText("");
-            }
-        });
-        
-        //Guardar ------
-        btnGuardar.addActionListener(e -> doGuardar());
-    }
-    
-    /**
-     * Crea una fila con label + campo y devuelve el campo
-     */
-    private JTextField crearFilaConLabel(JPanel panel, String textoLabel, JTextField campo, Dimension labelDim, Dimension campoDim) {
-        JPanel fila = new JPanel();
-        fila.setOpaque(false);
-        fila.setLayout(new BorderLayout(0, 0));
-        panel.add(fila);
-        
-        JLabel labelUsuario = new JLabel("  Usuario:");
-        labelUsuario.setForeground(new Color(51, 153, 102));
-        labelUsuario.setFont(new Font("Arial", Font.BOLD, 14));
-        labelUsuario.setPreferredSize(labelDim);
-        fila.add(labelUsuario, BorderLayout.WEST);
-        
-        campo.setPreferredSize(campoDim);
-        campo.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(51, 153, 102)),
-            BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-        fila.add(campo, BorderLayout.CENTER);
-        
-      return campo;
-    }
-    
-    private void doGuardar() {
-        String nombre = txtNombre.getText().trim();
-        String apellido = txtApellido.getText().trim();
-        String usuario = txtUsuario.getText().trim();
-        String pass = new String(txtPassword.getPassword());
-        String confirmar = new String(txtConfirmar.getPassword());
-        String fechaNacStr = txtFechaNacimiento.getText().trim();
-        String idioma = (String) cmbIdioma.getSelectedItem();
-        String tipo = (String) cmbTipo.getSelectedItem();
-        
-        //Validaciones --------------------
-        if (nombre.isEmpty() || apellido.isEmpty() || usuario.isEmpty() || pass.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        if (!pass.equals(confirmar)) {
-            JOptionPane.showMessageDialog(this, "Las contrasenas no coinciden", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        LocalDate fechaNac;
-        try{
-            fechaNac = LocalDate.parse(fechaNacStr);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Fecha invalida. Formato: yyyy-mm-dd", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        try {
-            if ("PREMIUM".equals(tipo)) {
-                String fechaRenStr = txtFechaRenovacion.getText().trim();
-                if (fechaRenStr.isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Debes indicar fecha de renovacion para PREMIUM", "Error", JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-                LocalDate fechaRenovacion = LocalDate.parse(fechaRenStr);
-                controlador.registrarPremium(nombre, apellido, idioma, usuario, pass, fechaNac, fechaRenovacion);
-            } else {
-                controlador.registrarFree(nombre, apellido, idioma, usuario, pass, fechaNac);
-            }
-            
-            JOptionPane.showMessageDialog(this, "Usuario registrado correctamente");
-            new VentanaLogin(controlador).setVisible(true);
-            dispose();
-            
-        }catch (RegistroInvalidoException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error en registro", JOptionPane.ERROR_MESSAGE);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
+		btnComprarPremium = new JButton("Comprar Premium");
+		btnComprarPremium.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				premiumComprado = true;
+				txtTipoCuenta.setText("PREMIUM");
+				txtFechaPremium.setText(LocalDate.now().plusYears(1).toString());
+			}
+		});
+		btnComprarPremium.setFont(new Font("Arial", Font.BOLD, 12));
+		btnComprarPremium.setForeground(new Color(51, 153, 0));
+		btnComprarPremium.setPreferredSize(new Dimension(165, 35));
+		panelRight.add(btnComprarPremium);
+
+		btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				doGuardar();
+			}
+		});
+		btnGuardar.setFont(new Font("Arial", Font.BOLD, 12));
+		btnGuardar.setForeground(new Color(51, 153, 0));
+		btnGuardar.setPreferredSize(new Dimension(135, 35));
+		panelRight.add(btnGuardar);
+
+		// CENTRO ------------------------------------------------------------------------------------
+		JPanel panelCentro = new JPanel();
+		panelCentro.setBackground(new Color(240, 255, 240));
+		panelCentro.setBorder(new EmptyBorder(25, 80, 25, 80));
+		contentPane.add(panelCentro, BorderLayout.CENTER);
+		panelCentro.setLayout(new BorderLayout(0, 0));
+
+		JPanel panelFormulario = new JPanel();
+		panelFormulario.setBackground(new Color(240, 240, 240));
+		panelFormulario.setBorder(BorderFactory.createEmptyBorder(25, 70, 25, 70));
+		panelFormulario.setLayout(new GridLayout(10, 1, 8, 8));
+		panelCentro.add(panelFormulario, BorderLayout.CENTER);
+
+		Dimension labelDimension = new Dimension(190, 0);
+		Dimension campoDimension = new Dimension(250, 35);
+
+		// Nombre
+		JPanel panelNombre = new JPanel();
+		panelNombre.setOpaque(false);
+		panelNombre.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelNombre);
+
+		JLabel lblNombre = new JLabel("Nombre:");
+		lblNombre.setForeground(new Color(51, 153, 102));
+		lblNombre.setFont(new Font("Arial", Font.BOLD, 14));
+		lblNombre.setPreferredSize(labelDimension);
+		panelNombre.add(lblNombre, BorderLayout.WEST);
+
+		txtNombre = new JTextField();
+		txtNombre.setPreferredSize(campoDimension);
+		txtNombre.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelNombre.add(txtNombre, BorderLayout.CENTER);
+
+		// Apellido
+		JPanel panelApellido = new JPanel();
+		panelApellido.setOpaque(false);
+		panelApellido.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelApellido);
+
+		JLabel lblApellido = new JLabel("Apellido:");
+		lblApellido.setForeground(new Color(51, 153, 102));
+		lblApellido.setFont(new Font("Arial", Font.BOLD, 14));
+		lblApellido.setPreferredSize(labelDimension);
+		panelApellido.add(lblApellido, BorderLayout.WEST);
+
+		txtApellido = new JTextField();
+		txtApellido.setPreferredSize(campoDimension);
+		txtApellido.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelApellido.add(txtApellido, BorderLayout.CENTER);
+
+		// Usuario
+		JPanel panelUsuario = new JPanel();
+		panelUsuario.setOpaque(false);
+		panelUsuario.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelUsuario);
+
+		JLabel lblUsuario = new JLabel("Usuario:");
+		lblUsuario.setForeground(new Color(51, 153, 102));
+		lblUsuario.setFont(new Font("Arial", Font.BOLD, 14));
+		lblUsuario.setPreferredSize(labelDimension);
+		panelUsuario.add(lblUsuario, BorderLayout.WEST);
+
+		txtUsuario = new JTextField();
+		txtUsuario.setPreferredSize(campoDimension);
+		txtUsuario.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelUsuario.add(txtUsuario, BorderLayout.CENTER);
+
+		// Password
+		JPanel panelPassword = new JPanel();
+		panelPassword.setOpaque(false);
+		panelPassword.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelPassword);
+
+		JLabel lblPassword = new JLabel("Contrasena:");
+		lblPassword.setForeground(new Color(51, 153, 102));
+		lblPassword.setFont(new Font("Arial", Font.BOLD, 14));
+		lblPassword.setPreferredSize(labelDimension);
+		panelPassword.add(lblPassword, BorderLayout.WEST);
+
+		txtPassword = new JPasswordField();
+		txtPassword.setPreferredSize(campoDimension);
+		txtPassword.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelPassword.add(txtPassword, BorderLayout.CENTER);
+
+		// Confirmar
+		JPanel panelConfirmar = new JPanel();
+		panelConfirmar.setOpaque(false);
+		panelConfirmar.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelConfirmar);
+
+		JLabel lblConfirmar = new JLabel("Confirmar:");
+		lblConfirmar.setForeground(new Color(51, 153, 102));
+		lblConfirmar.setFont(new Font("Arial", Font.BOLD, 14));
+		lblConfirmar.setPreferredSize(labelDimension);
+		panelConfirmar.add(lblConfirmar, BorderLayout.WEST);
+
+		txtConfirmar = new JPasswordField();
+		txtConfirmar.setPreferredSize(campoDimension);
+		txtConfirmar.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelConfirmar.add(txtConfirmar, BorderLayout.CENTER);
+
+		// Fecha nacimiento
+		JPanel panelFechaNacimiento = new JPanel();
+		panelFechaNacimiento.setOpaque(false);
+		panelFechaNacimiento.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelFechaNacimiento);
+
+		JLabel lblFechaNacimiento = new JLabel("Fecha nacimiento:");
+		lblFechaNacimiento.setForeground(new Color(51, 153, 102));
+		lblFechaNacimiento.setFont(new Font("Arial", Font.BOLD, 14));
+		lblFechaNacimiento.setPreferredSize(labelDimension);
+		panelFechaNacimiento.add(lblFechaNacimiento, BorderLayout.WEST);
+
+		txtFechaNacimiento = new JTextField();
+		txtFechaNacimiento.setToolTipText("yyyy-mm-dd");
+		txtFechaNacimiento.setPreferredSize(campoDimension);
+		txtFechaNacimiento.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelFechaNacimiento.add(txtFechaNacimiento, BorderLayout.CENTER);
+
+		// Fecha registro
+		JPanel panelFechaRegistro = new JPanel();
+		panelFechaRegistro.setOpaque(false);
+		panelFechaRegistro.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelFechaRegistro);
+
+		JLabel lblFechaRegistro = new JLabel("Fecha registro:");
+		lblFechaRegistro.setForeground(new Color(51, 153, 102));
+		lblFechaRegistro.setFont(new Font("Arial", Font.BOLD, 14));
+		lblFechaRegistro.setPreferredSize(labelDimension);
+		panelFechaRegistro.add(lblFechaRegistro, BorderLayout.WEST);
+
+		txtFechaRegistro = new JTextField();
+		txtFechaRegistro.setText(LocalDate.now().toString());
+		txtFechaRegistro.setEditable(false);
+		txtFechaRegistro.setBackground(new Color(220, 220, 220));
+		txtFechaRegistro.setForeground(Color.GRAY);
+		txtFechaRegistro.setPreferredSize(campoDimension);
+		txtFechaRegistro.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelFechaRegistro.add(txtFechaRegistro, BorderLayout.CENTER);
+
+		// Premium hasta
+		JPanel panelPremium = new JPanel();
+		panelPremium.setOpaque(false);
+		panelPremium.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelPremium);
+
+		JLabel lblPremium = new JLabel("Premium hasta:");
+		lblPremium.setForeground(new Color(51, 153, 102));
+		lblPremium.setFont(new Font("Arial", Font.BOLD, 14));
+		lblPremium.setPreferredSize(labelDimension);
+		panelPremium.add(lblPremium, BorderLayout.WEST);
+
+		txtFechaPremium = new JTextField();
+		txtFechaPremium.setEditable(false);
+		txtFechaPremium.setBackground(new Color(220, 220, 220));
+		txtFechaPremium.setForeground(Color.GRAY);
+		txtFechaPremium.setPreferredSize(campoDimension);
+		txtFechaPremium.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelPremium.add(txtFechaPremium, BorderLayout.CENTER);
+
+		// Idioma
+		JPanel panelIdioma = new JPanel();
+		panelIdioma.setOpaque(false);
+		panelIdioma.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelIdioma);
+
+		JLabel lblIdioma = new JLabel("Idioma:");
+		lblIdioma.setForeground(new Color(51, 153, 102));
+		lblIdioma.setFont(new Font("Arial", Font.BOLD, 14));
+		lblIdioma.setPreferredSize(labelDimension);
+		panelIdioma.add(lblIdioma, BorderLayout.WEST);
+
+		cmbIdioma = new JComboBox<String>(new String[] {"Euskara", "Castellano", "English"});
+		cmbIdioma.setPreferredSize(campoDimension);
+		cmbIdioma.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelIdioma.add(cmbIdioma, BorderLayout.CENTER);
+
+		// Tipo cuenta
+		JPanel panelTipo = new JPanel();
+		panelTipo.setOpaque(false);
+		panelTipo.setLayout(new BorderLayout(0, 0));
+		panelFormulario.add(panelTipo);
+
+		JLabel lblTipo = new JLabel("Tipo cuenta:");
+		lblTipo.setForeground(new Color(51, 153, 102));
+		lblTipo.setFont(new Font("Arial", Font.BOLD, 14));
+		lblTipo.setPreferredSize(labelDimension);
+		panelTipo.add(lblTipo, BorderLayout.WEST);
+
+		txtTipoCuenta = new JTextField();
+		txtTipoCuenta.setText("FREE");
+		txtTipoCuenta.setEditable(false);
+		txtTipoCuenta.setBackground(new Color(220, 220, 220));
+		txtTipoCuenta.setForeground(Color.GRAY);
+		txtTipoCuenta.setPreferredSize(campoDimension);
+		txtTipoCuenta.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelTipo.add(txtTipoCuenta, BorderLayout.CENTER);
+	}
+
+	private void doGuardar() {
+		String nombre = txtNombre.getText().trim();
+		String apellido = txtApellido.getText().trim();
+		String usuario = txtUsuario.getText().trim();
+		String password = new String(txtPassword.getPassword());
+		String confirmar = new String(txtConfirmar.getPassword());
+		String fechaNacimientoTexto = txtFechaNacimiento.getText().trim();
+		String idioma = (String)cmbIdioma.getSelectedItem();
+
+		boolean correcto = true;
+		LocalDate fechaNacimiento = null;
+		LocalDate fechaPremium = null;
+
+		if(nombre.isEmpty() || apellido.isEmpty() || usuario.isEmpty() || password.isEmpty()
+				|| confirmar.isEmpty() || fechaNacimientoTexto.isEmpty()){
+			JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios", "Error", JOptionPane.ERROR_MESSAGE);
+			correcto = false;
+		}
+
+		if(correcto && !password.equals(confirmar)){
+			JOptionPane.showMessageDialog(this, "Las contrasenas no coinciden", "Error", JOptionPane.ERROR_MESSAGE);
+			correcto = false;
+		}
+
+		if(correcto){
+			try {
+				fechaNacimiento = LocalDate.parse(fechaNacimientoTexto);
+			} catch(Exception e) {
+				JOptionPane.showMessageDialog(this, "Fecha nacimiento invalida. Formato: yyyy-mm-dd", "Error", JOptionPane.ERROR_MESSAGE);
+				correcto = false;
+			}
+		}
+
+		if(correcto && premiumComprado){
+			try {
+				fechaPremium = LocalDate.parse(txtFechaPremium.getText().trim());
+			} catch(Exception e) {
+				JOptionPane.showMessageDialog(this, "Fecha Premium invalida", "Error", JOptionPane.ERROR_MESSAGE);
+				correcto = false;
+			}
+		}
+
+		if(correcto){
+			try {
+				if(premiumComprado){
+					controlador.registrarPremium(nombre, apellido, idioma, usuario, password, fechaNacimiento, fechaPremium);
+				}else{
+					controlador.registrarFree(nombre, apellido, idioma, usuario, password, fechaNacimiento);
+				}
+
+				JOptionPane.showMessageDialog(this, "Usuario registrado correctamente", "Registro", JOptionPane.INFORMATION_MESSAGE);
+				volverLogin();
+
+			} catch(RegistroInvalidoException ex) {
+				JOptionPane.showMessageDialog(this, ex.getMessage(), "Error en registro", JOptionPane.ERROR_MESSAGE);
+			} catch(Exception ex) {
+				JOptionPane.showMessageDialog(this, "Error inesperado: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+	}
+
+	private void volverLogin() {
+		new VentanaLogin(controlador).setVisible(true);
+		dispose();
+	}
+
+	public Controlador getControlador() {
+		return controlador;
+	}
+
+	public void setControlador(Controlador controlador) {
+		this.controlador = controlador;
+	}
 }
