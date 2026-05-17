@@ -1,148 +1,162 @@
-document.addEventListener("DOMContentLoaded", () => {
-    activarFiltroArtistas();
-    activarFiltroAlbumes();
-    activarFiltroCanciones();
-    activarFiltroPodcasts();
-});
-
-function activarFiltroArtistas() {
-    const filtro = document.getElementById("filtroGeneroArtista");
+// Filtro de artistas
+function filtrarArtistas() {
+    const filtroArtista = document.getElementById("filtroGeneroArtista");
     const artistas = document.querySelectorAll("#artistas .card-spotify");
 
-    if (!filtro) return;
+    if (filtroArtista !== null) {
+        const generoSeleccionado = filtroArtista.value;
 
-    filtro.addEventListener("change", () => {
-        const generoSeleccionado = filtro.value;
-
-        artistas.forEach((artista) => {
-            const generoArtista = artista.dataset.genero;
+        for (let i = 0; i < artistas.length; i++) {
+            const generoArtista = artistas[i].dataset.genero;
 
             if (generoSeleccionado === "todos" || generoArtista === generoSeleccionado) {
-                artista.classList.remove("oculto");
+                artistas[i].classList.remove("oculto");
             } else {
-                artista.classList.add("oculto");
+                artistas[i].classList.add("oculto");
             }
-        });
-    });
+        }
+    }
 }
 
-function activarFiltroAlbumes() {
-    const filtro = document.getElementById("filtroAnioAlbum");
+
+// Filtro de albumes
+function filtrarAlbumes() {
+    const filtroAlbum = document.getElementById("filtroAnioAlbum");
     const albumes = document.querySelectorAll("#albumes .card-spotify");
 
-    if (!filtro) return;
+    if (filtroAlbum !== null) {
+        const anioSeleccionado = filtroAlbum.value;
 
-    filtro.addEventListener("change", () => {
-        const anioSeleccionado = filtro.value;
-
-        albumes.forEach((album) => {
-            const anioAlbum = parseInt(album.dataset.anio);
+        for (let i = 0; i < albumes.length; i++) {
+            const anioAlbum = parseInt(albumes[i].dataset.anio);
 
             if (
                 anioSeleccionado === "todos" ||
                 anioAlbum === parseInt(anioSeleccionado) ||
-                (anioSeleccionado === "anteriores" && anioAlbum < 2023)
+                anioSeleccionado === "anteriores" && anioAlbum < 2023
             ) {
-                album.classList.remove("oculto");
+                albumes[i].classList.remove("oculto");
             } else {
-                album.classList.add("oculto");
+                albumes[i].classList.add("oculto");
             }
-        });
-    });
+        }
+    }
 }
 
-function activarFiltroCanciones() {
-    const filtro = document.getElementById("filtroDuracionCancion");
+
+// Filtro de canciones
+function filtrarCanciones() {
+    const filtroCancion = document.getElementById("filtroDuracionCancion");
     const canciones = document.querySelectorAll("#canciones .card-spotify");
 
-    if (!filtro) return;
+    if (filtroCancion !== null) {
+        const duracionSeleccionada = filtroCancion.value;
 
-    filtro.addEventListener("change", () => {
-        const duracionSeleccionada = filtro.value;
-
-        canciones.forEach((cancion) => {
-            const duracionTexto = cancion.dataset.duracion;
-            const segundos = obtenerSegundos(duracionTexto);
+        for (let i = 0; i < canciones.length; i++) {
+            const duracion = canciones[i].dataset.duracion;
+            const segundos = convertirASegundos(duracion);
 
             if (
                 duracionSeleccionada === "todos" ||
-                (duracionSeleccionada === "corta" && segundos < 180) ||
-                (duracionSeleccionada === "media" && segundos >= 180 && segundos <= 240) ||
-                (duracionSeleccionada === "larga" && segundos > 240)
+                duracionSeleccionada === "corta" && segundos < 180 ||
+                duracionSeleccionada === "media" && segundos >= 180 && segundos <= 240 ||
+                duracionSeleccionada === "larga" && segundos > 240
             ) {
-                cancion.classList.remove("oculto");
+                canciones[i].classList.remove("oculto");
             } else {
-                cancion.classList.add("oculto");
+                canciones[i].classList.add("oculto");
             }
-        });
-    });
+        }
+    }
 }
 
-function obtenerSegundos(duracion) {
-    if (!duracion) return 0;
 
-    duracion = duracion.trim();
+// Convierte la duracion a segundos
+function convertirASegundos(duracion) {
+    let segundosTotales = 0;
 
-    if (duracion.includes(":")) {
-        const partes = duracion.split(":");
-        const minutos = parseInt(partes[0], 10);
-        const segundos = parseInt(partes[1], 10);
+    if (duracion !== undefined && duracion !== "") {
+        duracion = duracion.trim();
 
-        return minutos * 60 + segundos;
+        if (duracion.includes(":")) {
+            const partes = duracion.split(":");
+            const minutos = parseInt(partes[0], 10);
+            const segundos = parseInt(partes[1], 10);
+
+            segundosTotales = minutos * 60 + segundos;
+        } else {
+            segundosTotales = parseInt(duracion, 10);
+        }
     }
 
-    return parseInt(duracion, 10);
+    return segundosTotales;
 }
 
-function activarFiltroPodcasts() {
-    const filtro = document.getElementById("filtroGeneroPodcast");
+
+// Filtro de podcasts
+function filtrarPodcasts() {
+    const filtroPodcast = document.getElementById("filtroGeneroPodcast");
     const podcasts = document.querySelectorAll("#podcasters .card-spotify");
 
-    if (!filtro) return;
+    if (filtroPodcast !== null) {
+        const generoSeleccionado = filtroPodcast.value;
 
-    filtro.addEventListener("change", () => {
-        const generoSeleccionado = filtro.value;
-
-        podcasts.forEach((podcast) => {
-            const generoPodcast = podcast.dataset.genero;
+        for (let i = 0; i < podcasts.length; i++) {
+            const generoPodcast = podcasts[i].dataset.genero;
 
             if (generoSeleccionado === "todos" || generoPodcast === generoSeleccionado) {
-                podcast.classList.remove("oculto");
+                podcasts[i].classList.remove("oculto");
             } else {
-                podcast.classList.add("oculto");
+                podcasts[i].classList.add("oculto");
             }
-        });
-    });
+        }
+    }
 }
-// Audio que se esta reproduciendo en el catalogo
+
+
+// Audio del catalogo
 let audioCatalogo = new Audio();
 let botonCatalogoActual = null;
 
-// Reproduce una cancion desde el catalogo
+
+// Reproduce una cancion del catalogo
 function reproducirCancionCatalogo(boton) {
     const tarjeta = boton.parentNode.parentNode;
     const audio = tarjeta.dataset.audio;
     const rutaAudio = "../../Multi/" + audio;
 
-    if (audio === "") {
+    if (audio === "" || audio === undefined) {
         alert("No hay audio disponible para esta cancion");
     } else {
         if (botonCatalogoActual === boton && audioCatalogo.paused === false) {
-            audioCatalogo.pause();
-            boton.textContent = "▶";
-            tarjeta.classList.remove("cancion-activa");
+            pausarCancionCatalogo(boton, tarjeta);
         } else {
-            pararCancionCatalogo();
-
-            audioCatalogo = new Audio(rutaAudio);
-            audioCatalogo.play();
-
-            boton.textContent = "⏸";
-            tarjeta.classList.add("cancion-activa");
-            botonCatalogoActual = boton;
+            reproducirNuevaCancionCatalogo(boton, tarjeta, rutaAudio);
         }
     }
 }
+
+
+// Pausa la cancion actual del catalogo
+function pausarCancionCatalogo(boton, tarjeta) {
+    audioCatalogo.pause();
+    boton.textContent = "▶";
+    tarjeta.classList.remove("cancion-activa");
+}
+
+
+// Reproduce una nueva cancion del catalogo
+function reproducirNuevaCancionCatalogo(boton, tarjeta, rutaAudio) {
+    pararCancionCatalogo();
+
+    audioCatalogo = new Audio(rutaAudio);
+    audioCatalogo.play();
+
+    boton.textContent = "⏸";
+    tarjeta.classList.add("cancion-activa");
+    botonCatalogoActual = boton;
+}
+
 
 // Para la cancion anterior del catalogo
 function pararCancionCatalogo() {
