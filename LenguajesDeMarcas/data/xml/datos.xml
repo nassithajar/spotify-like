@@ -3,7 +3,7 @@
 <plataforma_musica xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../xsd/validacion.xsd">
 
-    <!-- ================= SECCIÓN 1: MÚSICOS ================= -->
+    <!-- ================= SECCION MuSICOS ================= -->
     <artistas>
 
         <artista id="4">
@@ -155,7 +155,6 @@
                             <titulo>Levitating</titulo>
                             <duracion>203</duracion>
                             <imagen>img/levitating.jpg</imagen>
-                            <!-- Dua Lipa -->
                             <audio>audios/canciones/dualipa/Dua Lipa - Levitating (Lyrics) - MusiCat.mp3</audio>
                             <reproducciones>18700000</reproducciones>
                         </cancion>
@@ -222,7 +221,6 @@
                             <titulo>Lunch</titulo>
                             <duracion>180</duracion>
                             <imagen>img/lunch.jpg</imagen>
-                            <!-- Billie - Lunch -->
                             <audio>audios/canciones/billie/Billie Eilish - LUNCH (Official Music Video) - BillieEilishVEVO.mp3</audio>
                             <reproducciones>9500000</reproducciones>
                         </cancion>
@@ -239,7 +237,6 @@
                             <titulo>TV</titulo>
                             <duracion>221</duracion>
                             <imagen>img/tv.jpg</imagen>
-                            <!-- Billie - TV -->
                             <audio>audios/canciones/billie/Billie Eilish - TV (Lyrics) - Dan Music.mp3</audio>
                             <reproducciones>2500000</reproducciones>
                         </cancion>
@@ -380,7 +377,6 @@
                             <titulo>Malbec</titulo>
                             <duracion>190</duracion>
                             <imagen>img/malbec.jpg</imagen>
-                            <!-- Duki / Malbec -->
                             <audio>audios/canciones/Biz/DUKI - Malbec (prod. Bizarrap, Yesan, Asan) - Duki.mp3</audio>
                             <reproducciones>7200000</reproducciones>
                         </cancion>
@@ -530,10 +526,8 @@
     </artistas>
 
 
-    <!-- ================= SECCIÓN 2: PODCASTERS ================= -->
+    <!-- ================= SECCION :PODCASTERS ================= -->
     <podcasters>
-
-        <!-- Tech Podcast (id=16) -->
         <podcaster id="16">
             <nombre>Tech Podcast</nombre>
             <imagen>img/tech.jpg</imagen>
@@ -561,8 +555,6 @@
 
             </podcasts>
         </podcaster>
-
-        <!-- Comedia Sin Filtro (id=17) -->
         <podcaster id="17">
             <nombre>Comedia Sin Filtro</nombre>
             <imagen>img/comedia.jpg</imagen>
@@ -589,8 +581,6 @@
                 </podcast>
             </podcasts>
         </podcaster>
-
-        <!-- Historia Viva (id=18) -->
         <podcaster id="18">
             <nombre>Historia Viva</nombre>
             <imagen>img/historia.jpg</imagen>
@@ -616,8 +606,6 @@
                 </podcast>
             </podcasts>
         </podcaster>
-
-        <!-- Cinephiles (id=19) -->
         <podcaster id="19">
             <nombre>Cinephiles</nombre>
             <imagen>img/cine.jpg</imagen>
@@ -645,8 +633,6 @@
 
             </podcasts>
         </podcaster>
-
-        <!-- Deportes Extremos (id=20) -->
         <podcaster id="20">
             <nombre>Deportes Extremos</nombre>
             <imagen>img/deportes.jpg</imagen>

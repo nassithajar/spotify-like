@@ -1,21 +1,31 @@
+// Comprueba el usuario y la contrasena
 function iniciarSesion() {
-  let nombreUsuario = document.getElementById("campo-usuario").value;
-  let contrasenaUsuario = document.getElementById("campo-contrasena").value;
-  let elementoError = document.getElementById("mensaje-error");
+    const nombreUsuario = document.getElementById("campo-usuario").value;
+    const contrasenaUsuario = document.getElementById("campo-contrasena").value;
+    const mensajeError = document.getElementById("mensaje-error");
 
-  if (nombreUsuario == "admin" && contrasenaUsuario == "admin123") {
-    sessionStorage.setItem("usuarioActual", nombreUsuario);
-    window.location.href = "../data/xml/datos.xml";
-  } else if (
-    nombreUsuario == "empleado" &&
-    contrasenaUsuario == "empleado456"
-  ) {
-    sessionStorage.setItem("usuarioActual", nombreUsuario);
-    window.location.href = "../data/xml/datos.xml";
-  } else if (nombreUsuario == "cliente" && contrasenaUsuario == "cliente789") {
-    sessionStorage.setItem("usuarioActual", nombreUsuario);
-    window.location.href = "../data/xml/datos.xml";
-  } else {
-    elementoError.textContent = "Usuario o contraseña incorrectos";
-  }
+    let usuarioCorrecto = false;
+
+    // Usuario administrador
+    if (nombreUsuario === "A_koldo" && contrasenaUsuario === "koldo123") {
+        usuarioCorrecto = true;
+    }
+
+    // Usuario empleado
+    if (nombreUsuario === "E_Hajar" && contrasenaUsuario === "hajar123") {
+        usuarioCorrecto = true;
+    }
+
+    // Usuario cliente
+    if (nombreUsuario === "C_Mohammed" && contrasenaUsuario === "mohammed123") {
+        usuarioCorrecto = true;
+    }
+
+    // Si los datos son correctos entra el catalogo
+    if (usuarioCorrecto) {
+        sessionStorage.setItem("usuarioActual", nombreUsuario);
+        window.location.href = "../data/xml/datos.xml";
+    } else {
+        mensajeError.textContent = "Usuario o contraseña incorrectos";
+    }
 }
