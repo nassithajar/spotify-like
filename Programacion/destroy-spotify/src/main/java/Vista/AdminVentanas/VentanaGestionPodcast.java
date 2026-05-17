@@ -1,66 +1,47 @@
 package Vista.AdminVentanas;
 
-import java.awt.EventQueue;
-import java.awt.Cursor;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
+import Controlador.Controlador;
+import Modelo.POO.*;
 import Vista.ClienteVentanas.VentanaMenu;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.Toolkit;
-
-/**
- * Ventana de gestion de Podcast del Area de administracion.
- * Permite navegar al CRUD de Podcasters y al CRUD de Podcasts.
- */
 public class VentanaGestionPodcast extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private Controlador controlador;
 
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaGestionPodcast frame = new VentanaGestionPodcast();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	/**
+	 * Constructor con Controlador para compartirlo con los CRUD hijos.
+	 *
+	 * @param controlador controlador compartido
+	 */
+	public VentanaGestionPodcast(Controlador controlador) {
+		this();
+		this.controlador = controlador;
 	}
 
+	/**
+	 * Constructor por defecto. Inicializa y construye todos los componentes visuales.
+	 */
 	public VentanaGestionPodcast() {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-
-		try {
-			setIconImage(Toolkit.getDefaultToolkit().getImage(
-				VentanaGestionPodcast.class.getResource("/images/icones/iconoMusic.png")));
-		} catch (Exception e) {}
-
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaGestionPodcast.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Gestion de Podcast");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 612, 505);
-
+		setBounds(100, 100, 850, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-// CABESERA ---------------------------------------------------------------------
+//CABECERA ---------------------------------------------------------------------
 		JPanel panelHeader = new JPanel();
+		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
 		panelHeader.setPreferredSize(new Dimension(0, 70));
 		contentPane.add(panelHeader, BorderLayout.NORTH);
@@ -71,27 +52,23 @@ public class VentanaGestionPodcast extends JFrame {
 		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
 		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		panelHeader.add(lblTitulo, BorderLayout.CENTER);
+		panelHeader.add(lblTitulo);
 
 		JLabel lblIconMusic = new JLabel("");
-		try {
-			lblIconMusic.setIcon(new ImageIcon(
+		lblIconMusic.setIcon(new ImageIcon(
 				VentanaGestionPodcast.class.getResource("/images/icones/music.png")));
-		} catch (Exception e) {}
 		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
 		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
 		JLabel lblIconUser = new JLabel("Admin");
-		try {
-			lblIconUser.setIcon(new ImageIcon(
+		lblIconUser.setIcon(new ImageIcon(
 				VentanaGestionPodcast.class.getResource("/images/icones/profil.png")));
-		} catch (Exception e) {}
 		lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-//  FOOTER--------------------------------------------------------------------------
+//FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -99,37 +76,38 @@ public class VentanaGestionPodcast extends JFrame {
 		panelFooter.setLayout(new BorderLayout(0, 0));
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
+		//Atras
 		JPanel panelLeft = new JPanel();
+		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
 		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaMenuAdmin(controlador).setVisible(true);
+				dispose();
+			}
+		});	
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
-		try {
-			btnAtras.setIcon(new ImageIcon(
+		btnAtras.setIcon(new ImageIcon(
 				VentanaGestionPodcast.class.getResource("/images/icones/iconAtras (1).png")));
-		} catch (Exception e) {}
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
 
-		JPanel panelRight = new JPanel();
-		panelRight.setOpaque(false);
-		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		panelFooter.add(panelRight, BorderLayout.EAST);
-		try {
-		} catch (Exception e) {}
-		
-		// Perfil
+		//Perfil
 		JPanel panelFooterRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 		panelFooterRight.setOpaque(false);
 		panelFooter.add(panelFooterRight, BorderLayout.EAST);
 
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {}
+			public void actionPerformed(ActionEvent e) {
+				mostrarPerfil();
+			}
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
@@ -137,8 +115,9 @@ public class VentanaGestionPodcast extends JFrame {
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelFooterRight.add(btnPerfil);
 
-// CENTRO ------------------------------------------------------------------------------------
+//CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
+		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 		panelCentro.setLayout(new BorderLayout(0, 0));
@@ -149,72 +128,100 @@ public class VentanaGestionPodcast extends JFrame {
 		panelCards.setLayout(new GridLayout(2, 1, 20, 20));
 		panelCards.setBorder(BorderFactory.createEmptyBorder(60, 120, 60, 120));
 
-		JPanel panelPodcasters = crearTarjeta(
-			"/images/icones/iconoPodcast.png", "Gestionar podcasters");
-		panelCards.add(panelPodcasters);
-
-		JPanel panelPodcasts = crearTarjeta(
-			"/images/icones/music.png", "Gestionar podcasts");
-		panelCards.add(panelPodcasts);
-
-// EVENTOS ------------------------------------------------------------------------------
-		btnAtras.addActionListener(e -> dispose());
-
+		//CRUD Podcaster
+		JPanel panelPodcasters = new JPanel();
 		panelPodcasters.addMouseListener(new MouseAdapter() {
-			@Override public void mouseClicked(MouseEvent e) {
-				new VentanaCRUDPodcaster().setVisible(true);
+			public void mouseClicked(MouseEvent evento) {
+				new VentanaCRUDPodcaster(controlador).setVisible(true);
+				dispose();
 			}
-			@Override public void mouseEntered(MouseEvent e) {
+			public void mouseEntered(MouseEvent evento) {
 				panelPodcasters.setBackground(new Color(220, 245, 220));
 			}
-			@Override public void mouseExited(MouseEvent e) {
+			public void mouseExited(MouseEvent evento) {
 				panelPodcasters.setBackground(new Color(245, 255, 250));
 			}
 		});
+		panelPodcasters.setBackground(new Color(245, 255, 250));
+		panelCards.add(panelPodcasters);
+		panelPodcasters.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelPodcasters.setLayout(new BorderLayout(0, 0));
 
+		JLabel lblIconPodcasters = new JLabel("");
+		lblIconPodcasters.setIcon(new ImageIcon(
+				VentanaGestionPodcast.class.getResource("/images/icones/iconoPodcast.png")));
+		panelPodcasters.add(lblIconPodcasters, BorderLayout.WEST);
+
+		JLabel lblTextPodcasters = new JLabel("Gestionar podcasters");
+		lblTextPodcasters.setBackground(new Color(240, 255, 240));
+		lblTextPodcasters.setForeground(new Color(51, 153, 102));
+		lblTextPodcasters.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextPodcasters.setHorizontalAlignment(SwingConstants.CENTER);
+		panelPodcasters.add(lblTextPodcasters, BorderLayout.CENTER);
+
+		JLabel lblArrow1 = new JLabel(">");
+		lblArrow1.setForeground(new Color(51, 153, 51));
+		lblArrow1.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPodcasters.add(lblArrow1, BorderLayout.EAST);
+
+		//CRUD Podcast
+		JPanel panelPodcasts = new JPanel();
 		panelPodcasts.addMouseListener(new MouseAdapter() {
-			@Override public void mouseClicked(MouseEvent e) {
-				new VentanaCRUDPodcast().setVisible(true);
+			public void mouseClicked(MouseEvent evento) {
+				new VentanaCRUDPodcast(controlador).setVisible(true);
+				dispose();
 			}
-			@Override public void mouseEntered(MouseEvent e) {
+			public void mouseEntered(MouseEvent evento) {
 				panelPodcasts.setBackground(new Color(220, 245, 220));
 			}
-			@Override public void mouseExited(MouseEvent e) {
+			public void mouseExited(MouseEvent evento) {
 				panelPodcasts.setBackground(new Color(245, 255, 250));
 			}
 		});
+		panelPodcasts.setBackground(new Color(245, 255, 250));
+		panelPodcasts.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelCards.add(panelPodcasts);
+		panelPodcasts.setLayout(new BorderLayout(0, 0));
+
+		JLabel lblIconPodcasts = new JLabel("");
+		lblIconPodcasts.setIcon(new ImageIcon(
+				VentanaGestionPodcast.class.getResource("/images/icones/music.png")));
+		panelPodcasts.add(lblIconPodcasts, BorderLayout.WEST);
+
+		JLabel lblTextPodcasts = new JLabel("Gestionar podcasts");
+		lblTextPodcasts.setForeground(new Color(51, 153, 102));
+		lblTextPodcasts.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextPodcasts.setHorizontalAlignment(SwingConstants.CENTER);
+		panelPodcasts.add(lblTextPodcasts, BorderLayout.CENTER);
+
+		JLabel lblArrow2 = new JLabel(">");
+		lblArrow2.setForeground(new Color(51, 153, 51));
+		lblArrow2.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPodcasts.add(lblArrow2, BorderLayout.EAST);
+
 	}
 
+//------------------------------------------------------------------------------------------	
+	
 	/**
-	 * Crea una tarjeta clickable con icono, texto y flecha.
-	 * @param rutaIcono ruta al recurso de imagen
-	 * @param texto     texto descriptivo de la tarjeta
-	 * @return JPanel configurado como tarjeta de navegación
+	 * Muestra el perfil del administrador activo.
 	 */
-	private JPanel crearTarjeta(String rutaIcono, String texto) {
-		JPanel panel = new JPanel(new BorderLayout(0, 0));
-		panel.setBackground(new Color(245, 255, 250));
-		panel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-		panel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+	private void mostrarPerfil() {
+		String mensaje;
+		String titulo;
+		int tipo;
 
-		JLabel lblIcono = new JLabel("");
-		try {
-			lblIcono.setIcon(new ImageIcon(
-				VentanaGestionPodcast.class.getResource(rutaIcono)));
-		} catch (Exception e) {}
-		panel.add(lblIcono, BorderLayout.WEST);
-
-		JLabel lblTexto = new JLabel(texto);
-		lblTexto.setForeground(new Color(51, 153, 102));
-		lblTexto.setFont(new Font("Arial", Font.BOLD, 16));
-		lblTexto.setHorizontalAlignment(SwingConstants.CENTER);
-		panel.add(lblTexto, BorderLayout.CENTER);
-
-		JLabel lblFlecha = new JLabel(">");
-		lblFlecha.setForeground(new Color(51, 153, 51));
-		lblFlecha.setFont(new Font("Arial", Font.BOLD, 18));
-		panel.add(lblFlecha, BorderLayout.EAST);
-
-		return panel;
+		if(controlador ==null || controlador.getUsuarioActivo()== null){
+			mensaje = "No hay sesion activa";
+			titulo = "Error";
+			tipo = JOptionPane.ERROR_MESSAGE;
+		}else{
+			Usuario admin = controlador.getUsuarioActivo();
+			mensaje = "Usuario: " + admin.getUsername() + "\nNombre: " + admin.getNombre() + " " + admin.getApellido()
+					+ "\nIdioma: " + admin.getIdioma() + "\nTipo: ADMINISTRADOR";
+			titulo = "Perfil de Administrador";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}
+	JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
 	}
 }

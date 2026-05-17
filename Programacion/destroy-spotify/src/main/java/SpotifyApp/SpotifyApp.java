@@ -2,7 +2,7 @@ package SpotifyApp;
 import java.awt.EventQueue;
 
 import Controlador.Controlador;
-import Vista.ClienteVentanas.VentanaLogin;
+import Vista.VentanaLogin;
 
 /**
  * Clase principal de la aplicacion Destroy-Spotify.

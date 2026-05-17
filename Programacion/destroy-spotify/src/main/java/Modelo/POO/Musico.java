@@ -11,8 +11,8 @@ private TipoMusico tipomusic;
 		this.tipo=TipoArtista.MUSICO;
 	}
 
-		public Musico(int idArtista, String nombre, String imagen, String genero, String descripcion,TipoMusico tipomusic ) {
-		super(idArtista, nombre, imagen, genero, descripcion,TipoArtista.MUSICO );
+		public Musico(int idArtista, String nombre, String imagen, String genero,int anioInicio, String descripcion,TipoMusico tipomusic ) {
+		super(idArtista, nombre, imagen, genero, anioInicio, descripcion,TipoArtista.MUSICO );
 		this.tipomusic=tipomusic;
 	}
 

@@ -1,107 +1,121 @@
 package Modelo.DAO;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-
-import Modelo.UTILS.DBUtils;
-import Modelo.UTILS.SQL_Queries;
+import java.sql.*;
+import Modelo.UTILS.*;
 
 public class ReproduccionDAO {
-	public int contarReproduccionesAudio(int idAudio) {
 
+	/**
+	 * Cuenta las reproducciones de un audio con filtros opcionales de fecha.
+	 * Pasa 0 en cualquier parametro para ignorar ese filtro.
+	 *
+	 * @param idAudio identificador del audio
+	 * @param anio    anio a filtrar (0 = todos)
+	 * @param mes     mes a filtrar (0 = todos)
+	 * @param semana  semana ISO a filtrar (0 = todas)
+	 * @return numero de reproducciones
+	 */
+	public int contarReproduccionesAudioFiltrado(int idAudio, int anio, int mes, int semana) {
 		int total = 0;
-
-		Connection conn = null;
-		PreparedStatement stmt = null;
+		Connection con = null;
+		PreparedStatement st = null;
 		ResultSet rs = null;
 
 		try {
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.COUNT_REPRODUCCIONES_AUDIO_FILTRADO);
+			st.setInt(1, idAudio);
+			st.setInt(2, anio);
+			st.setInt(3, anio);
+			st.setInt(4, mes);
+			st.setInt(5, mes);
+			st.setInt(6, semana);
+			st.setInt(7, semana);
+			rs = st.executeQuery();
 
-			conn = DBUtils.getConnection();
-
-			stmt = conn.prepareStatement(SQL_Queries.COUNT_REPRODUCCIONES_AUDIO);
-			
-
-			stmt.setInt(1, idAudio);
-
-			rs = stmt.executeQuery();
-
-			if (rs.next()) {
-
+			if(rs.next()){
 				total = rs.getInt(1);
 			}
 
-		} catch (Exception e) {
-
-			System.out.println("Error contando reproducciones: " + e.getMessage());
-
-		} finally {
-
-			try {
-
-				if (rs != null) {
-					rs.close();
-				}
-
-				if (stmt != null) {
-					stmt.close();
-				}
-
-				if (conn != null) {
-					conn.close();
-				}
-
-			} catch (Exception e) {
-
-				System.out.println(e.getMessage());
-			}
+		}catch(Exception e){
+			System.out.println("Error ReproduccionDAO contarReproduccionesAudioFiltrado: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
 
 		return total;
 	}
-	public boolean registrarReproduccion(int idUsuario, int idAudio) {
 
-		boolean ok = false;
-
-		Connection conn = null;
-		PreparedStatement stmt = null;
+	/**
+	 * Cuenta el total de reproducciones de un audio.
+	 *
+	 * @param idAudio identificador del audio
+	 * @return numero de reproducciones
+	 */
+	public int contarReproduccionesAudio(int idAudio) {
+		int total = 0;
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
 
 		try {
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.COUNT_REPRODUCCIONES_AUDIO);
+			st.setInt(1, idAudio);
+			rs = st.executeQuery();
 
-			conn = DBUtils.getConnection();
-
-			stmt = conn.prepareStatement(SQL_Queries.CALL_REGISTRAR_REPRODUCCION);
-
-			stmt.setInt(1, idUsuario);
-			stmt.setInt(2, idAudio);
-
-			stmt.executeUpdate();
-
-			ok = true;
-
-		} catch (Exception e) {
-
-			System.out.println("Error registrando reproduccion: " + e.getMessage());
-
-		} finally {
-
-			try {
-
-				if (stmt != null) {
-					stmt.close();
-				}
-
-				if (conn != null) {
-					conn.close();
-				}
-
-			} catch (Exception e) {
-
-				System.out.println(e.getMessage());
+			if(rs.next()){
+				total = rs.getInt(1);
 			}
+
+		}catch(Exception e){
+			System.out.println("Error ReproduccionDAO contarReproduccionesAudio: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
 
-		return ok;
+		return total;
+	}
+
+	/**
+	 * Registra una reproduccion de un audio por un usuario.
+	 *
+	 * @param idUsuario id del usuario que reproduce
+	 * @param idAudio   id del audio reproducido
+	 * @return true si se ha registrado correctamente
+	 */
+	public boolean registrarReproduccion(int idUsuario, int idAudio) {
+		boolean registrado = false;
+		Connection con = null;
+		PreparedStatement st = null;
+
+		try {
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.CALL_REGISTRAR_REPRODUCCION);
+			st.setInt(1, idUsuario);
+			st.setInt(2, idAudio);
+			st.executeUpdate();
+			registrado = true;
+
+		}catch(Exception e){
+			System.out.println("Error ReproduccionDAO registrarReproduccion: " + e.getMessage());
+		}finally{
+			cerrar(con, st, null);
+		}
+
+		return registrado;
+	}
+
+	/**
+	 * Cierra los recursos de base de datos de forma segura.
+	 *
+	 * @param con conexion a cerrar
+	 * @param st  sentencia a cerrar
+	 * @param rs resultado a cerrar
+	 */
+	private void cerrar(Connection con, Statement st, ResultSet rs) {
+		try { if(rs != null) rs.close(); } catch(Exception e) {}
+		try { if(st != null) st.close(); } catch(Exception e) {}
+		try { if(con != null) con.close(); } catch(Exception e) {}
 	}
 }

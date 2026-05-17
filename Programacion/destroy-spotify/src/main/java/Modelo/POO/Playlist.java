@@ -18,6 +18,7 @@ public class Playlist implements Exportable {
 	private LocalDate fechaCreacion;
 	private Cliente cliente;
 	private List<Cancion> canciones;
+	private ArrayList<Audio> audios;
 
 	public Playlist() {
 		this.canciones = new ArrayList<>();
@@ -97,6 +98,18 @@ public class Playlist implements Exportable {
 		}
 	}
 
+	
+	// Añadir en Playlist.java
+
+
+	public ArrayList<Audio> getAudios() {
+	    return audios;
+	}
+
+	public void setAudios(ArrayList<Audio> audios) {
+	    this.audios = audios;
+	}
+	
 	/**
 	 * Importa los IDs de canción desde un fichero CSV.
 	 * Las canciones reales deben resolverse después contra la base de datos.

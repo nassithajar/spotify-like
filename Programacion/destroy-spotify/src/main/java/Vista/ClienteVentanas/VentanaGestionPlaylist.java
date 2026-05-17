@@ -1,348 +1,373 @@
 package Vista.ClienteVentanas;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-
-import Controlador.Controlador;
-import Modelo.POO.Cancion;
-import Modelo.POO.Cliente;
-import Modelo.POO.Playlist;
-import Modelo.POO.enums.TipoUsuario;
-import Modelo.POO.excepciones.LimiteFreeException;
-
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import Controlador.Controlador;
+import Modelo.POO.*;
+import Modelo.POO.enums.*;
+import Modelo.POO.excepciones.*;
 
 public class VentanaGestionPlaylist extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
-    private JList<String> listPlaylists;
-    private DefaultListModel<String> modeloPlaylists;
-    private JButton btnNueva;
-    private JButton btnBorrar;
-    private JButton btnImportar;
-    private JButton btnExportar;
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JList<String> listPlaylists;
+	private DefaultListModel<String> modeloPlaylists;
+	private JButton btnNueva;
+	private JButton btnBorrar;
+	private JButton btnImportar;
+	private JButton btnExportar;
+	private JButton btnFavoritos ;
+	private Controlador controlador;
+	private ArrayList<Playlist> lstPlaylists;
 
-    private Controlador controlador;
-    private List<Playlist> playlists;
-    
+	/**
+	 * Constructor con Controlador. Inicializa y construye todos los componentes visuales.
+	 *
+	 * @param controlador controlador compartido
+	 */
+	public VentanaGestionPlaylist(Controlador controlador) {
+		this.controlador = controlador;
+		setFont(new Font("Dialog", Font.BOLD, 14));
+		setForeground(new Color(0, 102, 0));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Mis Playlists");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 850, 750);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
 
-    public VentanaGestionPlaylist(Controlador controlador) {
-        this.controlador = controlador;
+//CABECERA ---------------------------------------------------------------------
+		JPanel panelHeader = new JPanel();
+		panelHeader.setBackground(new Color(46, 139, 87));
+		panelHeader.setPreferredSize(new Dimension(0, 70));
+		contentPane.add(panelHeader, BorderLayout.NORTH);
+		panelHeader.setLayout(new BorderLayout(0, 0));
 
-        setFont(new Font("Dialog", Font.BOLD, 14));
-        setForeground(new Color(0, 102, 0));
-        setIconImage(Toolkit.getDefaultToolkit().getImage(
-                VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
-        setTitle("Mis Playlists");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 612, 505);
-        
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        setContentPane(contentPane);
-        contentPane.setLayout(new BorderLayout(0, 0));
+		JLabel lblTitulo = new JLabel("MIS PLAYLISTS");
+		lblTitulo.setForeground(new Color(240, 248, 255));
+		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblTitulo);
 
-        // HEADER
-        JPanel panelHeader = new JPanel();
-        panelHeader.setBackground(new Color(46, 139, 87));
-        panelHeader.setPreferredSize(new Dimension(0, 70));
-        contentPane.add(panelHeader, BorderLayout.NORTH);
-        panelHeader.setLayout(new BorderLayout(0, 0));
+		JLabel lblIconMusic = new JLabel("");
+		lblIconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/music.png")));
+		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
-        JLabel LabelTitulo = new JLabel("MIS PLAYLISTS");
-        LabelTitulo.setForeground(new Color(240, 248, 255));
-        LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-        LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        LabelTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        panelHeader.add(LabelTitulo);
+		String nombreUsuario = "Usuario";
+			if(controlador.getUsuarioActivo() !=null){
+				nombreUsuario = controlador.getUsuarioActivo().getNombre();
+			}
 
-        JLabel LabeliconMusic = new JLabel("");
-        try {
-            LabeliconMusic.setIcon(new ImageIcon(
-                VentanaMenu.class.getResource("/images/icones/music.png")));
-        } catch (Exception e) {}
-        LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelHeader.add(LabeliconMusic, BorderLayout.WEST);
+		JLabel lblIconUser = new JLabel(nombreUsuario);
+		lblIconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
+		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-        String nombreUsuario = (controlador.getUsuarioActivo() != null)
-                ? controlador.getUsuarioActivo().getNombre() : "Usuario";
-        JLabel LabeliconUser = new JLabel(nombreUsuario);
-        try {
-            LabeliconUser.setIcon(new ImageIcon(
-                VentanaMenu.class.getResource("/images/icones/profil.png")));
-        } catch (Exception e) {}
-        LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelHeader.add(LabeliconUser, BorderLayout.EAST);
+// FOOTER --------------------------------------------------------------------------
+		JPanel panelFooter = new JPanel();
+		panelFooter.setBackground(new Color(153, 204, 153));
+		panelFooter.setPreferredSize(new Dimension(0, 70));
+		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+		panelFooter.setLayout(new BorderLayout(0, 0));
+		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-        // FOOTER
-        JPanel panelFooter = new JPanel();
-        panelFooter.setBackground(new Color(153, 204, 153));
-        panelFooter.setPreferredSize(new Dimension(0, 70));
-        panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
-        panelFooter.setLayout(new BorderLayout(0, 0));
-        contentPane.add(panelFooter, BorderLayout.SOUTH);
+		JPanel panelLeft = new JPanel();
+		panelLeft.setOpaque(false);
+		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
+		panelFooter.add(panelLeft, BorderLayout.WEST);
 
-        JPanel panelLeft = new JPanel();
-        panelLeft.setOpaque(false);
-        panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
-        panelFooter.add(panelLeft, BorderLayout.WEST);
+		//Atras
+		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+				ventanaMenu.setVisible(true);
+				dispose();
+			}
+		});
+		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
+		btnAtras.setForeground(new Color(51, 153, 0));
+		btnAtras.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
+		btnAtras.setPreferredSize(new Dimension(135, 35));
+		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
+		panelLeft.add(btnAtras);
 
-        JButton btnAtras = new JButton("Atras");
-        btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
-        btnAtras.setForeground(new Color(51, 153, 0));
-        try {
-            btnAtras.setIcon(new ImageIcon(
-                VentanaMenu.class.getResource("/images/icones/iconAtras (1).png")));
-        } catch (Exception e) {}
-        btnAtras.setPreferredSize(new Dimension(135, 35));
-        btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
-        panelLeft.add(btnAtras);
+		JPanel panelFooterRight = new JPanel();
+		panelFooterRight.setOpaque(false);
+		panelFooter.add(panelFooterRight, BorderLayout.EAST);
+		panelFooterRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
-        JPanel panelRight = new JPanel();
-        panelRight.setOpaque(false);
-        panelFooter.add(panelRight, BorderLayout.EAST);
-        panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		//Perfil
+		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mostrarPerfil();
+			}
+		});
+		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
+		btnPerfil.setForeground(new Color(51, 153, 0));
+		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
+		btnPerfil.setPreferredSize(new Dimension(135, 35));
+		panelFooterRight.add(btnPerfil);
 
-        JButton btnPerfil = new JButton("Perfil");
-        btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
-        btnPerfil.setForeground(new Color(51, 153, 0));
-        try {
-            btnPerfil.setIcon(new ImageIcon(
-                VentanaMenu.class.getResource("/images/icones/profil.png")));
-        } catch (Exception e) {}
-        btnPerfil.setPreferredSize(new Dimension(135, 35));
-        panelRight.add(btnPerfil);
+// CENTRO ------------------------------------------------------------------------------------
+		JPanel panelCentro = new JPanel(new GridLayout(1, 2, 15, 0));
+		panelCentro.setBackground(new Color(240, 240, 240));
+		panelCentro.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+		contentPane.add(panelCentro, BorderLayout.CENTER);
 
-        // CENTRO
-        JPanel panelCentro = new JPanel(new GridLayout(1, 2, 15, 0));
-        panelCentro.setBackground(new Color(240, 240, 240));
-        panelCentro.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
-        contentPane.add(panelCentro, BorderLayout.CENTER);
+		JPanel panelIzquierda = new JPanel(new BorderLayout(0, 5));
+		panelIzquierda.setOpaque(false);
+		panelCentro.add(panelIzquierda);
 
-        // IZQUIERDA: lista
-        JPanel panelIzq = new JPanel(new BorderLayout(0, 5));
-        panelIzq.setOpaque(false);
-        panelCentro.add(panelIzq);
+		modeloPlaylists = new DefaultListModel<>();
+		listPlaylists = new JList<>(modeloPlaylists);
+		listPlaylists.addMouseListener(new MouseAdapter() {
+			public void mouseClicked(MouseEvent evento) {
+				if(evento.getClickCount() == 2){
+					int indice = listPlaylists.getSelectedIndex();
+					if(indice >= 0 && indice < lstPlaylists.size()){
+						VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, lstPlaylists.get(indice));
+						ventanaPlaylist.setVisible(true);
+						dispose();
+					}
+				}
+			}
+		});
+		listPlaylists.setFont(new Font("Arial", Font.PLAIN, 13));
+		listPlaylists.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        modeloPlaylists = new DefaultListModel<>();
-        listPlaylists = new JList<>(modeloPlaylists);
-        listPlaylists.setFont(new Font("Arial", Font.PLAIN, 13));
-        listPlaylists.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		JScrollPane scroll = new JScrollPane(listPlaylists);
+		scroll.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
+		panelIzquierda.add(scroll, BorderLayout.CENTER);
 
-        JScrollPane scroll = new JScrollPane(listPlaylists);
-        scroll.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
-        panelIzq.add(scroll, BorderLayout.CENTER);
+		JPanel panelDerecha = new JPanel();
+		panelDerecha.setOpaque(false);
+		panelDerecha.setLayout(new GridLayout(5, 1, 0, 15));
+		panelDerecha.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
+		panelCentro.add(panelDerecha);
 
-        // DERECHA: botones
-        JPanel panelDer = new JPanel();
-        panelDer.setOpaque(false);
-        panelDer.setLayout(new GridLayout(5, 1, 0, 15));
-        panelDer.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
-        panelCentro.add(panelDer);
+		Dimension dimBtn = new Dimension(160, 40);
 
-        Dimension dimBtn = new Dimension(160, 40);
+		btnNueva = new JButton("Crear nueva");
+		btnNueva.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				crearNueva();
+			}
+		});
+		btnNueva.setFont(new Font("Arial", Font.BOLD, 14));
+		btnNueva.setForeground(new Color(51, 153, 0));
+		btnNueva.setPreferredSize(dimBtn);
 
-        btnNueva = new JButton("Crear nueva");
-        btnNueva.setFont(new Font("Arial", Font.BOLD, 14));
-        btnNueva.setForeground(new Color(51, 153, 0));
-        btnNueva.setPreferredSize(dimBtn);
+		btnBorrar = new JButton("Borrar playlist");
+		btnBorrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				borrarSeleccionada();
+			}
+		});
+		btnBorrar.setFont(new Font("Arial", Font.BOLD, 14));
+		btnBorrar.setForeground(new Color(51, 153, 0));
+		btnBorrar.setPreferredSize(dimBtn);
 
-        btnBorrar = new JButton("Borrar playlist");
-        btnBorrar.setFont(new Font("Arial", Font.BOLD, 14));
-        btnBorrar.setForeground(new Color(51, 153, 0));
-        btnBorrar.setPreferredSize(dimBtn);
+		btnImportar = new JButton("Importar");
+		btnImportar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				importarDesdeFichero();
+			}
+		});
+		btnImportar.setFont(new Font("Arial", Font.BOLD, 14));
+		btnImportar.setForeground(new Color(51, 153, 0));
+		btnImportar.setPreferredSize(dimBtn);
 
-        btnImportar = new JButton("Importar");
-        btnImportar.setFont(new Font("Arial", Font.BOLD, 14));
-        btnImportar.setForeground(new Color(51, 153, 0));
-        btnImportar.setPreferredSize(dimBtn);
+		btnExportar = new JButton("Exportar");
+		btnExportar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				exportarAFichero();
+			}
+		});
+		btnExportar.setFont(new Font("Arial", Font.BOLD, 14));
+		btnExportar.setForeground(new Color(51, 153, 0));
+		btnExportar.setPreferredSize(dimBtn);
 
-        btnExportar = new JButton("Exportar");
-        btnExportar.setFont(new Font("Arial", Font.BOLD, 14));
-        btnExportar.setForeground(new Color(51, 153, 0));
-        btnExportar.setPreferredSize(dimBtn);
-        
-        JButton btnFavoritos = new JButton("Favoritos");
-        btnFavoritos.setFont(new Font("Arial", Font.BOLD, 14));
-        btnFavoritos.setForeground(new Color(51, 153, 0));
-        btnFavoritos.setPreferredSize(dimBtn);
+		btnFavoritos = new JButton("Favoritos");
+		btnFavoritos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				ArrayList<Cancion > cancionesfavoritas = controlador.getCancionesFavoritas();
+				Playlist playlistFavoritos = new Playlist();
+				playlistFavoritos.setTitulo("Favoritos");
+				playlistFavoritos.setCanciones(cancionesfavoritas);
+				
+				VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, playlistFavoritos);
+				ventanaPlaylist.setVisible(true);
+				dispose();
+			}
+		});
+		btnFavoritos.setFont(new Font("Arial", Font.BOLD, 14));
+		btnFavoritos.setForeground(new Color(51, 153, 0));
+		btnFavoritos.setPreferredSize(dimBtn);
 
-        panelDer.add(btnNueva);
-        panelDer.add(btnBorrar);
-        panelDer.add(btnImportar);
-        panelDer.add(btnExportar);
-        panelDer.add(btnFavoritos);
+		panelDerecha.add(btnNueva);
+		panelDerecha.add(btnBorrar);
+		panelDerecha.add(btnImportar);
+		panelDerecha.add(btnExportar);
+		panelDerecha.add(btnFavoritos);
 
-        // Cargar playlists
-        recargarPlaylists();
+		recargarPlaylists();	
+	}
+	
+	/**
+	 * Recarga la lista de playlists del usuario activo.
+	 */
+	private void recargarPlaylists() {
+		lstPlaylists = (ArrayList<Playlist>) controlador.getPlaylistsUsuario();
+		modeloPlaylists.clear();
+		
+		for(Playlist playlist : lstPlaylists){
+			int numCanciones = 0;
+			if(playlist.getCanciones() !=null){
+				numCanciones = playlist.getCanciones().size();
+			}
+			modeloPlaylists.addElement(playlist.getTitulo() + " (" + numCanciones + " canciones)");
+		}
+	}
 
-        // ==================== LISTENERS ====================
-        btnAtras.addActionListener(e -> {
-            new VentanaMenu(controlador).setVisible(true);
-            dispose();
-        });
+	/**
+	 * Crea una nueva playlist pidiendo el nombre al usuario.
+	 */
+	private void crearNueva() {
+		String titulo = JOptionPane.showInputDialog(this,"Nombre de la nueva playlist:", "Crear playlist",JOptionPane.PLAIN_MESSAGE);
 
-        btnPerfil.addActionListener(e -> mostrarPerfil());
-        btnNueva.addActionListener(e -> crearNueva());
-        btnBorrar.addActionListener(e -> borrarSeleccionada());
-        btnImportar.addActionListener(e -> importarDesdeFichero());
-        btnExportar.addActionListener(e -> exportarAFichero());
+		if(titulo !=null && !titulo.isBlank()){
+			try{
+				boolean resultado = controlador.crearPlaylist(titulo.trim());
+				
+				if(resultado){
+					JOptionPane.showMessageDialog(this, "Playlist creada");
+					recargarPlaylists();
+				}else{
+					JOptionPane.showMessageDialog(this, "No se pudo crear la playlist","Error", JOptionPane.ERROR_MESSAGE);
+				}
+			} catch(LimiteFreeException ex){
+				JOptionPane.showMessageDialog(this, ex.getMessage(),"Limite FREE", JOptionPane.WARNING_MESSAGE);
+			}
+		}
+	}
 
-        listPlaylists.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 2) {
-                    int idx = listPlaylists.getSelectedIndex();
-                    if (idx >= 0 && idx < playlists.size()) {
-                        new VentanaPlaylist(controlador, playlists.get(idx)).setVisible(true);
-                        dispose();
-                    }
-                }
-            }
-        });
-        
-        btnFavoritos.addActionListener(e -> {
-        	ArrayList<Cancion> favoritas = controlador.getCancionesFavoritas();
+	/**
+	 * Borra la playlist seleccionada en la lista.
+	 */
+	private void borrarSeleccionada() {
+		int indice = listPlaylists.getSelectedIndex();
+		
+		if(indice< 0 || indice >=lstPlaylists.size()){
+			JOptionPane.showMessageDialog(this, "Selecciona una playlist");
+		}else{
+			Playlist playlist = lstPlaylists.get(indice);
+			int confirmacion = JOptionPane.showConfirmDialog(this,"Seguro que quieres borrar la playlist \"" + playlist.getTitulo() + "\"?",
+																	"Confirmar borrado", JOptionPane.YES_NO_OPTION);
+			if(confirmacion ==JOptionPane.YES_OPTION){
+				if(controlador.borrarPlaylist(playlist.getIdPlaylist())){
+					recargarPlaylists();
+				}else{
+					JOptionPane.showMessageDialog(this, "No se pudo borrar","Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		}
+	}
 
-        	new VentanaPlaylist(controlador, favoritas).setVisible(true);
+	/**
+	 * Importa todas las playlists desde un fichero seleccionado por el usuario.
+	 */
+	private void importarDesdeFichero() {
+		JFileChooser chooser = new JFileChooser();
+		int resultado = chooser.showOpenDialog(this);
+		
+		if(resultado ==JFileChooser.APPROVE_OPTION){
+			File fichero = chooser.getSelectedFile();
+			int confirmacion = JOptionPane.showConfirmDialog(this,"Esto borrara todas tus playlists actuales. Continuar?",
+															"Confirmar importar", JOptionPane.YES_NO_OPTION);
+			if(confirmacion ==JOptionPane.YES_OPTION){
+				try {
+					controlador.importarPlaylists(fichero.getAbsolutePath());
+					JOptionPane.showMessageDialog(this, "Playlists importadas correctamente");
+					recargarPlaylists();
+					
+				}catch(LimiteFreeException ex){
+					JOptionPane.showMessageDialog(this,"Importado parcialmente: " + ex.getMessage(),"Limite FREE", JOptionPane.WARNING_MESSAGE);
+					recargarPlaylists();
+					
+				}catch(IOException ex){
+					JOptionPane.showMessageDialog(this, "Error al importar: " + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		}
+	}
 
-        	dispose();
-        });
-    }
+	/**
+	 * Exporta todas las playlists del usuario a un fichero seleccionado por el usuario.
+	 */
+	private void exportarAFichero() {
+		JFileChooser chooser = new JFileChooser();
+		chooser.setDialogTitle("Guardar playlists");
+		chooser.setSelectedFile(new File("mis_playlists_" + LocalDate.now() + ".txt"));
+		chooser.setFileFilter(new FileNameExtensionFilter("Archivos de texto (*.txt)", "txt"));
 
-    private void mostrarPerfil() {
-        Cliente c = controlador.getClienteActivo();
-        if (c == null) {
-            JOptionPane.showMessageDialog(this, 
-                "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername(),
-                "Perfil", JOptionPane.INFORMATION_MESSAGE);
-            return;
-        }
-        String tipo = (c.getTipo() == TipoUsuario.PREMIUM) ? "PREMIUM" : "FREE";
-        JOptionPane.showMessageDialog(this,
-            "Nombre: " + c.getNombre() + " " + c.getApellido() + "\n"
-            + "Usuario: " + c.getUsername() + "\n"
-            + "Idioma: " + c.getIdioma() + "\n"
-            + "Tipo: " + tipo,
-            "Perfil", JOptionPane.INFORMATION_MESSAGE);
-    }
+		int resultado = chooser.showSaveDialog(this);
+		if(resultado ==JFileChooser.APPROVE_OPTION){
+			File fichero =chooser.getSelectedFile();
+			String ruta = fichero.getAbsolutePath();
+			
+			if(!ruta.endsWith(".txt")){
+				ruta += ".txt";
+			}
+			try{
+				controlador.exportarPlaylists(ruta);
+				JOptionPane.showMessageDialog(this,"Playlists exportadas correctamente a:\n" + ruta,"Exito", JOptionPane.INFORMATION_MESSAGE);
+			} catch(IOException ex){
+				JOptionPane.showMessageDialog(this,"Error al exportar:\n" + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+	}
+	
+	/**
+	 * Muestra el perfil del Usuario activo.
+	 */
+	private void mostrarPerfil() {
+		String mensaje;
+		String titulo;
+		int tipo;
 
-    /** Recarga la lista de playlists del usuario activo. */
-    private void recargarPlaylists() {
-        playlists = controlador.getPlaylistsUsuario();
-        modeloPlaylists.clear();
-        for (Playlist p : playlists) {
-            int n = p.getCanciones() != null ? p.getCanciones().size() : 0;
-            modeloPlaylists.addElement(p.getTitulo() + " (" + n + " canciones)");
-        }
-    }
+		Cliente cliente = controlador.getClienteActivo();
+		if(cliente == null){
+			mensaje = "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername();
+			titulo = "Perfil";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}else{
+			String tipoCliente = "FREE";
+			if(cliente.getTipo() == TipoUsuario.PREMIUM){
+				tipoCliente = "PREMIUM";
+			}
+			mensaje = "Nombre: " + cliente.getNombre() + " " + cliente.getApellido() + "\n"
+					+ "Usuario: " + cliente.getUsername() + "\n"
+					+ "Idioma: " + cliente.getIdioma() + "\n"
+					+ "Tipo: " + tipoCliente;
+			titulo = "Perfil";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}
+		JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+	}
 
-    /** Crea una nueva playlist pidiendo el nombre. */
-    private void crearNueva() {
-        String titulo = JOptionPane.showInputDialog(this,
-                "Nombre de la nueva playlist:", "Crear playlist",
-                JOptionPane.PLAIN_MESSAGE);
-        if (titulo == null || titulo.isBlank()) return;
-
-        try {
-            boolean ok = controlador.crearPlaylist(titulo.trim());
-            if (ok) {
-                JOptionPane.showMessageDialog(this, "Playlist creada");
-                recargarPlaylists();
-            } else {
-                JOptionPane.showMessageDialog(this, "No se pudo crear la playlist",
-                        "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        } catch (LimiteFreeException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Limite FREE", JOptionPane.WARNING_MESSAGE);
-        }
-    }
-
-    /** Borra la playlist seleccionada. */
-    private void borrarSeleccionada() {
-        int idx = listPlaylists.getSelectedIndex();
-        if (idx < 0 || idx >= playlists.size()) {
-            JOptionPane.showMessageDialog(this, "Selecciona una playlist");
-            return;
-        }
-        Playlist p = playlists.get(idx);
-        int res = JOptionPane.showConfirmDialog(this,
-                "¿Seguro que quieres borrar la playlist \"" + p.getTitulo() + "\"?",
-                "Confirmar borrado", JOptionPane.YES_NO_OPTION);
-        if (res != JOptionPane.YES_OPTION) return;
-
-        if (controlador.borrarPlaylist(p.getIdPlaylist())) {
-            recargarPlaylists();
-        } else {
-            JOptionPane.showMessageDialog(this, "No se pudo borrar",
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    /** Importa todas las playlists desde un fichero. */
-    private void importarDesdeFichero() {
-        JFileChooser chooser = new JFileChooser();
-        int res = chooser.showOpenDialog(this);
-        if (res != JFileChooser.APPROVE_OPTION) return;
-
-        File f = chooser.getSelectedFile();
-        int conf = JOptionPane.showConfirmDialog(this,
-                "Esto borrara todas tus playlists actuales. ¿Continuar?",
-                "Confirmar importar", JOptionPane.YES_NO_OPTION);
-        if (conf != JOptionPane.YES_OPTION) return;
-
-        try {
-            controlador.importarPlaylists(f.getAbsolutePath());
-            JOptionPane.showMessageDialog(this, "Playlists importadas correctamente");
-            recargarPlaylists();
-        } catch (LimiteFreeException ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Importado parcialmente: " + ex.getMessage(),
-                    "Limite FREE", JOptionPane.WARNING_MESSAGE);
-            recargarPlaylists();
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error al importar: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    /** Exporta todas las playlists del usuario a un fichero. */
-    private void exportarAFichero() {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Guardar playlists");
-        chooser.setSelectedFile(new File("mis_playlists_" + java.time.LocalDate.now() + ".txt"));
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos de texto (*.txt)", "txt"));
-        
-        int resultado = chooser.showSaveDialog(this);
-        if (resultado != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-        
-        File fichero = chooser.getSelectedFile();
-        String ruta = fichero.getAbsolutePath();
-        if (!ruta.endsWith(".txt")) {
-            ruta += ".txt";
-        }
-        
-        try {
-            controlador.exportarPlaylists(ruta);
-            JOptionPane.showMessageDialog(this,
-                "✓ Playlists exportadas correctamente a:\n" + ruta,
-                "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this,
-                "✗ Error al exportar:\n" + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    
 }

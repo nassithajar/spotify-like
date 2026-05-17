@@ -1,67 +1,87 @@
 package Modelo.DAO;
 
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
 import java.util.ArrayList;
-
-import Modelo.POO.Cancion;
-import Modelo.UTILS.DBUtils;
-import Modelo.UTILS.SQL_Queries;
+import Modelo.POO.*;
+import Modelo.UTILS.*;
 
 public class FavoritoDAO {
+
 	private CancionDAO cancionDAO = new CancionDAO();
+
+	/**
+	 * Marca una cancion como favorita para un usuario.
+	 *
+	 * @param idUsuario id del usuario
+	 * @param idCancion id de la cancion
+	 * @return true si se ha marcado correctamente
+	 */
 	public boolean marcarFavorito(int idUsuario, int idCancion) {
+		boolean marcado = false;
+		Connection con = null;
+		CallableStatement st = null;
+
 		try {
-			Connection conn = DBUtils.getConnection();
-			CallableStatement stmt = conn.prepareCall(SQL_Queries.CALL_MARCAR_FAVORITO);
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_MARCAR_FAVORITO);
+			st.setInt(1, idUsuario);
+			st.setInt(2, idCancion);
+			st.execute();
+			marcado = true;
 
-			stmt.setInt(1, idUsuario);
-			stmt.setInt(2, idCancion);
-
-			stmt.execute();
-
-			stmt.close();
-			conn.close();
-
-			return true;
-
-		} catch (Exception e) {
-			System.out.println("Error marcarFavorito: " + e.getMessage());
-			return false;
+		}catch(Exception e){
+			System.out.println("Error FavoritoDAO marcarFavorito: " + e.getMessage());
+		}finally{
+			cerrar(con, st, null);
 		}
+
+		return marcado;
 	}
-	
 
+	/**
+	 * Devuelve las canciones favoritas de un usuario.
+	 *
+	 * @param idUsuario id del usuario
+	 * @return lista de canciones favoritas
+	 */
 	public ArrayList<Cancion> obtenerFavoritos(int idUsuario) {
-
-		ArrayList<Cancion> lista = new ArrayList<Cancion>();
+		ArrayList<Cancion> lstFavoritos = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
 
 		try {
-			Connection conn = DBUtils.getConnection();
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.SELECT_FAVORITOS_USUARIO);
+			st.setInt(1, idUsuario);
+			rs = st.executeQuery();
 
-			PreparedStatement stmt = conn.prepareStatement(SQL_Queries.SELECT_CANCIONES_FAVORITAS);
-			stmt.setInt(1, idUsuario);
-
-			ResultSet rs = stmt.executeQuery();
-
-			while (rs.next()) {
-				Cancion c = cancionDAO.obtenerPorId(rs.getInt("id_cancion"));
-
-				if (c != null) {
-					lista.add(c);
+			while(rs.next()){
+				Cancion cancion = cancionDAO.obtenerPorId(rs.getInt("id_cancion"));
+				if(cancion != null){
+					lstFavoritos.add(cancion);
 				}
 			}
 
-			rs.close();
-			stmt.close();
-			conn.close();
-
-		} catch (Exception e) {
-			System.out.println("Error obteniendo favoritos: " + e.getMessage());
+		}catch(Exception e){
+			System.out.println("Error FavoritoDAO obtenerFavoritos: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
 
-		return lista;
+		return lstFavoritos;
+	}
+
+	/**
+	 * Cierra los recursos de base de datos de forma segura.
+	 *
+	 * @param con conexion a cerrar
+	 * @param st  sentencia a cerrar
+	 * @param rs resultado a cerrar
+	 */
+	private void cerrar(Connection con, Statement st, ResultSet rs) {
+		try { if(rs != null) rs.close(); } catch(Exception e) {}
+		try { if(st != null) st.close(); } catch(Exception e) {}
+		try { if(con != null) con.close(); } catch(Exception e) {}
 	}
 }

@@ -6,6 +6,8 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import Controlador.Controlador;
 import Modelo.POO.excepciones.RegistroInvalidoException;
+import Vista.VentanaLogin;
+
 import java.awt.Component;
 
 public class VentanaRegistro extends JFrame {

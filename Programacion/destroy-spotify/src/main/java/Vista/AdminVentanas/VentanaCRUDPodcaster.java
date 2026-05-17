@@ -1,82 +1,69 @@
 package Vista.AdminVentanas;
 
-import java.awt.EventQueue;
-import javax.swing.BorderFactory;
-import javax.swing.DefaultListModel;
-import javax.swing.JFrame;
-import javax.swing.JList;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.SwingConstants;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.Toolkit;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import java.util.ArrayList;
+import Controlador.Controlador;
+import Modelo.POO.*;
+import Vista.ClienteVentanas.VentanaMenu;
 
-/**
- * CRUD de Podcasters — Area de administracion.
- */
 public class VentanaCRUDPodcaster extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
 	private JTextField txtId;
-	private JTextField txtNombre;
+	private JTextField txtNombre ;
 	private JTextField txtGenero;
 	private JTextField txtImagen;
 	private JTextArea  txtDescripcion;
-
-	private JList<String>            listaPodcasters;
-	private DefaultListModel<String> modeloLista;
-
+	private JList<String > listaPodcasters ;
+	private DefaultListModel< String> modeloLista;
 	private JButton btnNuevo;
 	private JButton btnModificar;
 	private JButton btnEliminar;
-	private JButton btnLimpiar;
-	private JButton btnAtras;
+	private JButton btnLimpiar ;
+	private JButton btnAtras ;
+	private Controlador controlador ;
+	private ArrayList<Podcaster > podcastersCargados = new ArrayList<>();
 
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaCRUDPodcaster frame = new VentanaCRUDPodcaster();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	
+	/**
+	 * Constructor con Controlador. Carga podcasters al abrir.
+	 *
+	 * @param controlador controlador compartido
+	 */
+	public VentanaCRUDPodcaster(Controlador controlador) {
+		this();
+		this.controlador = controlador;
+		cargarPodcasters();
+		configurarEventosCRUD();
 	}
 
+	/**
+	 * Constructor por defecto. Inicializa y construye todos los componentes visuales.
+	 */
 	public VentanaCRUDPodcaster() {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-
-		try {
-			setIconImage(Toolkit.getDefaultToolkit().getImage(
-				VentanaCRUDPodcaster.class.getResource("/images/icones/iconoMusic.png")));
-		} catch (Exception e) {}
-
+		
+			try{
+				setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaCRUDPodcaster.class.getResource("/images/icones/iconoMusic.png")));
+			}catch(Exception e) {
+			}
+		
 		setTitle("CRUD Podcasters");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 580);
-
+		setBounds(100, 100, 850, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-// cabesera ----------------------------------------------------------------------
+//CABECERA ----------------------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(new Color(46, 139, 87));
 		panelHeader.setPreferredSize(new Dimension(0, 70));
@@ -91,51 +78,63 @@ public class VentanaCRUDPodcaster extends JFrame {
 		panelHeader.add(lblTitulo, BorderLayout.CENTER);
 
 		JLabel lblIconMusic = new JLabel("");
-		try {
-			lblIconMusic.setIcon(new ImageIcon(
-				VentanaCRUDPodcaster.class.getResource("/images/icones/music.png")));
-		} catch (Exception e) {}
-		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelHeader.add(lblIconMusic, BorderLayout.WEST);
-
-		JLabel lblIconUser = new JLabel("Admin");
-		try {
-			lblIconUser.setIcon(new ImageIcon(
-				VentanaCRUDPodcaster.class.getResource("/images/icones/profil.png")));
-		} catch (Exception e) {}
+			try{
+				lblIconMusic.setIcon(new ImageIcon(
+						VentanaCRUDPodcaster.class.getResource("/images/icones/music.png")));
+			} catch (Exception e) {
+			}
+			lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+			panelHeader.add(lblIconMusic, BorderLayout.WEST);
+	
+			JLabel lblIconUser = new JLabel("Admin");
+			try {
+				lblIconUser.setIcon(new ImageIcon(
+						VentanaCRUDPodcaster.class.getResource("/images/icones/profil.png")));
+			}catch(Exception e) {
+			}
 		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-		// botones ---------------------------------------------------------------------------------
 		JPanel panelSur = new JPanel(new BorderLayout(0, 0));
 
+		//BOTONES
 		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 8));
 		panelBotones.setBackground(new Color(204, 229, 204));
 		panelBotones.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(51, 153, 102)));
 		panelBotones.setPreferredSize(new Dimension(0, 55));
 
 		btnNuevo = new JButton("Nuevo");
-		estiloBoton(btnNuevo);
+		btnNuevo.setPreferredSize(new Dimension(105, 35));
+		btnNuevo.setFont(new Font("Arial", Font.BOLD, 12));
+		btnNuevo.setForeground(new Color(51, 153, 0));
 		panelBotones.add(btnNuevo);
 
 		btnModificar = new JButton("Modificar");
-		estiloBoton(btnModificar);
+		btnModificar.setPreferredSize(new Dimension(105, 35));
+		btnModificar.setFont(new Font("Arial", Font.BOLD, 12));
+		btnModificar.setForeground(new Color(51, 153, 0));
 		panelBotones.add(btnModificar);
 
 		btnEliminar = new JButton("Eliminar");
-		estiloBoton(btnEliminar);
+		btnEliminar.setForeground(new Color(51, 153, 0));
+		btnEliminar.setFont(new Font("Arial", Font.BOLD, 12));
+		btnEliminar.setPreferredSize(new Dimension(105, 35));
 		panelBotones.add(btnEliminar);
 
 		btnLimpiar = new JButton("Limpiar");
-		estiloBoton(btnLimpiar);
+		btnLimpiar.setPreferredSize(new Dimension(105, 35));
+		btnLimpiar.setFont(new Font("Arial", Font.BOLD, 12));
+		btnLimpiar.setForeground(new Color(51, 153, 0));
 		panelBotones.add(btnLimpiar);
 
+//FOOTER --------------------------------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
 		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
 		panelFooter.setLayout(new BorderLayout(0, 0));
 
+		//Atras
 		JPanel panelFooterLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooterLeft.setOpaque(false);
 		panelFooter.add(panelFooterLeft, BorderLayout.WEST);
@@ -143,38 +142,42 @@ public class VentanaCRUDPodcaster extends JFrame {
 		btnAtras = new JButton("Atras");
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 12));
 		btnAtras.setForeground(new Color(51, 153, 0));
-		try {
-			btnAtras.setIcon(new ImageIcon(
-				VentanaCRUDPodcaster.class.getResource("/images/icones/iconAtras (1).png")));
-		} catch (Exception e) {}
+			try{
+				btnAtras.setIcon(new ImageIcon(
+						VentanaCRUDPodcaster.class.getResource("/images/icones/iconAtras (1).png")));
+			}catch (Exception e) {
+			}
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelFooterLeft.add(btnAtras);
 
+		// Perfil
 		JPanel panelFooterRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 		panelFooterRight.setOpaque(false);
 		panelFooter.add(panelFooterRight, BorderLayout.EAST);
 
 		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mostrarPerfil();
+			}
+		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
-		try {
-			btnPerfil.setIcon(new ImageIcon(
-				VentanaCRUDPodcaster.class.getResource("/images/icones/profil.png")));
-		} catch (Exception e) {}
+		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelFooterRight.add(btnPerfil);
 
 		panelSur.add(panelBotones, BorderLayout.NORTH);
-		panelSur.add(panelFooter,  BorderLayout.SOUTH);
+		panelSur.add(panelFooter, BorderLayout.SOUTH);
 		contentPane.add(panelSur, BorderLayout.SOUTH);
 
-// CENTRO -------------------------------------------------------------------------------
+//CENTRO -------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel(new BorderLayout(0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 
-		// Formulario 
+		// Formulario
 		JPanel panelFormulario = new JPanel();
 		panelFormulario.setBackground(new Color(240, 240, 240));
 		panelFormulario.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
@@ -182,34 +185,106 @@ public class VentanaCRUDPodcaster extends JFrame {
 		panelFormulario.setLayout(new GridLayout(5, 1, 8, 8));
 		panelCentro.add(panelFormulario, BorderLayout.CENTER);
 
-		Dimension labelDim = new Dimension(110, 0);
-		Dimension campoDim = new Dimension(200, 30);
+		//ID
+		JPanel panelID = new JPanel(new BorderLayout(0, 0));
+		panelID.setOpaque(false);
+		panelFormulario.add(panelID);
 
-		panelFormulario.add(crearFila("ID:",      txtId     = nuevoCampo(true),  labelDim, campoDim));
-		panelFormulario.add(crearFila("Nombre:",  txtNombre = nuevoCampo(false), labelDim, campoDim));
-		panelFormulario.add(crearFila("Genero:",  txtGenero = nuevoCampo(false), labelDim, campoDim));
-		panelFormulario.add(crearFila("Imagen:",  txtImagen = nuevoCampo(false), labelDim, campoDim));
+		JLabel lblID = new JLabel("ID:");
+		lblID.setPreferredSize(new Dimension(150, 0));
+		lblID.setForeground(new Color(51, 153, 102));
+		lblID.setFont(new Font("Arial", Font.BOLD, 14));
+		panelID.add(lblID, BorderLayout.WEST);
 
-		// Descripcion 
+		txtId = new JTextField();
+		txtId.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtId.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtId.setEditable(false);
+		txtId.setBackground(new Color(220, 220, 220));
+		txtId.setForeground(Color.GRAY);
+		txtId.setPreferredSize(new Dimension(220, 30));
+		panelID.add(txtId, BorderLayout.CENTER);
+
+		//Nombre
+		JPanel panelNombre = new JPanel(new BorderLayout(0, 0));
+		panelNombre.setOpaque(false);
+		panelFormulario.add(panelNombre);
+
+		JLabel lblNombre = new JLabel("Nombre:");
+		lblNombre.setPreferredSize(new Dimension(150, 0));
+		lblNombre.setForeground(new Color(51, 153, 102));
+		lblNombre.setFont(new Font("Arial", Font.BOLD, 14));
+		panelNombre.add(lblNombre, BorderLayout.WEST);
+
+		txtNombre = new JTextField();
+		txtNombre.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtNombre.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtNombre.setPreferredSize(new Dimension(220, 30));
+		panelNombre.add(txtNombre, BorderLayout.CENTER);
+
+		//Genero
+		JPanel panelGenero = new JPanel(new BorderLayout(0, 0));
+		panelGenero.setOpaque(false);
+		panelFormulario.add(panelGenero);
+
+		JLabel lblGenero = new JLabel("Genero:");
+		lblGenero.setPreferredSize(new Dimension(150, 0));
+		lblGenero.setForeground(new Color(51, 153, 102));
+		lblGenero.setFont(new Font("Arial", Font.BOLD, 14));
+		panelGenero.add(lblGenero, BorderLayout.WEST);
+
+		txtGenero = new JTextField();
+		txtGenero.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtGenero.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtGenero.setPreferredSize(new Dimension(220, 30));
+		panelGenero.add(txtGenero, BorderLayout.CENTER);
+
+		//Imagen
+		JPanel panelImg = new JPanel(new BorderLayout(0, 0));
+		panelImg.setOpaque(false);
+		panelFormulario.add(panelImg);
+
+		JLabel lblImagen = new JLabel("Imagen:");
+		lblImagen.setPreferredSize(new Dimension(150, 0));
+		lblImagen.setForeground(new Color(51, 153, 102));
+		lblImagen.setFont(new Font("Arial", Font.BOLD, 14));
+		panelImg.add(lblImagen, BorderLayout.WEST);
+
+		txtImagen = new JTextField();
+		txtImagen.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtImagen.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtImagen.setPreferredSize(new Dimension(220, 30));
+		panelImg.add(txtImagen, BorderLayout.CENTER);
+
+		//Descripcion
 		JPanel panelDesc = new JPanel(new BorderLayout(0, 0));
 		panelDesc.setOpaque(false);
+
 		JLabel lblDesc = new JLabel("Descripcion:");
+		lblDesc.setPreferredSize(new Dimension(150, 0));
 		lblDesc.setForeground(new Color(51, 153, 102));
 		lblDesc.setFont(new Font("Arial", Font.BOLD, 14));
-		lblDesc.setPreferredSize(labelDim);
 		panelDesc.add(lblDesc, BorderLayout.WEST);
+
 		txtDescripcion = new JTextArea(3, 20);
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtDescripcion.setLineWrap(true);
 		txtDescripcion.setWrapStyleWord(true);
 		txtDescripcion.setBorder(BorderFactory.createCompoundBorder(
-			BorderFactory.createLineBorder(new Color(51, 153, 102)),
-			BorderFactory.createEmptyBorder(2, 5, 2, 5)
-		));
+				BorderFactory.createLineBorder(new Color(51, 153, 102)),
+				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelDesc.add(new JScrollPane(txtDescripcion), BorderLayout.CENTER);
 		panelFormulario.add(panelDesc);
 
-		// Lista de podcasters 
+		// Lista de podcasters
 		JPanel panelListaWrap = new JPanel(new BorderLayout(0, 0));
 		panelListaWrap.setBackground(new Color(245, 255, 250));
 		panelListaWrap.setBorder(BorderFactory.createEmptyBorder(20, 15, 20, 25));
@@ -231,62 +306,232 @@ public class VentanaCRUDPodcaster extends JFrame {
 		listaPodcasters.setBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)));
 		panelListaWrap.add(new JScrollPane(listaPodcasters), BorderLayout.CENTER);
 
-// EVENTOS --------------------------------------------------------------------------------------
 		configurarEventos();
 	}
 
+// -----------------------------------------------------------------------------------------------------------
+
+	/**
+	 * Configura los eventos basicos de la ventana (btnAtras y btnLimpiar).
+	 */
 	private void configurarEventos() {
-		btnAtras.addActionListener(e -> dispose());
-		btnNuevo.addActionListener(e -> limpiarFormulario());
-		btnLimpiar.addActionListener(e -> limpiarFormulario());
-		btnModificar.addActionListener(e -> {
-			System.out.println("Modificar podcaster - pendiente BD");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaGestionPodcast(controlador).setVisible(true);
+				dispose();
+			}
 		});
-		btnEliminar.addActionListener(e -> {
-			System.out.println("Eliminar podcaster - pendiente BD");
+		btnLimpiar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				limpiarFormulario();
+			}
 		});
 	}
 
+	/**
+	 * Vacia el formulario y deselecciona la lista.
+	 */
 	private void limpiarFormulario() {
 		txtId.setText("");
 		txtNombre.setText("");
 		txtGenero.setText("");
 		txtImagen.setText("");
 		txtDescripcion.setText("");
+		listaPodcasters.clearSelection();
 	}
 
-	private JTextField nuevoCampo(boolean readOnly) {
-		JTextField t = new JTextField();
-		t.setFont(new Font("Arial", Font.PLAIN, 13));
-		t.setBorder(BorderFactory.createCompoundBorder(
-			BorderFactory.createLineBorder(new Color(51, 153, 102)),
-			BorderFactory.createEmptyBorder(2, 5, 2, 5)
-		));
-		if (readOnly) {
-			t.setEditable(false);
-			t.setBackground(new Color(220, 220, 220));
-			t.setForeground(Color.GRAY);
+	/**
+	 * Carga la lista de podcasters desde la base de datos y la muestra en la JList.
+	 */
+	private void cargarPodcasters() {
+		
+		if(controlador != null){
+			modeloLista.clear();
+			podcastersCargados.clear();
+
+			ArrayList<Podcaster> lstPodcasters = controlador.getPodcasters();
+
+			if(lstPodcasters != null){
+				for(Podcaster podcaster : lstPodcasters){
+					podcastersCargados.add(podcaster);
+					modeloLista.addElement(podcaster.getIdArtista() + " - " + podcaster.getNombre());
+				}
+			}
 		}
-		return t;
 	}
 
-	private JPanel crearFila(String etiqueta, JTextField campo,
-			Dimension labelDim, Dimension campoDim) {
-		JPanel fila = new JPanel(new BorderLayout(0, 0));
-		fila.setOpaque(false);
-		JLabel lbl = new JLabel(etiqueta);
-		lbl.setForeground(new Color(51, 153, 102));
-		lbl.setFont(new Font("Arial", Font.BOLD, 14));
-		lbl.setPreferredSize(labelDim);
-		fila.add(lbl, BorderLayout.WEST);
-		campo.setPreferredSize(campoDim);
-		fila.add(campo, BorderLayout.CENTER);
-		return fila;
+	/**
+	 * Conecta los listeners del CRUD (lista, nuevo, modificar, eliminar).
+	 */
+	private void configurarEventosCRUD() {
+		listaPodcasters.addListSelectionListener(new ListSelectionListener() {
+			public void valueChanged(ListSelectionEvent e) {
+				
+				if(!e.getValueIsAdjusting()){
+					int indice = listaPodcasters.getSelectedIndex();
+
+					if(indice >= 0 && indice < podcastersCargados.size()){
+						Podcaster podcaster = podcastersCargados.get(indice);
+						txtId.setText(String.valueOf(podcaster.getIdArtista()));
+						txtNombre.setText(safe(podcaster.getNombre()));
+						txtGenero.setText(safe(podcaster.getGenero())) ;
+						txtImagen.setText(safe(podcaster.getImagen()));
+						txtDescripcion.setText(safe(podcaster.getDescripcion())) ;
+					}
+				}
+			}
+		});
+
+		//Boton Nuevo
+		btnNuevo.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				if(validarFormulario()){
+					Podcaster podcaster = new Podcaster();
+					rellenarPodcaster(podcaster);
+					boolean podcasterCreado = controlador.crearPodcaster(podcaster);
+
+					if(podcasterCreado){
+						JOptionPane.showMessageDialog(null, "Podcaster creado correctamente") ;
+						cargarPodcasters();
+						limpiarFormulario();
+					}else{
+						JOptionPane.showMessageDialog(null, "Error al crear el podcaster", "Error",
+								JOptionPane.ERROR_MESSAGE);
+					}
+				}
+			}
+		});
+
+		//Boton Modificar
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				if(txtId.getText().trim().isEmpty()){
+					JOptionPane.showMessageDialog(null, "Selecciona un podcaster", "Aviso",
+							JOptionPane.WARNING_MESSAGE);
+				}else{
+					if(validarFormulario()){
+						try {
+							Podcaster podcaster = new Podcaster();
+							podcaster.setIdArtista(Integer.parseInt(txtId.getText().trim()));
+							rellenarPodcaster(podcaster);
+							boolean podcasterModificado = controlador.modificarPodcaster(podcaster);
+
+							if(podcasterModificado){
+								JOptionPane.showMessageDialog(null, "Podcaster modificado correctamente");
+								cargarPodcasters();
+								limpiarFormulario();
+							}else{
+								JOptionPane.showMessageDialog(null, "Error al modificar el podcaster", "Error",
+										JOptionPane.ERROR_MESSAGE);
+							}
+						} catch(NumberFormatException ex){
+							JOptionPane.showMessageDialog(null, "ID invalido", "Error", JOptionPane.ERROR_MESSAGE);
+						}
+					}
+				}
+			}
+		});
+
+		//Boton Eliminar
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				if(txtId.getText().trim().isEmpty()){
+					JOptionPane.showMessageDialog(null, "Selecciona un podcaster", "Aviso",
+							JOptionPane.WARNING_MESSAGE);
+				}else{
+					int opcion = JOptionPane.showConfirmDialog(null,
+							"¿Borrar este podcaster? Tambien se borraran sus podcasts", "Confirmar",
+							JOptionPane.YES_NO_OPTION);
+
+					if(opcion == JOptionPane.YES_OPTION){
+						try {
+							int id = Integer.parseInt(txtId.getText().trim());
+							boolean podcasterBorrado = controlador.borrarPodcaster(id);
+
+							if(podcasterBorrado){
+								JOptionPane.showMessageDialog(null, "Podcaster borrado correctamente");
+								cargarPodcasters();
+								limpiarFormulario();
+							}else{
+								JOptionPane.showMessageDialog(null, "Error al borrar el podcaster", "Error",
+										JOptionPane.ERROR_MESSAGE);
+							}
+						}catch(NumberFormatException ex){
+							JOptionPane.showMessageDialog(null, "ID invalido", "Error", JOptionPane.ERROR_MESSAGE);
+						}
+					}
+				}
+			}
+		});
 	}
 
-	private void estiloBoton(JButton b) {
-		b.setFont(new Font("Arial", Font.BOLD, 12));
-		b.setForeground(new Color(51, 153, 0));
-		b.setPreferredSize(new Dimension(105, 35));
+	/**
+	 * Pasa los datos del formulario al objeto Podcaster.
+	 *
+	 * @param podcaster podcaster a rellenar
+	 */
+	private void rellenarPodcaster(Podcaster podcaster ) {
+		podcaster.setNombre(txtNombre.getText().trim());
+		podcaster.setGenero(txtGenero.getText().trim());
+		podcaster.setImagen(txtImagen.getText().trim());
+		podcaster.setDescripcion(txtDescripcion.getText().trim());
+	}
+
+	/**
+	 * Valida los campos obligatorios del formulario.
+	 *
+	 * @return true si el formulario es valido, false en caso contrario
+	 */
+	private boolean validarFormulario() {
+		boolean resultado =true;
+
+		if(txtNombre.getText().trim().isEmpty()){
+			JOptionPane.showMessageDialog(this, "El nombre es obligatorio", "Validacion",
+					JOptionPane.WARNING_MESSAGE);
+			resultado =false;
+		}
+		return resultado;
+	}
+
+	/**
+	 * Devuelve cadena vacia si el texto es null.
+	 *
+	 * @param texto cadena a comprobar
+	 * @return texto original o cadena vacia si era null
+	 */
+	private String safe(String texto) {
+		String resultado;
+
+		if(texto == null){
+			resultado = "";
+		}else{
+			resultado = texto;
+		}
+	return resultado;
+	}
+
+	/**
+	 * Muestra el perfil del administrador activo.
+	 */
+	private void mostrarPerfil(){
+		String mensaje;
+		String titulo;
+		int tipo;
+
+		if(controlador ==null || controlador.getUsuarioActivo()== null){
+			mensaje = "No hay sesion activa";
+			titulo = "Error";
+			tipo = JOptionPane.ERROR_MESSAGE;
+		}else{
+			Usuario admin = controlador.getUsuarioActivo();
+			mensaje = "Usuario: " + admin.getUsername() + "\nNombre: " + admin.getNombre() + " " + admin.getApellido()
+					+ "\nIdioma: " + admin.getIdioma() + "\nTipo: ADMINISTRADOR";
+			titulo = "Perfil de Administrador";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}
+		JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
 	}
 }

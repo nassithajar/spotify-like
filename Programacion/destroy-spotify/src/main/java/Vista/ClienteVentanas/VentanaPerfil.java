@@ -37,7 +37,7 @@ public class VentanaPerfil extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(
 				VentanaMenu.class.getResource("/images/icones/profil.png")));
 		setTitle("Perfil");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 612, 505);
 
 		contentPane = new JPanel();

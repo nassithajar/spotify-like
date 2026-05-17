@@ -1,59 +1,42 @@
 package Vista.ClienteVentanas;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.Image;
-import java.awt.List;
-import java.awt.ScrollPane;
-import java.awt.Toolkit;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
 import java.util.ArrayList;
-
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
 import Controlador.Controlador;
-import Modelo.POO.Podcast;
-import Modelo.POO.Podcaster;
+import Modelo.POO.*;
+import Modelo.POO.enums.TipoUsuario;
 
 public class VentanaPodcasters extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private Controlador controlador;
-	private ArrayList<Podcaster> podcasters;
-	private List list;
+	private ArrayList< Podcaster> lstPodcasters;
+	private List listaPodcasters ;
 
+	/**
+	 * Constructor con Controlador. Inicializa y construye todos los componentes visuales.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public VentanaPodcasters(Controlador controlador) {
-
 		this.setControlador(controlador);
-		this.podcasters = controlador.getPodcasters();
-
+		this.lstPodcasters = controlador.getPodcasters();
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(
-				Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
-		setTitle("Descubrir Podcast");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 801, 748);
-
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setTitle("Ventana Podcasters");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 850, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
+//CABECERA ---------------------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
@@ -61,31 +44,31 @@ public class VentanaPodcasters extends JFrame {
 		contentPane.add(panelHeader, BorderLayout.NORTH);
 		panelHeader.setLayout(new BorderLayout(0, 0));
 
-		JLabel LabelTitulo = new JLabel("LISTA DE PODCASTERS");
-		LabelTitulo.setForeground(new Color(240, 248, 255));
-		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		LabelTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		panelHeader.add(LabelTitulo);
+		JLabel lblTitulo = new JLabel("LISTA DE PODCASTERS");
+		lblTitulo.setForeground(new Color(240, 248, 255));
+		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblTitulo);
 
-		JLabel LabeliconMusic = new JLabel("");
-		LabeliconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/music.png")));
-		LabeliconMusic.setHorizontalAlignment(SwingConstants.CENTER);
-		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
+		JLabel lblIconMusic = new JLabel("");
+		lblIconMusic.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/music.png")));
+		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
 		String nombreUsuario = "Usuario";
+			if(controlador.getUsuarioActivo() !=null){
+				nombreUsuario = controlador.getUsuarioActivo().getNombre();
+			}
 
-		if (controlador.getUsuarioActivo() != null) {
-			nombreUsuario = controlador.getUsuarioActivo().getNombre();
-		}
+		JLabel lblIconUser = new JLabel(nombreUsuario);
+		lblIconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
+		lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-		JLabel LabeliconUser = new JLabel(nombreUsuario);
-		LabeliconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
-		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
-		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelHeader.add(LabeliconUser, BorderLayout.EAST);
-
+//FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -99,10 +82,14 @@ public class VentanaPodcasters extends JFrame {
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
+		//Atras
 		JButton btnAtras = new JButton("Atras");
-		btnAtras.addActionListener(e -> {
-			new VentanaMenu(controlador).setVisible(true);
-			dispose();
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+				ventanaMenu.setVisible(true);
+				dispose();
+			}
 		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
@@ -111,27 +98,30 @@ public class VentanaPodcasters extends JFrame {
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
 
-		JPanel panelRight = new JPanel();
-		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
-		panelRight.setOpaque(false);
-		panelFooter.add(panelRight, BorderLayout.EAST);
-		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		JPanel panelFooterRight = new JPanel();
+		panelFooterRight.setBorder(new EmptyBorder(0, 0, 0, 0));
+		panelFooterRight.setOpaque(false);
+		panelFooter.add(panelFooterRight, BorderLayout.EAST);
+		panelFooterRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
+		//Perfil
 		JButton btnPerfil = new JButton("Perfil");
-		btnPerfil.addActionListener(e -> {
-			new VentanaPerfil(controlador).setVisible(true);
-			dispose();
+		btnPerfil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mostrarPerfil();
+			}
 		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
-		panelRight.add(btnPerfil);
+		panelFooterRight.add(btnPerfil);
 
+//CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(30, 40, 30, 40));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
-		panelCentro.setLayout(new java.awt.GridLayout(0, 2, 0, 0));
+		panelCentro.setLayout(new GridLayout(0, 2, 0, 0));
 
 		JPanel panelLeftCenter = new JPanel();
 		panelLeftCenter.setBorder(new EmptyBorder(10, 10, 10, 10));
@@ -153,49 +143,20 @@ public class VentanaPodcasters extends JFrame {
 		ScrollPane scrollPane = new ScrollPane();
 		panelLeftCenter.add(scrollPane, BorderLayout.CENTER);
 
-		list = new List();
+		listaPodcasters = new List();
 
-		if (podcasters == null || podcasters.isEmpty()) {
-
-			list.add("No hay podcasters");
-
-		} else {
-
-			for (Podcaster p : podcasters) {
-
+		if(lstPodcasters ==null || lstPodcasters.isEmpty()){
+			listaPodcasters.add("No hay podcasters");
+		}else{
+			for( Podcaster podcaster: lstPodcasters){
 				int reproducciones = 0;
-
-				ArrayList<Podcast> listaPodcasts = controlador.getPodcastsDePodcaster(p.getIdArtista());
-
-				for (Podcast pod : listaPodcasts) {
-
-					reproducciones = reproducciones + controlador.getReproduccionesDe(pod.getIdAudio());
+				ArrayList<Podcast> lstPodcasts = controlador.getPodcastsDePodcaster(podcaster.getIdArtista());
+				for(Podcast podcast : lstPodcasts){
+					reproducciones = reproducciones + controlador.getReproduccionesDe(podcast.getIdAudio());
 				}
-
-				list.add(p.getNombre() + " (" + reproducciones + " reproducciones)");
+				listaPodcasters.add(podcaster.getNombre() + " (" + reproducciones + " reproducciones)");
 			}
 		}
-
-		list.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-
-				if (e.getClickCount() == 2) {
-
-					int index = list.getSelectedIndex();
-
-					if (index != -1 && podcasters != null && !podcasters.isEmpty()) {
-
-						Podcaster podcasterSeleccionado = podcasters.get(index);
-
-						new VentanaPodcast(controlador, podcasterSeleccionado).setVisible(true);
-						dispose();
-					}
-				}
-			}
-		});
-
-		scrollPane.add(list);
 
 		JPanel panelRightCenter = new JPanel();
 		panelRightCenter.setBorder(new EmptyBorder(10, 10, 10, 10));
@@ -207,7 +168,7 @@ public class VentanaPodcasters extends JFrame {
 		panelRightCenter.add(panelInfoCenter, BorderLayout.CENTER);
 		panelInfoCenter.setLayout(null);
 
-		JLabel lblInformacion = new JLabel("Información del podcaster");
+		JLabel lblInformacion = new JLabel("Informacion del podcaster");
 		lblInformacion.setBounds(0, 21, 200, 18);
 		lblInformacion.setForeground(new Color(0, 100, 0));
 		lblInformacion.setFont(new Font("Arial", Font.BOLD, 15));
@@ -224,7 +185,7 @@ public class VentanaPodcasters extends JFrame {
 		lblNombreValor.setBounds(110, 58, 200, 16);
 		panelInfoCenter.add(lblNombreValor);
 
-		JLabel lblGenero = new JLabel("Género :");
+		JLabel lblGenero = new JLabel("Genero :");
 		lblGenero.setBounds(10, 93, 80, 14);
 		lblGenero.setForeground(new Color(0, 100, 0));
 		lblGenero.setFont(new Font("Arial", Font.BOLD, 12));
@@ -235,7 +196,7 @@ public class VentanaPodcasters extends JFrame {
 		lblGeneroValor.setBounds(110, 92, 200, 16);
 		panelInfoCenter.add(lblGeneroValor);
 
-		JLabel lblDescripcion = new JLabel("Descripción :");
+		JLabel lblDescripcion = new JLabel("Descripcion :");
 		lblDescripcion.setBounds(10, 128, 88, 14);
 		lblDescripcion.setForeground(new Color(0, 100, 0));
 		lblDescripcion.setFont(new Font("Arial", Font.BOLD, 12));
@@ -266,40 +227,44 @@ public class VentanaPodcasters extends JFrame {
 		lblImage.setHorizontalAlignment(SwingConstants.CENTER);
 		panelFoto.add(lblImage, BorderLayout.CENTER);
 
-		list.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
+		listaPodcasters.addMouseListener(new MouseAdapter() {
+			public void mouseClicked(MouseEvent evento) {
+				if(evento.getClickCount() ==2){
+					int indice = listaPodcasters.getSelectedIndex();
 
-				int index = list.getSelectedIndex();
+					if(indice != -1 && lstPodcasters !=null && !lstPodcasters.isEmpty()){
+						Podcaster podcasterSeleccionado = lstPodcasters.get(indice);
+						VentanaPodcast ventanaPodcast = new VentanaPodcast(controlador, podcasterSeleccionado);
+						ventanaPodcast.setVisible(true);
+						dispose();
+					}
+				}
+			}
+		});
 
-				if (index != -1 && podcasters != null && !podcasters.isEmpty()) {
+		listaPodcasters.addMouseListener(new MouseAdapter() {
+			public void mouseClicked(MouseEvent evento) {
+				int indice = listaPodcasters.getSelectedIndex();
 
-					Podcaster p = podcasters.get(index);
-
-					lblNombreValor.setText(p.getNombre());
-					lblGeneroValor.setText(p.getGenero());
+				if(indice != -1 && lstPodcasters !=null && !lstPodcasters.isEmpty()){
+					Podcaster podcaster = lstPodcasters.get(indice);
+					lblNombreValor.setText(podcaster.getNombre());
+					lblGeneroValor.setText(podcaster.getGenero());
 
 					String descripcion = "";
-
-					if (p.getDescripcion() != null) {
-						descripcion = p.getDescripcion();
+					if(podcaster.getDescripcion() !=null){
+						descripcion = podcaster.getDescripcion();
 					}
-
 					lblDescripcionValor.setText("<html>" + descripcion + "</html>");
 
-					String ruta = "/images/podcasters/" + p.getImagen();
-
-					if (VentanaPodcasters.class.getResource(ruta) != null) {
-
+					String ruta = "/images/podcasters/" + podcaster.getImagen();
+					if(VentanaPodcasters.class.getResource(ruta) != null){
 						ImageIcon icon = new ImageIcon(VentanaPodcasters.class.getResource(ruta));
 						Image img = icon.getImage();
 						Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
-
 						lblImage.setIcon(new ImageIcon(imgEscalada));
 						lblImage.setText("");
-
-					} else {
-
+					}else{
 						lblImage.setIcon(null);
 						lblImage.setText("Imagen no disponible");
 					}
@@ -307,43 +272,74 @@ public class VentanaPodcasters extends JFrame {
 			}
 		});
 
-		if (podcasters != null && !podcasters.isEmpty()) {
+		scrollPane.add(listaPodcasters);
 
-			Podcaster p = podcasters.get(0);
-
-			lblNombreValor.setText(p.getNombre());
-			lblGeneroValor.setText(p.getGenero());
+		if(lstPodcasters !=null && !lstPodcasters.isEmpty()){
+			Podcaster podcaster = lstPodcasters.get(0);
+			lblNombreValor.setText(podcaster.getNombre());
+			lblGeneroValor.setText(podcaster.getGenero());
 
 			String descripcion = "";
-
-			if (p.getDescripcion() != null) {
-				descripcion = p.getDescripcion();
+			if(podcaster.getDescripcion() !=null){
+				descripcion = podcaster.getDescripcion();
 			}
-
 			lblDescripcionValor.setText("<html>" + descripcion + "</html>");
 
-			String ruta = "/images/podcasters/" + p.getImagen();
-
-			if (VentanaPodcasters.class.getResource(ruta) != null) {
-
+			String ruta = "/images/podcasters/" + podcaster.getImagen();
+			if(VentanaPodcasters.class.getResource(ruta) != null){
 				ImageIcon icon = new ImageIcon(VentanaPodcasters.class.getResource(ruta));
 				Image img = icon.getImage();
 				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
-
 				lblImage.setIcon(new ImageIcon(imgEscalada));
-
-			} else {
-
+			}else{
 				lblImage.setText("Imagen no disponible");
 			}
 		}
 	}
 
+	/**
+	 * Devuelve el controlador asociado a esta ventana.
+	 *
+	 * @return controlador compartido
+	 */
 	public Controlador getControlador() {
 		return controlador;
 	}
 
+	/**
+	 * Establece el controlador asociado a esta ventana.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public void setControlador(Controlador controlador) {
 		this.controlador = controlador;
+	}
+
+	/**
+	 * Muestra el perfil del Usuario activo.
+	 */
+	private void mostrarPerfil() {
+		String mensaje;
+		String titulo;
+		int tipo;
+
+		Cliente cliente = controlador.getClienteActivo();
+		if(cliente == null){
+			mensaje = "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername();
+			titulo = "Perfil";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}else{
+			String tipoCliente = "FREE";
+			if(cliente.getTipo() == TipoUsuario.PREMIUM){
+				tipoCliente = "PREMIUM";
+			}
+			mensaje = "Nombre: " + cliente.getNombre() + " " + cliente.getApellido() + "\n"
+					+ "Usuario: " + cliente.getUsername() + "\n"
+					+ "Idioma: " + cliente.getIdioma() + "\n"
+					+ "Tipo: " + tipoCliente;
+			titulo = "Perfil";
+			tipo = JOptionPane.INFORMATION_MESSAGE;
+		}
+		JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
 	}
 }

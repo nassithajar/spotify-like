@@ -1,62 +1,51 @@
-package Vista.ClienteVentanas;
+package Vista.AdminVentanas;
 
-import java.awt.EventQueue;
-
-import javax.swing.BorderFactory;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Dimension;
-import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.ImageIcon;
-import java.awt.GridLayout;
-import javax.swing.JButton;
-import java.awt.FlowLayout;
-import java.awt.Toolkit;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import Controlador.Controlador;
+import Modelo.POO.*;
+import Vista.ClienteVentanas.VentanaMenu;
 
 public class VentanaMenuEstadisticas extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private Controlador controlador;
+	private JLabel lblUsuarioHeader;
 
 	/**
-	 * Launch the application.
+	 * Constructor con Controlador. Lo usa VentanaMenuAdmin para mantener la
+	 * sesion al pulsar Estadisticas.
+	 *
+	 * @param controlador controlador compartido
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaMenuEstadisticas frame = new VentanaMenuEstadisticas();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	public VentanaMenuEstadisticas(Controlador controlador) {
+		this();
+		this.controlador = controlador;
+
+		if(controlador != null && controlador.getUsuarioActivo() != null){
+			lblUsuarioHeader.setText(controlador.getUsuarioActivo().getNombre());
+		}
 	}
 
 	/**
-	 * Create the frame.
+	 * Constructor por defecto. Inicializa y construye todos los componentes visuales.
 	 */
 	public VentanaMenuEstadisticas() {
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoMusic.png")));
-		setTitle("Menu Principal");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 612, 581);
+		setTitle("Menu Estadisticas");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 850, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
+//CABECERA ---------------------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelHeader.setBackground(new Color(46, 139, 87));
@@ -64,25 +53,26 @@ public class VentanaMenuEstadisticas extends JFrame {
 		contentPane.add(panelHeader, BorderLayout.NORTH);
 		panelHeader.setLayout(new BorderLayout(0, 0));
 
-		JLabel LabelTitulo = new JLabel("MENU ESTADISTICAS");
-		LabelTitulo.setForeground(new Color(240, 248, 255));
-		LabelTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
-		LabelTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		LabelTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		panelHeader.add(LabelTitulo);
+		JLabel lblTitulo = new JLabel("MENU ESTADISTICAS");
+		lblTitulo.setForeground(new Color(240, 248, 255));
+		lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 21));
+		lblTitulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblTitulo);
 
-		JLabel LabeliconMusic = new JLabel("");
-		LabeliconMusic.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/music.png")));
-		LabeliconMusic.setHorizontalAlignment(SwingConstants.CENTER);
-		LabeliconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelHeader.add(LabeliconMusic, BorderLayout.WEST);
+		JLabel lblIconMusic = new JLabel("");
+		lblIconMusic.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/music.png")));
+		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
-		JLabel LabeliconUser = new JLabel("Hajar");
-		LabeliconUser.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/profil.png")));
-		LabeliconUser.setHorizontalAlignment(SwingConstants.CENTER);
-		LabeliconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		panelHeader.add(LabeliconUser, BorderLayout.EAST);
+		lblUsuarioHeader = new JLabel("Admin");
+		lblUsuarioHeader.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/profil.png")));
+		lblUsuarioHeader.setHorizontalAlignment(SwingConstants.CENTER);
+		lblUsuarioHeader.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		panelHeader.add(lblUsuarioHeader, BorderLayout.EAST);
 
+//FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -90,7 +80,7 @@ public class VentanaMenuEstadisticas extends JFrame {
 		panelFooter.setLayout(new BorderLayout(0, 0));
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
-		//LEFT PANEL
+		//Atras
 		JPanel panelLeft = new JPanel();
 		panelLeft.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelLeft.setOpaque(false);
@@ -98,29 +88,37 @@ public class VentanaMenuEstadisticas extends JFrame {
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
 		JButton btnAtras = new JButton("Atras");
+		btnAtras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaMenuAdmin(controlador).setVisible(true);
+				dispose();
+			}
+		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconAtras (1).png")));
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
 		panelLeft.add(btnAtras);
-		
-		//RIGHT PANEL
-		JPanel panelRight = new JPanel();
-		panelRight.setBorder(new EmptyBorder(0, 0, 0, 0));
-		panelRight.setOpaque(false);
-		panelFooter.add(panelRight, BorderLayout.EAST);
-		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
-		
-		
+
+		//Perfil
+		JPanel panelFooterRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+		panelFooterRight.setOpaque(false);
+		panelFooter.add(panelFooterRight, BorderLayout.EAST);
+
 		JButton btnPerfil = new JButton("Perfil");
+		btnPerfil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mostrarPerfil();
+			}
+		});
 		btnPerfil.setFont(new Font("Arial", Font.BOLD, 11));
 		btnPerfil.setForeground(new Color(51, 153, 0));
-		btnPerfil.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/profil.png")));
+		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
-		panelRight.add(btnPerfil);
-		
-		
+		panelFooterRight.add(btnPerfil);
+
+//CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
@@ -133,45 +131,57 @@ public class VentanaMenuEstadisticas extends JFrame {
 		panelCards.setLayout(new GridLayout(4, 1, 20, 20));
 		panelCards.setBorder(BorderFactory.createEmptyBorder(40, 120, 40, 120));
 
-		// Gestores
-		JPanel panelMusica = new JPanel();
-		panelMusica.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		panelMusica.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				new VentanaEstadísticas("Top Gestores").setVisible(true);
+		//Top Musicos
+		JPanel panelMusicos = new JPanel();
+		panelMusicos.addMouseListener(new MouseAdapter() {
+			public void mouseClicked(MouseEvent evento) {
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Musicos");
+				ventana.setControlador(controlador);
+				ventana.setVisible(true);
 				dispose();
 			}
+			public void mouseEntered(MouseEvent evento) {
+				panelMusicos.setBackground(new Color(220, 245, 220));
+			}
+			public void mouseExited(MouseEvent evento) {
+				panelMusicos.setBackground(new Color(245, 255, 250));
+			}
 		});
-		panelMusica.setBackground(new Color(245, 255, 250));
-		panelCards.add(panelMusica);
-		panelMusica.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-		panelMusica.setLayout(new BorderLayout(0, 0));
+		panelMusicos.setBackground(new Color(245, 255, 250));
+		panelCards.add(panelMusicos);
+		panelMusicos.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+		panelMusicos.setLayout(new BorderLayout(0, 0));
 
-		JLabel lbliconMusic = new JLabel("");
-		lbliconMusic.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoMusic.png")));
-		panelMusica.add(lbliconMusic, BorderLayout.WEST);
+		JLabel lblIconMusicos = new JLabel("");
+		lblIconMusicos.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoMusic.png")));
+		panelMusicos.add(lblIconMusicos, BorderLayout.WEST);
 
-		JLabel lblTextMusic = new JLabel("Top Gestores");
-		lblTextMusic.setBackground(new Color(240, 255, 240));
-		lblTextMusic.setForeground(new Color(51, 153, 102));
-		lblTextMusic.setFont(new Font("Arial", Font.BOLD, 16));
-		lblTextMusic.setHorizontalAlignment(SwingConstants.CENTER);
-		panelMusica.add(lblTextMusic, BorderLayout.CENTER);
+		JLabel lblTextMusicos = new JLabel("Top Musicos");
+		lblTextMusicos.setBackground(new Color(240, 255, 240));
+		lblTextMusicos.setForeground(new Color(51, 153, 102));
+		lblTextMusicos.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextMusicos.setHorizontalAlignment(SwingConstants.CENTER);
+		panelMusicos.add(lblTextMusicos, BorderLayout.CENTER);
 
-		JLabel lblarrow1 = new JLabel(">");
-		lblarrow1.setForeground(new Color(51, 153, 51));
-		lblarrow1.setFont(new Font("Arial", Font.BOLD, 18));
-		panelMusica.add(lblarrow1, BorderLayout.EAST);
+		JLabel lblArrow1 = new JLabel(">");
+		lblArrow1.setForeground(new Color(51, 153, 51));
+		lblArrow1.setFont(new Font("Arial", Font.BOLD, 18));
+		panelMusicos.add(lblArrow1, BorderLayout.EAST);
 
-		// Podcast
+		//Top Podcast
 		JPanel panelPodcast = new JPanel();
-		panelPodcast.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelPodcast.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				new VentanaEstadísticas("Top Podcast").setVisible(true);
+			public void mouseClicked(MouseEvent evento) {
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Podcast");
+				ventana.setControlador(controlador);
+				ventana.setVisible(true);
 				dispose();
+			}
+			public void mouseEntered(MouseEvent evento) {
+				panelPodcast.setBackground(new Color(220, 245, 220));
+			}
+			public void mouseExited(MouseEvent evento) {
+				panelPodcast.setBackground(new Color(245, 255, 250));
 			}
 		});
 		panelPodcast.setBackground(new Color(245, 255, 250));
@@ -183,55 +193,67 @@ public class VentanaMenuEstadisticas extends JFrame {
 		lblIconPodcast.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoPodcast.png")));
 		panelPodcast.add(lblIconPodcast, BorderLayout.WEST);
 
-		JLabel lblTextPoscast = new JLabel("Top Podcast");
-		lblTextPoscast.setForeground(new Color(51, 153, 102));
-		lblTextPoscast.setFont(new Font("Arial", Font.BOLD, 16));
-		lblTextPoscast.setHorizontalAlignment(SwingConstants.CENTER);
-		panelPodcast.add(lblTextPoscast, BorderLayout.CENTER);
+		JLabel lblTextPodcast = new JLabel("Top Podcast");
+		lblTextPodcast.setForeground(new Color(51, 153, 102));
+		lblTextPodcast.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextPodcast.setHorizontalAlignment(SwingConstants.CENTER);
+		panelPodcast.add(lblTextPodcast, BorderLayout.CENTER);
 
-		JLabel lblarrow2 = new JLabel(">");
-		lblarrow2.setForeground(new Color(51, 153, 51));
-		lblarrow2.setFont(new Font("Arial", Font.BOLD, 18));
-		panelPodcast.add(lblarrow2, BorderLayout.EAST);
+		JLabel lblArrow2 = new JLabel(">");
+		lblArrow2.setForeground(new Color(51, 153, 51));
+		lblArrow2.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPodcast.add(lblArrow2, BorderLayout.EAST);
 
-		// Escuchados
-		JPanel panelEscuchado= new JPanel();
-		panelEscuchado.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		//Top Escuchados
+		JPanel panelEscuchado = new JPanel();
 		panelEscuchado.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				new VentanaEstadísticas("Top Escuchados").setVisible(true);
+			public void mouseClicked(MouseEvent evento) {
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Escuchados");
+				ventana.setControlador(controlador);
+				ventana.setVisible(true);
 				dispose();
+			}
+			public void mouseEntered(MouseEvent evento) {
+				panelEscuchado.setBackground(new Color(220, 245, 220));
+			}
+			public void mouseExited(MouseEvent evento) {
+				panelEscuchado.setBackground(new Color(245, 255, 250));
 			}
 		});
 		panelEscuchado.setBackground(new Color(245, 255, 250));
 		panelEscuchado.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-		panelEscuchado.setLayout(new BorderLayout(0, 0));
 		panelCards.add(panelEscuchado);
+		panelEscuchado.setLayout(new BorderLayout(0, 0));
 
-		JLabel lblTopEscuchado = new JLabel();
-		lblTopEscuchado.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/TopPodcast.png")));
-		panelEscuchado.add(lblTopEscuchado, BorderLayout.WEST);
+		JLabel lblIconEscuchado = new JLabel("");
+		lblIconEscuchado.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/TopPodcast.png")));
+		panelEscuchado.add(lblIconEscuchado, BorderLayout.WEST);
 
-		JLabel lblEscuchados = new JLabel("Top Escuchados");
-		lblEscuchados.setForeground(new Color(51, 153, 102));
-		lblEscuchados.setFont(new Font("Arial", Font.BOLD, 16));
-		lblEscuchados.setHorizontalAlignment(SwingConstants.CENTER);
-		panelEscuchado.add(lblEscuchados, BorderLayout.CENTER);
-		
-		JLabel lblarrow3 = new JLabel(">");
-		lblarrow3.setForeground(new Color(51, 153, 51));
-		lblarrow3.setFont(new Font("Arial", Font.BOLD, 18));
-		panelEscuchado.add(lblarrow3, BorderLayout.EAST);
-		
-		//Playlist
+		JLabel lblTextEscuchados = new JLabel("Top Escuchados");
+		lblTextEscuchados.setForeground(new Color(51, 153, 102));
+		lblTextEscuchados.setFont(new Font("Arial", Font.BOLD, 16));
+		lblTextEscuchados.setHorizontalAlignment(SwingConstants.CENTER);
+		panelEscuchado.add(lblTextEscuchados, BorderLayout.CENTER);
+
+		JLabel lblArrow3 = new JLabel(">");
+		lblArrow3.setForeground(new Color(51, 153, 51));
+		lblArrow3.setFont(new Font("Arial", Font.BOLD, 18));
+		panelEscuchado.add(lblArrow3, BorderLayout.EAST);
+
+		//Top Playlist
 		JPanel panelPlaylist = new JPanel();
-		panelPlaylist.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		panelPlaylist.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				new VentanaEstadísticas("Top Playlist").setVisible(true);
+			public void mouseClicked(MouseEvent evento) {
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Playlist");
+				ventana.setControlador(controlador);
+				ventana.setVisible(true);
 				dispose();
+			}
+			public void mouseEntered(MouseEvent evento) {
+				panelPlaylist.setBackground(new Color(220, 245, 220));
+			}
+			public void mouseExited(MouseEvent evento) {
+				panelPlaylist.setBackground(new Color(245, 255, 250));
 			}
 		});
 		panelPlaylist.setBackground(new Color(245, 255, 250));
@@ -239,9 +261,9 @@ public class VentanaMenuEstadisticas extends JFrame {
 		panelCards.add(panelPlaylist);
 		panelPlaylist.setLayout(new BorderLayout(0, 0));
 
-		JLabel lblIconePlaylist = new JLabel();
-		lblIconePlaylist.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoPlaylist.png")));
-		panelPlaylist.add(lblIconePlaylist, BorderLayout.WEST);
+		JLabel lblIconPlaylist = new JLabel("");
+		lblIconPlaylist.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoPlaylist.png")));
+		panelPlaylist.add(lblIconPlaylist, BorderLayout.WEST);
 
 		JLabel lblTextPlaylist = new JLabel("Top Playlist");
 		lblTextPlaylist.setForeground(new Color(51, 153, 102));
@@ -249,12 +271,32 @@ public class VentanaMenuEstadisticas extends JFrame {
 		lblTextPlaylist.setHorizontalAlignment(SwingConstants.CENTER);
 		panelPlaylist.add(lblTextPlaylist, BorderLayout.CENTER);
 
-		JLabel lblarrow4 = new JLabel(">");
-		lblarrow4.setForeground(new Color(51, 153, 51));
-		lblarrow4.setFont(new Font("Arial", Font.BOLD, 18));
-		panelPlaylist.add(lblarrow4, BorderLayout.EAST);
-
+		JLabel lblArrow4 = new JLabel(">");
+		lblArrow4.setForeground(new Color(51, 153, 51));
+		lblArrow4.setFont(new Font("Arial", Font.BOLD, 18));
+		panelPlaylist.add(lblArrow4, BorderLayout.EAST);
 		
 	}
 
+	/**
+	 * Muestra el perfil del administrador activo.
+	 */
+	private void mostrarPerfil() {
+		String mensaje;
+		String titulo;
+		int tipo;
+
+		if(controlador ==null || controlador.getUsuarioActivo()== null){
+			mensaje = "No hay sesion activa";
+			titulo = "Error";
+			tipo = JOptionPane.ERROR_MESSAGE;
+		}else{
+			Usuario admin = controlador.getUsuarioActivo();
+			mensaje = "Usuario: " + admin.getUsername() + "\nNombre: " + admin.getNombre() + " " + admin.getApellido()
+					+ "\nIdioma: "  + admin.getIdioma() + "\nTipo: ADMINISTRADOR";
+			titulo = "Perfil de Administrador";
+			tipo =JOptionPane.INFORMATION_MESSAGE;
+		}
+		JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+	}
 }

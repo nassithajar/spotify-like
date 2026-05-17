@@ -1,248 +1,236 @@
 package Modelo.DAO;
 
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
-
-import Modelo.POO.Podcast;
-import Modelo.POO.Podcaster;
-import Modelo.UTILS.DBUtils;
-import Modelo.UTILS.SQL_Queries;
+import Modelo.POO.*;
+import Modelo.UTILS.*;
 
 public class PodcastDAO {
 
 	private ArtistaDAO artistaDAO = new ArtistaDAO();
 
-	// Insertar podcast (audio + podcast)
+	/**
+	 * Inserta un podcast en la base de datos.
+	 *
+	 * @param podcast podcast a insertar
+	 * @return true si se ha insertado correctamente
+	 */
 	public boolean insertar(Podcast podcast) {
-		boolean ok = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
+		boolean insertado = false;
+		Connection con = null;
+		CallableStatement st = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_INSERTAR_PODCAST);
-			stmt.setString(1, podcast.getTitulo());
-			stmt.setInt(2, podcast.getDuracion());
-			stmt.setString(3, podcast.getImagen());
-			stmt.setInt(4, podcast.getPodcaster().getIdArtista());
-			stmt.setString(5, podcast.getColaboradores());
-			stmt.executeUpdate();
-			ok = true;
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_INSERTAR_PODCAST);
+			st.setString(1, podcast.getTitulo());
+			st.setInt(2, podcast.getDuracion());
+			st.setString(3, podcast.getImagen());
+			st.setInt(4, podcast.getPodcaster().getIdArtista());
+			st.setString(5, podcast.getColaboradores());
+			st.executeUpdate();
+			insertado = true;
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO insertar: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO insertar: " + e.getMessage());
+		}finally{
+			cerrar(con, st, null);
 		}
-		return ok;
+
+		return insertado;
 	}
 
-	// Modificar podcast
+	/**
+	 * Modifica un podcast existente.
+	 *
+	 * @param podcast podcast con los nuevos datos (id obligatorio)
+	 * @return true si se ha modificado correctamente
+	 */
 	public boolean modificar(Podcast podcast) {
-		boolean ok = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
+		boolean modificado = false;
+		Connection con = null;
+		CallableStatement st = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_MODIFICAR_PODCAST);
-			stmt.setInt(1, podcast.getIdAudio());
-			stmt.setString(2, podcast.getTitulo());
-			stmt.setInt(3, podcast.getDuracion());
-			stmt.setString(4, podcast.getImagen());
-			stmt.setInt(5, podcast.getPodcaster().getIdArtista());
-			stmt.setString(6, podcast.getColaboradores());
-			stmt.executeUpdate();
-			ok = true;
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_MODIFICAR_PODCAST);
+			st.setInt(1, podcast.getIdAudio());
+			st.setString(2, podcast.getTitulo());
+			st.setInt(3, podcast.getDuracion());
+			st.setString(4, podcast.getImagen());
+			st.setInt(5, podcast.getPodcaster().getIdArtista());
+			st.setString(6, podcast.getColaboradores());
+			st.executeUpdate();
+			modificado = true;
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO modificar: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO modificar: " + e.getMessage());
+		}finally{
+			cerrar(con, st, null);
 		}
-		return ok;
+
+		return modificado;
 	}
 
-	// Borrar podcast (cascade en audio)
+	/**
+	 * Borra un podcast por su id.
+	 *
+	 * @param idAudio id del podcast
+	 * @return true si se ha borrado correctamente
+	 */
 	public boolean borrar(int idAudio) {
-		boolean ok = false;
-		Connection conn = null;
-		CallableStatement stmt = null;
+		boolean borrado = false;
+		Connection con = null;
+		CallableStatement st = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareCall(SQL_Queries.CALL_BORRAR_PODCAST);
-			stmt.setInt(1, idAudio);
-			stmt.executeUpdate();
-			ok = true;
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+			con = DBUtils.getConnection();
+			st = con.prepareCall(SQL_Queries.CALL_BORRAR_PODCAST);
+			st.setInt(1, idAudio);
+			st.executeUpdate();
+			borrado = true;
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO borrar: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO borrar: " + e.getMessage());
+		}finally{
+			cerrar(con, st, null);
 		}
-		return ok;
+
+		return borrado;
 	}
 
-	// Obtener podcast por id
+	/**
+	 * Devuelve un podcast por su id.
+	 *
+	 * @param idAudio id del podcast
+	 * @return podcast encontrado o null si no existe
+	 */
 	public Podcast obtenerPorId(int idAudio) {
 		Podcast podcast = null;
-		Connection conn = null;
-		PreparedStatement stmt = null;
+		Connection con = null;
+		PreparedStatement st = null;
 		ResultSet rs = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement(SQL_Queries.SELECT_PODCAST_BY_ID);
-			stmt.setInt(1, idAudio);
-			rs = stmt.executeQuery();
-			if (rs.next()) {
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.SELECT_PODCAST_BY_ID);
+			st.setInt(1, idAudio);
+			rs = st.executeQuery();
+
+			if(rs.next()){
 				podcast = mapearPodcast(rs);
 			}
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO obtenerPorId: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO obtenerPorId: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
+
 		return podcast;
 	}
 
-	// Lista de todos los podcasts
+	/**
+	 * Devuelve todos los podcasts de la base de datos.
+	 *
+	 * @return lista de podcasts
+	 */
 	public ArrayList<Podcast> obtenerTodos() {
-		ArrayList<Podcast> lista = new ArrayList<>();
-		Connection conn = null;
-		PreparedStatement stmt = null;
+		ArrayList<Podcast> lstPodcasts = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement st = null;
 		ResultSet rs = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement(SQL_Queries.SELECT_TODOS_PODCASTS);
-			rs = stmt.executeQuery();
-			while (rs.next()) {
-				lista.add(mapearPodcast(rs));
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.SELECT_TODOS_PODCASTS);
+			rs = st.executeQuery();
+
+			while(rs.next()){
+				lstPodcasts.add(mapearPodcast(rs));
 			}
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO obtenerTodos: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO obtenerTodos: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
-		return lista;
+
+		return lstPodcasts;
 	}
 
-	// Podcasts de un podcaster
+	/**
+	 * Devuelve todos los podcasts de un podcaster.
+	 *
+	 * @param idPodcaster id del podcaster
+	 * @return lista de podcasts del podcaster
+	 */
 	public ArrayList<Podcast> obtenerPorPodcaster(int idPodcaster) {
-		ArrayList<Podcast> lista = new ArrayList<>();
-		Connection conn = null;
-		PreparedStatement stmt = null;
+		ArrayList<Podcast> lstPodcasts = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement st = null;
 		ResultSet rs = null;
 
 		try {
-			conn = DBUtils.getConnection();
-			stmt = conn.prepareStatement(SQL_Queries.SELECT_PODCASTS_POR_PODCASTER);
-			stmt.setInt(1, idPodcaster);
-			rs = stmt.executeQuery();
-			while (rs.next()) {
-				lista.add(mapearPodcast(rs));
+			con = DBUtils.getConnection();
+			st = con.prepareStatement(SQL_Queries.SELECT_PODCASTS_POR_PODCASTER);
+			st.setInt(1, idPodcaster);
+			rs = st.executeQuery();
+
+			while(rs.next()){
+				lstPodcasts.add(mapearPodcast(rs));
 			}
-		} catch (SQLException sql) {
-			System.out.println("Error con BBDD " + sql.getMessage());
-		} catch (Exception e) {
-			System.out.println("Error generico " + e.getMessage());
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (stmt != null)
-					stmt.close();
-			} catch (Exception e) {
-			}
-			try {
-				if (conn != null)
-					conn.close();
-			} catch (Exception e) {
-			}
+
+		}catch(SQLException sql){
+			System.out.println("Error BBDD PodcastDAO obtenerPorPodcaster: " + sql.getMessage());
+		}catch(Exception e){
+			System.out.println("Error generico PodcastDAO obtenerPorPodcaster: " + e.getMessage());
+		}finally{
+			cerrar(con, st, rs);
 		}
-		return lista;
+
+		return lstPodcasts;
 	}
 
+	/**
+	 * Convierte una fila del ResultSet en un objeto Podcast.
+	 *
+	 * @param rs fila del resultado de la consulta
+	 * @return podcast mapeado
+	 * @throws SQLException si hay error al leer el ResultSet
+	 */
 	private Podcast mapearPodcast(ResultSet rs) throws SQLException {
 		Podcast podcast = new Podcast();
 		podcast.setIdAudio(rs.getInt("id_audio"));
 		podcast.setTitulo(rs.getString("titulo"));
 		podcast.setDuracion(rs.getInt("duracion"));
 		podcast.setImagen(rs.getString("imagen"));
+		podcast.setArchivoAudio(rs.getString("archivo_audio"));
 		podcast.setPodcaster((Podcaster) artistaDAO.obtenerPorId(rs.getInt("id_podcaster")));
-		podcast.setArchivoAudio(rs.getString("archivo_podcast"));
 		podcast.setColaboradores(rs.getString("colaboradores"));
 		return podcast;
+	}
+
+	/**
+	 * Cierra los recursos de base de datos de forma segura.
+	 *
+	 * @param con conexion a cerrar
+	 * @param st  sentencia a cerrar
+	 * @param rs resultado a cerrar
+	 */
+	private void cerrar(Connection con, Statement st, ResultSet rs) {
+		try { if(rs != null) rs.close(); } catch(Exception e) {}
+		try { if(st != null) st.close(); } catch(Exception e) {}
+		try { if(con != null) con.close(); } catch(Exception e) {}
 	}
 }
