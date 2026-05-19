@@ -9,18 +9,21 @@ import Modelo.UTILS.*;
 public class ArtistaDAO {
 
 	/**
-	 * Devuelve el top de musicos con su total de reproducciones, con filtros opcionales
-	 * de anio, mes y semana. Pasa 0 en cualquier parametro para ignorar ese filtro.
+	 * Devuelve el top de musicos con su total de reproducciones, con filtros
+	 * opcionales de anio, mes y semana. Pasa 0 en cualquier parametro para ignorar
+	 * ese filtro.
 	 *
 	 * @param anio   anio a filtrar (0 = todos)
 	 * @param mes    mes a filtrar (0 = todos)
 	 * @param semana semana ISO a filtrar (0 = todas)
-	 * @return lista de Object[] donde [0]=Musico, [1]=Integer (total reproducciones)
+	 * @return lista de Object[] donde [0]=Musico, [1]=Integer (total
+	 *         reproducciones)
 	 */
-	public ArrayList<Object[]> getTopMusicosFiltrado(int anio, int mes, int semana) {
+	public ArrayList<Object[]> getTopMusicosFiltrado(int anio, int mes, int semana){
+		
 		ArrayList<Object[]> lstResultados = new ArrayList<>();
 		Connection con = null;
-		PreparedStatement st = null;
+		PreparedStatement st =null;
 		ResultSet rs = null;
 
 		try {
@@ -34,7 +37,7 @@ public class ArtistaDAO {
 			st.setInt(6, semana);
 			rs = st.executeQuery();
 
-			while(rs.next()){
+			while (rs.next()) {
 				int idArtista = rs.getInt("id_artista");
 				String nombre = rs.getString("nombre");
 				String imagen = rs.getString("imagen");
@@ -45,21 +48,22 @@ public class ArtistaDAO {
 				int total = rs.getInt("total");
 
 				TipoMusico tipoMusico = null;
-				if(tipoStr != null){
+				if (tipoStr != null) {
 					try {
 						tipoMusico = TipoMusico.valueOf(tipoStr);
-					}catch(IllegalArgumentException ex){
+					} catch (IllegalArgumentException ex) {
 						tipoMusico = null;
 					}
 				}
 
 				Musico musico = new Musico(idArtista, nombre, imagen, genero, anioInicio, descripcion, tipoMusico);
-				lstResultados.add(new Object[]{ musico, Integer.valueOf(total) });
+				Object[] fila = new Object[] { musico, Integer.valueOf(total) };
+				lstResultados.add(fila);
 			}
 
-		}catch(Exception e){
+		} catch (Exception e) {
 			System.out.println("Error ArtistaDAO getTopMusicosFiltrado: " + e.getMessage());
-		}finally{
+		} finally {
 			cerrar(con, st, rs);
 		}
 
@@ -71,8 +75,9 @@ public class ArtistaDAO {
 	 *
 	 * @return lista de musicos disponibles
 	 */
-	public ArrayList<Musico> getMusicos() {
-		ArrayList<Musico> lstMusicos = new ArrayList<>();
+	public ArrayList< Musico> getMusicos() {
+		
+		ArrayList<Musico > lstMusicos = new ArrayList<>();
 		Connection con = null;
 		PreparedStatement st = null;
 		ResultSet rs = null;
@@ -82,7 +87,7 @@ public class ArtistaDAO {
 			st = con.prepareStatement(SQL_Queries.SELECT_MUSICOS);
 			rs = st.executeQuery();
 
-			while(rs.next()){
+			while (rs.next()) {
 				int idArtista = rs.getInt("id_artista");
 				String nombre = rs.getString("nombre");
 				String imagen = rs.getString("imagen");
@@ -97,13 +102,13 @@ public class ArtistaDAO {
 				lstMusicos.add(musico);
 			}
 
-		}catch(Exception e){
+		} catch (Exception e) {
 			System.out.println("Error ArtistaDAO getMusicos: " + e.getMessage());
-		}finally{
+		} finally {
 			cerrar(con, st, rs);
 		}
 
-		return lstMusicos;
+	return lstMusicos;
 	}
 
 	/**
@@ -113,6 +118,7 @@ public class ArtistaDAO {
 	 * @return total de reproducciones
 	 */
 	public int getReproduccionesArtista(int idArtista) {
+		
 		int total = 0;
 		Connection con = null;
 		PreparedStatement st = null;
@@ -124,11 +130,11 @@ public class ArtistaDAO {
 			st.setInt(1, idArtista);
 			rs = st.executeQuery();
 
-			if(rs.next()){
+			if (rs.next()) {
 				total = rs.getInt("total");
 			}
 
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error ArtistaDAO getReproduccionesArtista: " + e.getMessage());
 		}finally{
 			cerrar(con, st, rs);
@@ -138,12 +144,13 @@ public class ArtistaDAO {
 	}
 
 	/**
-	 * Devuelve un artista por su id.
+	 * Devuelve un artista por su id como Musico.
 	 *
 	 * @param idArtista id del artista
 	 * @return artista encontrado o null si no existe
 	 */
 	public Artista getArtistaById(int idArtista) {
+		
 		Artista artista = null;
 		Connection con = null;
 		PreparedStatement st = null;
@@ -155,7 +162,7 @@ public class ArtistaDAO {
 			st.setInt(1, idArtista);
 			rs = st.executeQuery();
 
-			if(rs.next()){
+			if (rs.next()) {
 				int id = rs.getInt("id_artista");
 				String nombre = rs.getString("nombre");
 				String imagen = rs.getString("imagen");
@@ -168,13 +175,13 @@ public class ArtistaDAO {
 				artista = new Musico(id, nombre, imagen, genero, anioInicio, descripcion, tipoMusico);
 			}
 
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error ArtistaDAO getArtistaById: " + e.getMessage());
-		}finally{
+		}finally {
 			cerrar(con, st, rs);
 		}
 
-		return artista;
+	return artista;
 	}
 
 	/**
@@ -183,7 +190,7 @@ public class ArtistaDAO {
 	 * @param idArtista id del artista
 	 * @return lista de titulos con anio de publicacion
 	 */
-	public ArrayList<String> getAlbumesPorArtista(int idArtista) {
+	public ArrayList<String > getAlbumesPorArtista(int idArtista) {
 		ArrayList<String> lstAlbumes = new ArrayList<>();
 		Connection con = null;
 		PreparedStatement st = null;
@@ -195,13 +202,14 @@ public class ArtistaDAO {
 			st.setInt(1, idArtista);
 			rs = st.executeQuery();
 
-			while(rs.next()){
+			while (rs.next()){
+				
 				String titulo = rs.getString("titulo");
 				int anioPublicacion = rs.getInt("anio_publicacion");
 				lstAlbumes.add(titulo + " (" + anioPublicacion + ")");
 			}
 
-		}catch(Exception e){
+		} catch (Exception e) {
 			System.out.println("Error ArtistaDAO getAlbumesPorArtista: " + e.getMessage());
 		}finally{
 			cerrar(con, st, rs);
@@ -215,30 +223,30 @@ public class ArtistaDAO {
 	 *
 	 * @return lista de podcasters
 	 */
-	public ArrayList<Podcaster> obtenerPodcasters() {
-		ArrayList<Podcaster> lstPodcasters = new ArrayList<>();
+	public ArrayList<Podcaster > obtenerPodcasters() {
+		ArrayList< Podcaster> lstPodcasters = new ArrayList<>();
 		Connection con = null;
 		PreparedStatement st = null;
 		ResultSet rs = null;
 
-		try {
+		try{
 			con = DBUtils.getConnection();
 			st = con.prepareStatement(SQL_Queries.SELECT_PODCASTERS);
 			rs = st.executeQuery();
 
-			while(rs.next()){
+			while (rs.next()) {
 				lstPodcasters.add((Podcaster) mapearArtista(rs));
 			}
 
-		}catch(SQLException sql){
+		} catch(SQLException sql) {
 			System.out.println("Error BBDD ArtistaDAO obtenerPodcasters: " + sql.getMessage());
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error generico ArtistaDAO obtenerPodcasters: " + e.getMessage());
 		}finally{
 			cerrar(con, st, rs);
 		}
 
-		return lstPodcasters;
+	return lstPodcasters;
 	}
 
 	/**
@@ -248,10 +256,10 @@ public class ArtistaDAO {
 	 * @return artista encontrado o null si no existe
 	 */
 	public Artista obtenerPorId(int idArtista) {
-		Artista artista = null;
+		Artista artista =null;
 		Connection con = null;
 		PreparedStatement st = null;
-		ResultSet rs = null;
+		ResultSet rs =null;
 
 		try {
 			con = DBUtils.getConnection();
@@ -259,10 +267,10 @@ public class ArtistaDAO {
 			st.setInt(1, idArtista);
 			rs = st.executeQuery();
 
-			if(rs.next()){
+			if (rs.next()) {
 				int anioInicio = rs.getInt("anio_inicio");
 
-				if("MUSICO".equals(rs.getString("tipo"))){
+				if ("MUSICO".equals(rs.getString("tipo"))) {
 					Musico musico = new Musico();
 					musico.setIdArtista(rs.getInt("id_artista"));
 					musico.setNombre(rs.getString("nombre"));
@@ -283,13 +291,13 @@ public class ArtistaDAO {
 				}
 			}
 
-		}catch(Exception e){
+		} catch(Exception e) {
 			System.out.println("Error ArtistaDAO obtenerPorId: " + e.getMessage());
-		}finally{
+		}finally {
 			cerrar(con, st, rs);
 		}
 
-		return artista;
+	return artista;
 	}
 
 	/**
@@ -298,8 +306,8 @@ public class ArtistaDAO {
 	 * @param artista artista a insertar
 	 * @return true si se ha insertado correctamente
 	 */
-	public boolean insertar(Artista artista) {
-		boolean insertado = false;
+	public boolean  insertar(Artista  artista) {
+		boolean insertado = false ;
 		Connection con = null;
 		CallableStatement st = null;
 
@@ -315,9 +323,10 @@ public class ArtistaDAO {
 
 			if(artista instanceof Musico){
 				Musico musico = (Musico) artista;
-				if(musico.getTipomusic() != null){
+				
+				if (musico.getTipomusic() !=null) {
 					st.setString(7, musico.getTipomusic().name());
-				}else{
+				} else {
 					st.setNull(7, java.sql.Types.VARCHAR);
 				}
 			}else{
@@ -327,9 +336,9 @@ public class ArtistaDAO {
 			st.executeUpdate();
 			insertado = true;
 
-		}catch(SQLException sql){
+		} catch(SQLException sql) {
 			System.out.println("Error BBDD insertar artista: " + sql.getMessage());
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error generico insertar artista: " + e.getMessage());
 		}finally{
 			cerrar(con, st, null);
@@ -345,9 +354,9 @@ public class ArtistaDAO {
 	 * @return true si se ha modificado correctamente
 	 */
 	public boolean modificar(Artista artista) {
-		boolean modificado = false;
+		boolean modificado =false;
 		Connection con = null;
-		CallableStatement st = null;
+		CallableStatement st = null ;
 
 		try {
 			con = DBUtils.getConnection();
@@ -359,29 +368,30 @@ public class ArtistaDAO {
 			st.setInt(5, artista.getAnioInicio());
 			st.setString(6, artista.getDescripcion());
 
-			if(artista instanceof Musico){
+			if (artista instanceof Musico) {
 				Musico musico = (Musico) artista;
-				if(musico.getTipomusic() != null){
+				
+				if (musico.getTipomusic() != null){
 					st.setString(7, musico.getTipomusic().name());
-				}else{
+				}else {
 					st.setNull(7, java.sql.Types.VARCHAR);
 				}
-			}else{
+			}else {
 				st.setNull(7, java.sql.Types.VARCHAR);
 			}
 
 			st.executeUpdate();
-			modificado = true;
+			modificado =true;
 
-		}catch(SQLException sql){
+		} catch (SQLException sql) {
 			System.out.println("Error BBDD modificar artista: " + sql.getMessage());
-		}catch(Exception e){
+		} catch (Exception e) {
 			System.out.println("Error generico modificar artista: " + e.getMessage());
 		}finally{
 			cerrar(con, st, null);
 		}
 
-		return modificado;
+	return modificado;
 	}
 
 	/**
@@ -402,9 +412,9 @@ public class ArtistaDAO {
 			st.executeUpdate();
 			borrado = true;
 
-		}catch(SQLException sql){
+		}catch (SQLException sql) {
 			System.out.println("Error BBDD borrar artista: " + sql.getMessage());
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error generico borrar artista: " + e.getMessage());
 		}finally{
 			cerrar(con, st, null);
@@ -418,28 +428,29 @@ public class ArtistaDAO {
 	 *
 	 * @return id del ultimo artista o -1 si no hay ninguno
 	 */
-	public int getUltimoId() {
+	public int  getUltimoId() {
+		
 		int idUltimo = -1;
 		Connection con = null;
 		PreparedStatement st = null;
 		ResultSet rs = null;
 
-		try {
+		try{
 			con = DBUtils.getConnection();
 			st = con.prepareStatement(SQL_Queries.GET_ULTIMO_ID_ARTISTA);
 			rs = st.executeQuery();
 
-			if(rs.next()){
+			if (rs.next()) {
 				idUltimo = rs.getInt(1);
 			}
 
-		}catch(Exception e){
-			System.out.println("Error ArtistaDAO getUltimoId: " + e.getMessage());
-		}finally{
+		} catch (Exception e) {
+			System.out.println("Error ArtistaDAO  getUltimoId: " + e.getMessage());
+		} finally {
 			cerrar(con, st, rs);
 		}
 
-		return idUltimo;
+	return idUltimo;
 	}
 
 	/**
@@ -449,7 +460,8 @@ public class ArtistaDAO {
 	 * @return artista mapeado
 	 * @throws SQLException si hay error al leer el ResultSet
 	 */
-	private Artista mapearArtista(ResultSet rs) throws SQLException {
+	private Artista mapearArtista(ResultSet  rs) throws SQLException {
+		
 		Artista artista = null;
 		int id = rs.getInt("id_artista");
 		String nombre = rs.getString("nombre");
@@ -459,12 +471,13 @@ public class ArtistaDAO {
 		String descripcion = rs.getString("descripcion");
 		String tipo = rs.getString("tipo");
 
-		if("MUSICO".equals(tipo)){
+		if ("MUSICO".equals(tipo) ) {
 			String tipoMusicoStr = rs.getString("tipo_musico");
 			TipoMusico tipoMusico;
-			if(tipoMusicoStr != null){
+			
+			if (tipoMusicoStr !=null) {
 				tipoMusico = TipoMusico.valueOf(tipoMusicoStr);
-			}else{
+			}else {
 				tipoMusico = TipoMusico.SOLISTA;
 			}
 			artista = new Musico(id, nombre, imagen, genero, anioInicio, descripcion, tipoMusico);
@@ -483,8 +496,20 @@ public class ArtistaDAO {
 	 * @param rs  resultado a cerrar
 	 */
 	private void cerrar(Connection con, Statement st, ResultSet rs) {
-		try { if(rs != null) rs.close(); } catch(Exception e) {}
-		try { if(st != null) st.close(); } catch(Exception e) {}
-		try { if(con != null) con.close(); } catch(Exception e) {}
+		try {
+			if (rs != null)
+				rs.close();
+		} catch (Exception e) {
+		}
+		try {
+			if (st != null)
+				st.close();
+		} catch (Exception e) {
+		}
+		try {
+			if (con != null)
+				con.close();
+		} catch (Exception e) {
+		}
 	}
 }

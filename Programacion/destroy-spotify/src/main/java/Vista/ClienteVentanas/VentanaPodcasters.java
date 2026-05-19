@@ -30,7 +30,7 @@ public class VentanaPodcasters extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Podcasters");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 750);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -228,8 +228,9 @@ public class VentanaPodcasters extends JFrame {
 		panelFoto.add(lblImage, BorderLayout.CENTER);
 
 		listaPodcasters.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				if(evento.getClickCount() ==2){
+				if(evento.getClickCount() == 2){
 					int indice = listaPodcasters.getSelectedIndex();
 
 					if(indice != -1 && lstPodcasters !=null && !lstPodcasters.isEmpty()){
@@ -243,6 +244,7 @@ public class VentanaPodcasters extends JFrame {
 		});
 
 		listaPodcasters.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
 				int indice = listaPodcasters.getSelectedIndex();
 
@@ -303,7 +305,8 @@ public class VentanaPodcasters extends JFrame {
 	 * @return controlador compartido
 	 */
 	public Controlador getControlador() {
-		return controlador;
+		Controlador controladorActual = this.controlador;
+		return controladorActual;
 	}
 
 	/**

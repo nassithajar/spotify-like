@@ -84,7 +84,8 @@ public class VentanaMenuAdmin extends JFrame {
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controlador.cerrarSesion();
-				new VentanaLogin(controlador).setVisible(true);
+				VentanaLogin ventanaLogin = new VentanaLogin(controlador);
+				ventanaLogin.setVisible(true);
 				dispose();
 			}
 		});
@@ -128,13 +129,17 @@ public class VentanaMenuAdmin extends JFrame {
 		//Musica
 		JPanel panelMusica = new JPanel();
 		panelMusica.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaGestionMusica(controlador).setVisible(true);
+				VentanaGestionMusica ventanaGestionMusica = new VentanaGestionMusica(controlador);
+				ventanaGestionMusica.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelMusica.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelMusica.setBackground(new Color(245, 255, 250));
 			}
@@ -163,13 +168,17 @@ public class VentanaMenuAdmin extends JFrame {
 		//Podcast
 		JPanel panelPodcast = new JPanel();
 		panelPodcast.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaGestionPodcast(controlador).setVisible(true);
+				VentanaGestionPodcast ventanaGestionPodcast = new VentanaGestionPodcast(controlador);
+				ventanaGestionPodcast.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelPodcast.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelPodcast.setBackground(new Color(245, 255, 250));
 			}
@@ -197,13 +206,17 @@ public class VentanaMenuAdmin extends JFrame {
 		//Estadisticas
 		JPanel panelEstadisticas = new JPanel();
 		panelEstadisticas.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaMenuEstadisticas(controlador).setVisible(true);
+				VentanaMenuEstadisticas ventanaMenuEstadisticas = new VentanaMenuEstadisticas(controlador);
+				ventanaMenuEstadisticas.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelEstadisticas.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelEstadisticas.setBackground(new Color(245, 255, 250));
 			}

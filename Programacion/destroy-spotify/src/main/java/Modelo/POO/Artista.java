@@ -13,7 +13,6 @@ public abstract class Artista {
 	
 	public Artista() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	public Artista(int idArtista, String nombre, String imagen, String genero,int anioInicio, String descripcion, TipoArtista tipo) {
@@ -76,10 +75,6 @@ public abstract class Artista {
 
 	public TipoArtista getTipo() {
 		return tipo;
-	}
-
-	public void setTipo(TipoArtista tipo) {
-		this.tipo = tipo;
 	}
 
 	@Override

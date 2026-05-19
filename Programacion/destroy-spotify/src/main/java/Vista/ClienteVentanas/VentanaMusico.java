@@ -17,9 +17,10 @@ public class VentanaMusico extends JFrame {
 	private Musico musicoSeleccionado;
 
 	/**
-	 * Constructor con Controlador y Musico. Inicializa y construye todos los componentes visuales.
+	 * Constructor con Controlador y Musico. Inicializa y construye todos los
+	 * componentes visuales.
 	 *
-	 * @param controlador controlador compartido
+	 * @param controlador        controlador compartido
 	 * @param musicoSeleccionado musico a mostrar
 	 */
 	public VentanaMusico(Controlador controlador, Musico musicoSeleccionado) {
@@ -27,10 +28,11 @@ public class VentanaMusico extends JFrame {
 		this.setMusicoSeleccionado(musicoSeleccionado);
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Musico");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 750);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -58,9 +60,9 @@ public class VentanaMusico extends JFrame {
 		panelHeader.add(lblIconMusic, BorderLayout.WEST);
 
 		String nombreUsuario = "Usuario";
-			if(controlador.getUsuarioActivo() !=null){
-				nombreUsuario = controlador.getUsuarioActivo().getNombre();
-			}
+		if (controlador.getUsuarioActivo() != null) {
+			nombreUsuario = controlador.getUsuarioActivo().getNombre();
+		}
 
 		JLabel lblIconUser = new JLabel(nombreUsuario);
 		lblIconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
@@ -82,11 +84,12 @@ public class VentanaMusico extends JFrame {
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
-		//Atras
+		// Atras
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMusicos(controlador).setVisible(true);
+				VentanaMusicos ventanaMusicos = new VentanaMusicos(controlador);
+				ventanaMusicos.setVisible(true);
 				dispose();
 			}
 		});
@@ -103,7 +106,7 @@ public class VentanaMusico extends JFrame {
 		panelFooter.add(panelFooterRight, BorderLayout.EAST);
 		panelFooterRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 
-		//Perfil
+		// Perfil
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -132,6 +135,7 @@ public class VentanaMusico extends JFrame {
 		panelLeftCenter.add(panelHeaderLeftCenter, BorderLayout.NORTH);
 		panelHeaderLeftCenter.setLayout(new BoxLayout(panelHeaderLeftCenter, BoxLayout.X_AXIS));
 
+		// Lista de albumes
 		JLabel lblAlbumes = new JLabel("Lista de Albumes");
 		lblAlbumes.setAlignmentY(Component.TOP_ALIGNMENT);
 		lblAlbumes.setAlignmentX(Component.RIGHT_ALIGNMENT);
@@ -145,27 +149,45 @@ public class VentanaMusico extends JFrame {
 		ArrayList<Album> lstAlbumes = controlador.getAlbumesArtista(musicoSeleccionado.getIdArtista());
 		List listaAlbumes = new List();
 
-		if(lstAlbumes.isEmpty()){
+		if (lstAlbumes.isEmpty()) {
 			listaAlbumes.add("No hay Albumes");
-		}else{
-			for(Album album : lstAlbumes ) {
+		} else {
+			for (Album album : lstAlbumes) {
 				int numCanciones = controlador.getCancionesAlbum(album.getIdAlbum()).size();
-				listaAlbumes.add(album.getTitulo() + " - " + album.getAnioPublicacion() + " - " + numCanciones + " canciones ");
+				listaAlbumes.add(
+						album.getTitulo() + " - " + album.getAnioPublicacion() + " - " + numCanciones + " canciones ");
 			}
 		}
 
 		listaAlbumes.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				
-				if(evento.getClickCount()== 2){
+				if (evento.getClickCount() == 2) {
 					int indice = listaAlbumes.getSelectedIndex();
 
-					if(indice != -1 && !lstAlbumes.isEmpty()){
+					if (indice != -1 && !lstAlbumes.isEmpty()) {
 						Album albumSeleccionado = lstAlbumes.get(indice);
-						new VentanaAlbum(controlador, albumSeleccionado).setVisible(true);
+						VentanaAlbum ventanaAlbum = new VentanaAlbum(controlador, albumSeleccionado);
+						ventanaAlbum.setVisible(true);
 						dispose();
 					}
 				}
+			}
+
+			@Override
+			public void mouseEntered(MouseEvent evento) {
+			}
+
+			@Override
+			public void mouseExited(MouseEvent evento) {
+			}
+
+			@Override
+			public void mousePressed(MouseEvent evento) {
+			}
+
+			@Override
+			public void mouseReleased(MouseEvent evento) {
 			}
 		});
 		scrollPane.add(listaAlbumes, BorderLayout.CENTER);
@@ -229,7 +251,7 @@ public class VentanaMusico extends JFrame {
 		panelInfoCenter.add(lblDescripcion);
 
 		String descripcionMusico = musicoSeleccionado.getDescripcion();
-		if(descripcionMusico == null){
+		if (descripcionMusico == null) {
 			descripcionMusico = "";
 		}
 
@@ -265,16 +287,16 @@ public class VentanaMusico extends JFrame {
 		lblImage.setHorizontalAlignment(SwingConstants.CENTER);
 
 		String ruta = "/images/musicos/" + musicoSeleccionado.getImagen();
-			if(VentanaMusico.class.getResource(ruta) != null){
-				ImageIcon icon = new ImageIcon(VentanaMusico.class.getResource(ruta));
-				Image img = icon.getImage();
-				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
-				lblImage.setIcon(new ImageIcon(imgEscalada));
-			}else{
-				lblImage.setText("Imagen no disponible");
-			}
+		if (VentanaMusico.class.getResource(ruta) != null) {
+			ImageIcon icon = new ImageIcon(VentanaMusico.class.getResource(ruta));
+			Image img = icon.getImage();
+			Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
+			lblImage.setIcon(new ImageIcon(imgEscalada));
+		} else {
+			lblImage.setText("Imagen no disponible");
+		}
 
-	panelFoto.add(lblImage, BorderLayout.CENTER);
+		panelFoto.add(lblImage, BorderLayout.CENTER);
 	}
 
 	/**
@@ -283,7 +305,8 @@ public class VentanaMusico extends JFrame {
 	 * @return controlador compartido
 	 */
 	public Controlador getControlador() {
-		return controlador;
+		Controlador controladorActual = this.controlador;
+		return controladorActual;
 	}
 
 	/**
@@ -301,7 +324,8 @@ public class VentanaMusico extends JFrame {
 	 * @return musico seleccionado
 	 */
 	public Musico getMusicoSeleccionado() {
-		return musicoSeleccionado;
+		Musico musico = this.musicoSeleccionado;
+		return musico;
 	}
 
 	/**
@@ -322,19 +346,19 @@ public class VentanaMusico extends JFrame {
 		int tipo;
 
 		Cliente cliente = controlador.getClienteActivo();
-		if(cliente == null){
+		
+		if (cliente == null) {
 			mensaje = "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername();
 			titulo = "Perfil";
 			tipo = JOptionPane.INFORMATION_MESSAGE;
-		}else{
+		} else {
 			String tipoCliente = "FREE";
-			if(cliente.getTipo() == TipoUsuario.PREMIUM){
+			
+			if (cliente.getTipo() == TipoUsuario.PREMIUM) {
 				tipoCliente = "PREMIUM";
 			}
-			mensaje = "Nombre: " + cliente.getNombre() + " " + cliente.getApellido() + "\n"
-					+ "Usuario: " + cliente.getUsername() + "\n"
-					+ "Idioma: " + cliente.getIdioma() + "\n"
-					+ "Tipo: " + tipoCliente;
+			mensaje = "Nombre: " + cliente.getNombre() + " " + cliente.getApellido() + "\n" + "Usuario: "
+					+ cliente.getUsername() + "\n" + "Idioma: " + cliente.getIdioma() + "\n" + "Tipo: " + tipoCliente;
 			titulo = "Perfil";
 			tipo = JOptionPane.INFORMATION_MESSAGE;
 		}

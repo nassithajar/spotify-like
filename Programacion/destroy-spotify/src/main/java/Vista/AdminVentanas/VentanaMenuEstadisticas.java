@@ -90,7 +90,8 @@ public class VentanaMenuEstadisticas extends JFrame {
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuAdmin(controlador).setVisible(true);
+				VentanaMenuAdmin ventanaMenuAdmin = new VentanaMenuAdmin(controlador);
+				ventanaMenuAdmin.setVisible(true);
 				dispose();
 			}
 		});
@@ -134,15 +135,18 @@ public class VentanaMenuEstadisticas extends JFrame {
 		//Top Musicos
 		JPanel panelMusicos = new JPanel();
 		panelMusicos.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Musicos");
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Musicos Escuchados");
 				ventana.setControlador(controlador);
 				ventana.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelMusicos.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelMusicos.setBackground(new Color(245, 255, 250));
 			}
@@ -156,7 +160,7 @@ public class VentanaMenuEstadisticas extends JFrame {
 		lblIconMusicos.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoMusic.png")));
 		panelMusicos.add(lblIconMusicos, BorderLayout.WEST);
 
-		JLabel lblTextMusicos = new JLabel("Top Musicos");
+		JLabel lblTextMusicos = new JLabel("Top Musicos Escuchados");
 		lblTextMusicos.setBackground(new Color(240, 255, 240));
 		lblTextMusicos.setForeground(new Color(51, 153, 102));
 		lblTextMusicos.setFont(new Font("Arial", Font.BOLD, 16));
@@ -171,15 +175,18 @@ public class VentanaMenuEstadisticas extends JFrame {
 		//Top Podcast
 		JPanel panelPodcast = new JPanel();
 		panelPodcast.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Podcast");
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Podcasts Escuchados");
 				ventana.setControlador(controlador);
 				ventana.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelPodcast.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelPodcast.setBackground(new Color(245, 255, 250));
 			}
@@ -193,7 +200,7 @@ public class VentanaMenuEstadisticas extends JFrame {
 		lblIconPodcast.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/iconoPodcast.png")));
 		panelPodcast.add(lblIconPodcast, BorderLayout.WEST);
 
-		JLabel lblTextPodcast = new JLabel("Top Podcast");
+		JLabel lblTextPodcast = new JLabel("Top Podcasts Escuchados");
 		lblTextPodcast.setForeground(new Color(51, 153, 102));
 		lblTextPodcast.setFont(new Font("Arial", Font.BOLD, 16));
 		lblTextPodcast.setHorizontalAlignment(SwingConstants.CENTER);
@@ -207,15 +214,18 @@ public class VentanaMenuEstadisticas extends JFrame {
 		//Top Escuchados
 		JPanel panelEscuchado = new JPanel();
 		panelEscuchado.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Escuchados");
+				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Canciones escuchadas");
 				ventana.setControlador(controlador);
 				ventana.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelEscuchado.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelEscuchado.setBackground(new Color(245, 255, 250));
 			}
@@ -229,7 +239,7 @@ public class VentanaMenuEstadisticas extends JFrame {
 		lblIconEscuchado.setIcon(new ImageIcon(VentanaMenuEstadisticas.class.getResource("/images/icones/TopPodcast.png")));
 		panelEscuchado.add(lblIconEscuchado, BorderLayout.WEST);
 
-		JLabel lblTextEscuchados = new JLabel("Top Escuchados");
+		JLabel lblTextEscuchados = new JLabel("Top Canciones escuchadas");
 		lblTextEscuchados.setForeground(new Color(51, 153, 102));
 		lblTextEscuchados.setFont(new Font("Arial", Font.BOLD, 16));
 		lblTextEscuchados.setHorizontalAlignment(SwingConstants.CENTER);
@@ -243,15 +253,18 @@ public class VentanaMenuEstadisticas extends JFrame {
 		//Top Playlist
 		JPanel panelPlaylist = new JPanel();
 		panelPlaylist.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
 				VentanaEstadísticas ventana = new VentanaEstadísticas("Top Playlist");
 				ventana.setControlador(controlador);
 				ventana.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelPlaylist.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelPlaylist.setBackground(new Color(245, 255, 250));
 			}

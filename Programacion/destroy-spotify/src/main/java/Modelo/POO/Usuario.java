@@ -40,10 +40,6 @@ public abstract class Usuario {
 		return idUsuario;
 	}
 
-	public void setIdUsuario(int idUsuario) {
-		this.idUsuario = idUsuario;
-	}
-
 	public String getNombre() {
 		return nombre;
 	}
@@ -90,14 +86,6 @@ public abstract class Usuario {
 
 	public void setFechaNacimiento(LocalDate fechaNacimiento) {
 		this.fechaNacimiento = fechaNacimiento;
-	}
-
-	public int getEdad() {
-		return edad;
-	}
-
-	public void setEdad(int edad) {
-		this.edad = edad;
 	}
 
 	public LocalDate getFechaRegistro() {

@@ -84,11 +84,12 @@ public class VentanaMusicos extends JFrame {
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 		
-		//Atras 
+		//Atras
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenu(controlador).setVisible(true);
+				VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+				ventanaMenu.setVisible(true);
 				dispose();
 			}
 		});
@@ -151,8 +152,8 @@ public class VentanaMusicos extends JFrame {
 
 		listMusicos = new JList<String>(modeloMusicos);
 		listMusicos.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				
 				if(evento.getClickCount() == 2){
 					abrirMusicoSeleccionado();
 				}
@@ -191,9 +192,10 @@ public class VentanaMusicos extends JFrame {
 	private void abrirMusicoSeleccionado() {
 		int indice = listMusicos.getSelectedIndex();
 
-		if(indice >= 0 && indice< lstMusicos.size()){
+		if(indice >= 0 && indice < lstMusicos.size()){
 			Musico musicoSeleccionado = lstMusicos.get(indice);
-			new VentanaMusico(controlador, musicoSeleccionado).setVisible(true);
+			VentanaMusico ventanaMusico = new VentanaMusico(controlador, musicoSeleccionado);
+			ventanaMusico.setVisible(true);
 			dispose();
 		}
 	}

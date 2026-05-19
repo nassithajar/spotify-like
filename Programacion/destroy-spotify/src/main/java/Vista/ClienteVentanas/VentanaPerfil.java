@@ -8,6 +8,7 @@ import Modelo.POO.Usuario;
 
 import java.awt.*;
 import java.time.LocalDate;
+import java.time.Period;
 
 public class VentanaPerfil extends JFrame {
 
@@ -18,7 +19,7 @@ public class VentanaPerfil extends JFrame {
 
 	private JTextField txtNombre;
 	private JTextField txtApellido;
-	private JTextField txtIdioma;
+	private JComboBox<String> comboIdioma;
 	private JTextField txtUsername;
 	private JPasswordField txtPassword;
 	private JTextField txtFechaNacimiento;
@@ -28,6 +29,11 @@ public class VentanaPerfil extends JFrame {
 
 	private Usuario usuario;
 
+	/**
+	 * Constructor con Controlador. Inicializa y construye todos los componentes visuales del perfil.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public VentanaPerfil(Controlador controlador) {
 		this.setControlador(controlador);
 		this.usuario = controlador.getUsuarioActivo();
@@ -38,14 +44,14 @@ public class VentanaPerfil extends JFrame {
 				VentanaMenu.class.getResource("/images/icones/profil.png")));
 		setTitle("Perfil");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 612, 505);
+		setBounds(100, 100, 800, 750);
 
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-		// HEADER
+//CABECERA ---------------------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(new Color(46, 139, 87));
 		panelHeader.setPreferredSize(new Dimension(0, 70));
@@ -78,7 +84,7 @@ public class VentanaPerfil extends JFrame {
 		lblUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(lblUser, BorderLayout.EAST);
 
-		// CENTRO
+//CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBackground(new Color(240, 240, 240));
 		panelCentro.setBorder(BorderFactory.createEmptyBorder(20, 80, 20, 80));
@@ -106,8 +112,8 @@ public class VentanaPerfil extends JFrame {
 		lblIdioma.setForeground(new Color(51, 153, 102));
 		panelCentro.add(lblIdioma);
 
-		txtIdioma = new JTextField();
-		panelCentro.add(txtIdioma);
+		comboIdioma = new JComboBox<>(new String[]{"Español", "English", "Euskara"});
+		panelCentro.add(comboIdioma);
 
 		JLabel lblUsername = new JLabel("Username:");
 		lblUsername.setFont(new Font("Arial", Font.BOLD, 13));
@@ -162,7 +168,7 @@ public class VentanaPerfil extends JFrame {
 		txtTipo.setEditable(false);
 		panelCentro.add(txtTipo);
 
-		// FOOTER
+//FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -199,24 +205,31 @@ public class VentanaPerfil extends JFrame {
 		btnPremium.setPreferredSize(new Dimension(160, 35));
 		panelRight.add(btnPremium);
 
-		// CARGAR DATOS
+//CARGAR DATOS
 		if (usuario == null) {
 			JOptionPane.showMessageDialog(this, "No hay usuario activo");
 		} else {
 			txtNombre.setText(usuario.getNombre());
 			txtApellido.setText(usuario.getApellido());
-			txtIdioma.setText(usuario.getIdioma());
+			comboIdioma.setSelectedItem(usuario.getIdioma());
 			txtUsername.setText(usuario.getUsername());
 			txtPassword.setText(usuario.getPassword());
 			txtFechaNacimiento.setText(String.valueOf(usuario.getFechaNacimiento()));
-			txtEdad.setText(String.valueOf(usuario.getEdad()));
+			int edad;
+			if(usuario.getFechaNacimiento() != null) {
+				edad = Period.between(usuario.getFechaNacimiento(), LocalDate.now()).getYears();
+			} else {
+				edad = 0;
+			}
+			txtEdad.setText(String.valueOf(edad));
 			txtFechaRegistro.setText(String.valueOf(usuario.getFechaRegistro()));
 			txtTipo.setText(String.valueOf(usuario.getTipo()));
 		}
 
-		// LISTENERS
+//Atras
 		btnAtras.addActionListener(e -> {
-			new VentanaMenu(controlador).setVisible(true);
+			VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+			ventanaMenu.setVisible(true);
 			dispose();
 		});
 
@@ -226,10 +239,10 @@ public class VentanaPerfil extends JFrame {
 			} else {
 				String nombre = txtNombre.getText().trim();
 				String apellido = txtApellido.getText().trim();
-				String idioma = txtIdioma.getText().trim();
+				String idioma = (String) comboIdioma.getSelectedItem();
 				String password = new String(txtPassword.getPassword()).trim();
 
-				if (nombre.isEmpty() || apellido.isEmpty() || idioma.isEmpty() || password.isEmpty()) {
+				if(nombre.isEmpty() || apellido.isEmpty() || password.isEmpty()) {
 					JOptionPane.showMessageDialog(this, "Rellena todos los campos editables");
 				} else {
 					usuario.setNombre(nombre);
@@ -266,7 +279,8 @@ public class VentanaPerfil extends JFrame {
 
 					if (ok) {
 						JOptionPane.showMessageDialog(this, "Premium activado hasta: " + fechaRenovacion);
-						new VentanaPerfil(controlador).setVisible(true);
+						VentanaPerfil ventanaPerfil = new VentanaPerfil(controlador);
+						ventanaPerfil.setVisible(true);
 						dispose();
 					} else {
 						JOptionPane.showMessageDialog(this, "No se pudo activar Premium");
@@ -276,10 +290,21 @@ public class VentanaPerfil extends JFrame {
 		});
 	}
 
+	/**
+	 * Devuelve el controlador asociado a esta ventana.
+	 *
+	 * @return controlador compartido
+	 */
 	public Controlador getControlador() {
-		return controlador;
+		Controlador controladorActual = this.controlador;
+		return controladorActual;
 	}
 
+	/**
+	 * Establece el controlador asociado a esta ventana.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public void setControlador(Controlador controlador) {
 		this.controlador = controlador;
 	}

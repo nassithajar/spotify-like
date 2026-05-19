@@ -8,12 +8,14 @@ public class Album {
     private int anioPublicacion;
     private String imagenPortada;
     private Musico musico;
+    
+    
 	public Album() {
 		super();
-		// TODO Auto-generated constructor stub
+		
 	}
-	public Album(int idAlbum, String titulo, String genero, String descripcion, int anioPublicacion,
-			String imagenPortada, Musico musico) {
+	
+	public Album(int idAlbum, String titulo, String genero, String descripcion, int anioPublicacion,String imagenPortada, Musico musico) {
 		this.idAlbum = idAlbum;
 		this.titulo = titulo;
 		this.genero = genero;
@@ -22,39 +24,49 @@ public class Album {
 		this.imagenPortada = imagenPortada;
 		this.musico = musico;
 	}
+	
 	public int getIdAlbum() {
 		return idAlbum;
 	}
+	
 	public void setIdAlbum(int idAlbum) {
 		this.idAlbum = idAlbum;
 	}
+	
 	public String getTitulo() {
 		return titulo;
 	}
+	
 	public void setTitulo(String titulo) {
 		this.titulo = titulo;
 	}
+	
 	public String getGenero() {
 		return genero;
 	}
+	
 	public void setGenero(String genero) {
 		this.genero = genero;
 	}
 	public String getDescripcion() {
 		return descripcion;
 	}
+	
 	public void setDescripcion(String descripcion) {
 		this.descripcion = descripcion;
 	}
+	
 	public int getAnioPublicacion() {
 		return anioPublicacion;
 	}
+	
 	public void setAnioPublicacion(int anioPublicacion) {
 		this.anioPublicacion = anioPublicacion;
 	}
 	public String getImagenPortada() {
 		return imagenPortada;
 	}
+	
 	public void setImagenPortada(String imagenPortada) {
 		this.imagenPortada = imagenPortada;
 	}

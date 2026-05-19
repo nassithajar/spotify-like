@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.filechooser.FileNameExtensionFilter;
 import Controlador.Controlador;
 import Modelo.POO.*;
 import Modelo.POO.enums.*;
@@ -40,7 +39,7 @@ public class VentanaGestionPlaylist extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Mis Playlists");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 750);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -75,7 +74,7 @@ public class VentanaGestionPlaylist extends JFrame {
 		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(lblIconUser, BorderLayout.EAST);
 
-// FOOTER --------------------------------------------------------------------------
+//FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
 		panelFooter.setPreferredSize(new Dimension(0, 70));
@@ -122,7 +121,7 @@ public class VentanaGestionPlaylist extends JFrame {
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelFooterRight.add(btnPerfil);
 
-// CENTRO ------------------------------------------------------------------------------------
+//CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel(new GridLayout(1, 2, 15, 0));
 		panelCentro.setBackground(new Color(240, 240, 240));
 		panelCentro.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
@@ -135,11 +134,14 @@ public class VentanaGestionPlaylist extends JFrame {
 		modeloPlaylists = new DefaultListModel<>();
 		listPlaylists = new JList<>(modeloPlaylists);
 		listPlaylists.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
 				if(evento.getClickCount() == 2){
 					int indice = listPlaylists.getSelectedIndex();
 					if(indice >= 0 && indice < lstPlaylists.size()){
-						VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, lstPlaylists.get(indice));
+						Playlist pl = lstPlaylists.get(indice);
+						ArrayList<Podcast> podcasts = controlador.getPodcastsPlaylist(pl.getIdPlaylist());
+						VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, pl, podcasts);
 						ventanaPlaylist.setVisible(true);
 						dispose();
 					}
@@ -204,13 +206,14 @@ public class VentanaGestionPlaylist extends JFrame {
 		btnFavoritos = new JButton("Favoritos");
 		btnFavoritos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
-				ArrayList<Cancion > cancionesfavoritas = controlador.getCancionesFavoritas();
+				ArrayList<Cancion> cancionesFavoritas = controlador.getCancionesFavoritas();
+				ArrayList<Podcast> podcastsFavoritos = controlador.getPodcastsFavoritos();
+
 				Playlist playlistFavoritos = new Playlist();
 				playlistFavoritos.setTitulo("Favoritos");
-				playlistFavoritos.setCanciones(cancionesfavoritas);
-				
-				VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, playlistFavoritos);
+				playlistFavoritos.setCanciones(cancionesFavoritas);
+
+				VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, playlistFavoritos, podcastsFavoritos);
 				ventanaPlaylist.setVisible(true);
 				dispose();
 			}
@@ -232,18 +235,24 @@ public class VentanaGestionPlaylist extends JFrame {
 	 * Recarga la lista de playlists del usuario activo.
 	 */
 	private void recargarPlaylists() {
-		lstPlaylists = (ArrayList<Playlist>) controlador.getPlaylistsUsuario();
-		modeloPlaylists.clear();
-		
-		for(Playlist playlist : lstPlaylists){
-			int numCanciones = 0;
-			if(playlist.getCanciones() !=null){
-				numCanciones = playlist.getCanciones().size();
-			}
-			modeloPlaylists.addElement(playlist.getTitulo() + " (" + numCanciones + " canciones)");
-		}
-	}
+	    lstPlaylists = (ArrayList<Playlist>) controlador.getPlaylistsUsuario();
+	    modeloPlaylists.clear();
 
+	    for(Playlist playlist :lstPlaylists) {
+	        int numCanciones;
+	        
+	        if (playlist.getCanciones() !=null) {
+	            numCanciones = playlist.getCanciones().size();
+	        } else {
+	            numCanciones = 0;
+	        }
+
+	        int numPodcasts = controlador.getPodcastsPlaylist(playlist.getIdPlaylist()).size();
+	        int total = numCanciones + numPodcasts;
+	        modeloPlaylists.addElement(playlist.getTitulo() + " (" + total + " audios)");
+	    }
+	}
+	
 	/**
 	 * Crea una nueva playlist pidiendo el nombre al usuario.
 	 */
@@ -289,56 +298,68 @@ public class VentanaGestionPlaylist extends JFrame {
 	}
 
 	/**
-	 * Importa todas las playlists desde un fichero seleccionado por el usuario.
+	 * Importa todas las playlists desde un fichero de la carpeta Fichero del proyecto.
 	 */
 	private void importarDesdeFichero() {
-		JFileChooser chooser = new JFileChooser();
-		int resultado = chooser.showOpenDialog(this);
-		
-		if(resultado ==JFileChooser.APPROVE_OPTION){
-			File fichero = chooser.getSelectedFile();
-			int confirmacion = JOptionPane.showConfirmDialog(this,"Esto borrara todas tus playlists actuales. Continuar?",
-															"Confirmar importar", JOptionPane.YES_NO_OPTION);
-			if(confirmacion ==JOptionPane.YES_OPTION){
-				try {
-					controlador.importarPlaylists(fichero.getAbsolutePath());
-					JOptionPane.showMessageDialog(this, "Playlists importadas correctamente");
-					recargarPlaylists();
-					
-				}catch(LimiteFreeException ex){
-					JOptionPane.showMessageDialog(this,"Importado parcialmente: " + ex.getMessage(),"Limite FREE", JOptionPane.WARNING_MESSAGE);
-					recargarPlaylists();
-					
-				}catch(IOException ex){
-					JOptionPane.showMessageDialog(this, "Error al importar: " + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+		java.io.File carpeta = new java.io.File("Fichero");
+		if(!carpeta.exists() || !carpeta.isDirectory()) {
+			JOptionPane.showMessageDialog(this, "No existe la carpeta 'Fichero'",
+					"Error", JOptionPane.ERROR_MESSAGE);
+		} else {
+			File[] ficheros = carpeta.listFiles((dir, nombre) -> nombre.endsWith(".txt"));
+			if(ficheros == null || ficheros.length == 0) {
+				JOptionPane.showMessageDialog(this, "No hay ficheros .txt en la carpeta 'Fichero'",
+						"Importar", JOptionPane.WARNING_MESSAGE);
+			} else {
+				String[] nombres = new String[ficheros.length];
+				for(int i = 0; i < ficheros.length; i++) {
+					nombres[i] = ficheros[i].getName();
+				}
+				JComboBox<String> combo = new JComboBox<>(nombres);
+				int respuesta = JOptionPane.showConfirmDialog(this, combo,
+						"Selecciona fichero a importar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+				if(respuesta == JOptionPane.OK_OPTION) {
+					String nombreSeleccionado = (String) combo.getSelectedItem();
+					String ruta = "Fichero/" + nombreSeleccionado;
+					int confirmacion = JOptionPane.showConfirmDialog(this,
+							"Esto borrara todas tus playlists actuales. Continuar?",
+							"Confirmar importar", JOptionPane.YES_NO_OPTION);
+					if(confirmacion == JOptionPane.YES_OPTION) {
+						try {
+							controlador.importarPlaylists(ruta);
+							JOptionPane.showMessageDialog(this, "Playlists importadas correctamente");
+							recargarPlaylists();
+						} catch(LimiteFreeException ex) {
+							JOptionPane.showMessageDialog(this, "Importado parcialmente: " + ex.getMessage(),
+									"Limite FREE", JOptionPane.WARNING_MESSAGE);
+							recargarPlaylists();
+						} catch(IOException ex) {
+							JOptionPane.showMessageDialog(this, "Error al importar: " + ex.getMessage(),
+									"Error", JOptionPane.ERROR_MESSAGE);
+						}
+					}
 				}
 			}
 		}
 	}
 
 	/**
-	 * Exporta todas las playlists del usuario a un fichero seleccionado por el usuario.
+	 * Exporta todas las playlists del usuario a la carpeta Fichero del proyecto.
 	 */
 	private void exportarAFichero() {
-		JFileChooser chooser = new JFileChooser();
-		chooser.setDialogTitle("Guardar playlists");
-		chooser.setSelectedFile(new File("mis_playlists_" + LocalDate.now() + ".txt"));
-		chooser.setFileFilter(new FileNameExtensionFilter("Archivos de texto (*.txt)", "txt"));
-
-		int resultado = chooser.showSaveDialog(this);
-		if(resultado ==JFileChooser.APPROVE_OPTION){
-			File fichero =chooser.getSelectedFile();
-			String ruta = fichero.getAbsolutePath();
-			
-			if(!ruta.endsWith(".txt")){
-				ruta += ".txt";
-			}
-			try{
-				controlador.exportarPlaylists(ruta);
-				JOptionPane.showMessageDialog(this,"Playlists exportadas correctamente a:\n" + ruta,"Exito", JOptionPane.INFORMATION_MESSAGE);
-			} catch(IOException ex){
-				JOptionPane.showMessageDialog(this,"Error al exportar:\n" + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
-			}
+		java.io.File carpeta = new java.io.File("Fichero");
+		if(!carpeta.exists()) {
+			carpeta.mkdirs();
+		}
+		String nombreFichero = "mis_playlists_" + LocalDate.now() + ".txt";
+		String ruta = "Fichero/" + nombreFichero;
+		try {
+			controlador.exportarPlaylists(ruta);
+			JOptionPane.showMessageDialog(this, "Playlists exportadas correctamente a:\n" + ruta,
+					"Exito", JOptionPane.INFORMATION_MESSAGE);
+		} catch(IOException ex) {
+			JOptionPane.showMessageDialog(this, "Error al exportar:\n" + ex.getMessage(),
+					"Error", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 	

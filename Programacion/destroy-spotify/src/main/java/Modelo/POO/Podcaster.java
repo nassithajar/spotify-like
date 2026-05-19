@@ -9,9 +9,8 @@ public class Podcaster extends Artista{
 		this.tipo=TipoArtista.PODCASTER;
 	}
 
-	public Podcaster(int idArtista, String nombre, String imagen, String genero,int anioInicio, String descripcion) {
-		super(idArtista, nombre, imagen, genero, anioInicio, descripcion, TipoArtista.PODCASTER);
-		// TODO Auto-generated constructor stub
+	 public Podcaster(int idArtista, String nombre, String imagen, String genero,int anioInicio, String descripcion) {
+		 			super(idArtista, nombre, imagen, genero, anioInicio, descripcion, TipoArtista.PODCASTER);
 	}
 	
 	

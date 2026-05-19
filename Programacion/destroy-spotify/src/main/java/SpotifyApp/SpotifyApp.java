@@ -4,6 +4,11 @@ import java.awt.EventQueue;
 import Controlador.Controlador;
 import Vista.VentanaLogin;
 
+// ================== PARA INICIAR SECION =======================
+// administracion :   usuario = admin  / contrasena = admin123
+// Cliente        :   usuario = koldo  / contrasena = 123
+// ==============================================================
+
 /**
  * Clase principal de la aplicacion Destroy-Spotify.
  * Arranca el Controlador y muestra la ventana de Login.

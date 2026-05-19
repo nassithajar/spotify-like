@@ -7,7 +7,7 @@ import Modelo.POO.enums.TipoAudio;
 public class Cancion extends Audio {
 
 	private Album album;
-	private ArrayList<Artista> artistasInvitados;
+	private ArrayList< Artista > artistasInvitados;
 
 	public Cancion() {
         super();
@@ -15,8 +15,7 @@ public class Cancion extends Audio {
         this.artistasInvitados = new ArrayList<>(); 
     }
 
-    public Cancion(int idAudio, String titulo, int duracion, String imagen, String archivoAudio, 
-                   Album album, ArrayList<Artista> artistasInvitados) {
+    public Cancion(int idAudio, String titulo, int duracion, String imagen, String archivoAudio,   Album album, ArrayList<Artista> artistasInvitados) {
       
         super(idAudio, titulo, duracion, imagen, archivoAudio, TipoAudio.CANCION);
         this.album = album;

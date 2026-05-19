@@ -6,23 +6,28 @@ package Modelo.POO.interfaces;
  */
 public interface Reproducible {
 
+	
 	/**
-	 * Inicia o continua la reproducción del audio.
+	 * Inicia o continua la reproduccion del audio.
 	 */
 	void reproducir();
 
+	
 	/**
 	 * Pausa la reproducción.
 	 */
 	void pausar();
 
+	
 	/**
-	 * Detiene la reproducción y reinicia el contador.
+	 * Detiene la reproduccion y reinicia el contador.
 	 */
 	void detener();
 
+	
+	
 	/**
-	 * @return duración total del audio en segundos
+	 * @return duracion total del audio en segundos
 	 */
 	int getDuracion();
 

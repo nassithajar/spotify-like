@@ -9,6 +9,7 @@ public class IdiomaManager {
 	private static ResourceBundle bundle = ResourceBundle.getBundle("idiomas.messages", locale);
 
 	public static void cambiarIdioma(String idioma) {
+		
 		if("English".equals(idioma)){
 			locale = new Locale("en");
 		}else if("Euskara".equals(idioma)){
@@ -17,10 +18,11 @@ public class IdiomaManager {
 			locale = new Locale("es");
 		}
 
-		bundle = ResourceBundle.getBundle("idiomas.messages", locale);
+	 bundle = ResourceBundle.getBundle("idiomas.messages", locale);
 	}
 
 	public static String getTexto(String clave) {
+		
 		return bundle.getString(clave);
 	}
 }

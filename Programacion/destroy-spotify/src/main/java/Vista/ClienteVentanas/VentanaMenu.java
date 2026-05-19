@@ -25,7 +25,7 @@ public class VentanaMenu extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Menu Principal");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 750);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -82,7 +82,8 @@ public class VentanaMenu extends JFrame {
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controlador.cerrarSesion();
-				new VentanaLogin(controlador).setVisible(true);
+				VentanaLogin ventanaLogin = new VentanaLogin(controlador);
+				ventanaLogin.setVisible(true);
 				dispose();
 			}
 		});
@@ -103,7 +104,8 @@ public class VentanaMenu extends JFrame {
 		JButton btnPerfil = new JButton("Perfil");
 		btnPerfil.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaPerfil(controlador).setVisible(true);
+				VentanaPerfil ventanaPerfil = new VentanaPerfil(controlador);
+				ventanaPerfil.setVisible(true);
 				dispose();
 			}
 		});
@@ -129,8 +131,10 @@ public class VentanaMenu extends JFrame {
 		// Musica
 		JPanel panelMusica = new JPanel();
 		panelMusica.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaMusicos(controlador).setVisible(true);
+				VentanaMusicos ventanaMusicos = new VentanaMusicos(controlador);
+				ventanaMusicos.setVisible(true);
 				dispose();
 			}
 		});
@@ -159,8 +163,10 @@ public class VentanaMenu extends JFrame {
 		// Podcast
 		JPanel panelPodcast = new JPanel();
 		panelPodcast.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaPodcasters(controlador).setVisible(true);
+				VentanaPodcasters ventanaPodcasters = new VentanaPodcasters(controlador);
+				ventanaPodcasters.setVisible(true);
 				dispose();
 			}
 		});
@@ -188,8 +194,10 @@ public class VentanaMenu extends JFrame {
 		// Playlist
 		JPanel panelPlaylist = new JPanel();
 		panelPlaylist.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaGestionPlaylist(controlador).setVisible(true);
+				VentanaGestionPlaylist ventanaGestionPlaylist = new VentanaGestionPlaylist(controlador);
+				ventanaGestionPlaylist.setVisible(true);
 				dispose();
 			}
 		});
@@ -221,7 +229,8 @@ public class VentanaMenu extends JFrame {
 	 * @return controlador compartido
 	 */
 	public Controlador getControlador() {
-		return controlador;
+		Controlador controladorActual = this.controlador;
+		return controladorActual;
 	}
 
 	/**

@@ -13,8 +13,7 @@ public class Podcast extends Audio {
         this.tipo = TipoAudio.PODCAST;
     }
 
-    public Podcast(int idAudio, String titulo, int duracion, String imagen, String archivoAudio,
-                   Podcaster podcaster, String colaboradores) {
+    public Podcast(int idAudio, String titulo, int duracion, String imagen, String archivoAudio, Podcaster podcaster, String colaboradores) {
         
         super(idAudio, titulo, duracion, imagen, archivoAudio, TipoAudio.PODCAST);
         this.podcaster = podcaster;

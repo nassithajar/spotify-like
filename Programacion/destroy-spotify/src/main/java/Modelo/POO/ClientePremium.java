@@ -14,16 +14,14 @@ public class ClientePremium extends Cliente {
 	}
 
 	public ClientePremium(int idUsuario, String nombre, String apellido, String idioma, String username,
-			String password, LocalDate fechaNacimiento, LocalDate fechaRegistro,
-			LocalDate fechaRenovacionPremium) {
-		super(idUsuario, nombre, apellido, idioma, username, password, fechaNacimiento, fechaRegistro,
-				TipoUsuario.PREMIUM);
+			String password, LocalDate fechaNacimiento, LocalDate fechaRegistro,LocalDate fechaRenovacionPremium) {
+		super(idUsuario, nombre, apellido, idioma, username, password, fechaNacimiento, fechaRegistro,TipoUsuario.PREMIUM);
 		this.fechaRenovacionPremium = fechaRenovacionPremium;
 	}
 
 	@Override
 	public boolean saltarCancion(long segundosDesdeUltimoSalto) {
-		return true;
+	 return true;
 	}
 
 	@Override
@@ -52,15 +50,6 @@ public class ClientePremium extends Cliente {
 
 	public void setFechaRenovacionPremium(LocalDate fechaRenovacionPremium) {
 		this.fechaRenovacionPremium = fechaRenovacionPremium;
-	}
-
-	/**
-	 * Comprueba si la suscripción Premium sigue activa.
-	 * @return true si la fecha de renovación es hoy o posterior
-	 */
-	public boolean isPremiumActivo() {
-		return fechaRenovacionPremium != null
-				&& !fechaRenovacionPremium.isBefore(LocalDate.now());
 	}
 
 }

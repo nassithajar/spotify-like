@@ -19,6 +19,7 @@ public class VentanaCRUDPodcast extends JFrame {
 	private JTextField txtTitulo;
 	private JTextField txtDuracion ;
 	private JTextField  txtImagen;
+	private JTextField txtArchivoAudio;
 	private JComboBox< String> cmbPodcaster;
 	private JTextArea txtColaboradores;
 	private JList<String> listaPodcasts;
@@ -182,7 +183,7 @@ public class VentanaCRUDPodcast extends JFrame {
 		JPanel panelForm = new JPanel();
 		panelForm.setBackground(new Color(240, 240, 240));
 		panelForm.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
-		panelForm.setLayout(new GridLayout(6, 1, 8, 8));
+		panelForm.setLayout(new GridLayout(7, 1, 8, 8));
 		panelCentro.add(panelForm, BorderLayout.CENTER);
 
 		//ID
@@ -198,9 +199,7 @@ public class VentanaCRUDPodcast extends JFrame {
 
 		txtId = new JTextField();
 		txtId.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtId.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtId.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		txtId.setEditable(false);
 		txtId.setBackground(new Color(220, 220, 220));
 		txtId.setForeground(Color.GRAY);
@@ -220,9 +219,7 @@ public class VentanaCRUDPodcast extends JFrame {
 
 		txtTitulo = new JTextField();
 		txtTitulo.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtTitulo.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtTitulo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		txtTitulo.setPreferredSize(new Dimension(220, 30));
 		panelTitulo.add(txtTitulo, BorderLayout.CENTER);
 
@@ -239,9 +236,7 @@ public class VentanaCRUDPodcast extends JFrame {
 
 		txtDuracion = new JTextField();
 		txtDuracion.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtDuracion.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtDuracion.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		txtDuracion.setPreferredSize(new Dimension(220, 30));
 		panelDuracion.add(txtDuracion, BorderLayout.CENTER);
 
@@ -258,11 +253,26 @@ public class VentanaCRUDPodcast extends JFrame {
 
 		txtImagen = new JTextField();
 		txtImagen.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtImagen.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtImagen.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		txtImagen.setPreferredSize(new Dimension(220, 30));
 		panelImg.add(txtImagen, BorderLayout.CENTER);
+
+		//Archivo Audio
+		JPanel panelArchivo = new JPanel(new BorderLayout(0, 0));
+		panelArchivo.setOpaque(false);
+		panelForm.add(panelArchivo);
+
+		JLabel lblArchivo = new JLabel("Archivo audio:");
+		lblArchivo.setPreferredSize(new Dimension(150, 0));
+		lblArchivo.setForeground(new Color(51, 153, 102));
+		lblArchivo.setFont(new Font("Arial", Font.BOLD, 14));
+		panelArchivo.add(lblArchivo, BorderLayout.WEST);
+
+		txtArchivoAudio = new JTextField();
+		txtArchivoAudio.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtArchivoAudio.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtArchivoAudio.setPreferredSize(new Dimension(220, 30));
+		panelArchivo.add(txtArchivoAudio, BorderLayout.CENTER);
 
 		//Podcaster
 		JPanel panelPodcaster = new JPanel(new BorderLayout(0, 0));
@@ -278,9 +288,7 @@ public class VentanaCRUDPodcast extends JFrame {
 		cmbPodcaster.setFont(new Font("Arial", Font.BOLD, 13));
 		cmbPodcaster.setForeground(new Color(51, 153, 102));
 		cmbPodcaster.setPreferredSize(new Dimension(220, 30));
-		cmbPodcaster.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		cmbPodcaster.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelPodcaster.add(cmbPodcaster, BorderLayout.CENTER);
 		panelForm.add(panelPodcaster);
 
@@ -298,9 +306,7 @@ public class VentanaCRUDPodcast extends JFrame {
 		txtColaboradores.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtColaboradores.setLineWrap(true);
 		txtColaboradores.setWrapStyleWord(true);
-		txtColaboradores.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtColaboradores.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelColab.add(new JScrollPane(txtColaboradores), BorderLayout.CENTER);
 		panelForm.add(panelColab);
 
@@ -329,15 +335,14 @@ public class VentanaCRUDPodcast extends JFrame {
 		configurarEventos();
 	}
 
-// -----------------------------------------------------------------------------------------------------------
-
 	/**
 	 * Configura los eventos basicos de la ventana (btnAtras y btnLimpiar).
 	 */
 	private void configurarEventos() {
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaGestionPodcast(controlador).setVisible(true);
+				VentanaGestionPodcast ventanaGestionPodcast = new VentanaGestionPodcast(controlador);
+				ventanaGestionPodcast.setVisible(true);
 				dispose();
 			}
 		});
@@ -356,6 +361,7 @@ public class VentanaCRUDPodcast extends JFrame {
 		txtTitulo.setText("");
 		txtDuracion.setText("");
 		txtImagen.setText("");
+		txtArchivoAudio.setText("");
 		cmbPodcaster.setSelectedIndex(0);
 		txtColaboradores.setText("");
 		listaPodcasts.clearSelection();
@@ -408,6 +414,7 @@ public class VentanaCRUDPodcast extends JFrame {
 	 */
 	private void configurarEventosCRUD() {
 		listaPodcasts.addListSelectionListener(new ListSelectionListener() {
+			@Override
 			public void valueChanged(ListSelectionEvent e) {
 				
 				if(!e.getValueIsAdjusting()){
@@ -419,6 +426,7 @@ public class VentanaCRUDPodcast extends JFrame {
 						txtTitulo.setText(safe(podcast.getTitulo()));
 						txtDuracion.setText(String.valueOf(podcast.getDuracion()));
 						txtImagen.setText(safe(podcast.getImagen()));
+						txtArchivoAudio.setText(safe(podcast.getArchivoAudio()));
 						txtColaboradores.setText(safe(podcast.getColaboradores()));
 						seleccionarPodcasterEnCombo(podcast.getPodcaster());
 					}
@@ -429,7 +437,7 @@ public class VentanaCRUDPodcast extends JFrame {
 		//Boton Nuevo
 		btnNuevo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				if(validarFormulario()){
 					Podcast podcast = new Podcast();
 					boolean podcastRellenado = rellenarPodcast(podcast);
@@ -453,10 +461,9 @@ public class VentanaCRUDPodcast extends JFrame {
 		//Boton Modificar
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				if(txtId.getText().trim().isEmpty()){
-					JOptionPane.showMessageDialog(null, "Selecciona un podcast para modificar", "Aviso",
-							JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Selecciona un podcast para modificar", "Aviso",JOptionPane.WARNING_MESSAGE);
 				}else{
 					if(validarFormulario()){
 						try {
@@ -472,8 +479,7 @@ public class VentanaCRUDPodcast extends JFrame {
 									cargarPodcasts();
 									limpiarFormulario();
 								}else{
-									JOptionPane.showMessageDialog(null, "Error al modificar el podcast", "Error",
-											JOptionPane.ERROR_MESSAGE);
+									JOptionPane.showMessageDialog(null, "Error al modificar el podcast", "Error",JOptionPane.ERROR_MESSAGE);
 								}
 							}
 						} catch(NumberFormatException ex){
@@ -487,13 +493,11 @@ public class VentanaCRUDPodcast extends JFrame {
 		//Boton Eliminar
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				if(txtId.getText().trim().isEmpty()){
-					JOptionPane.showMessageDialog(null, "Selecciona un podcast", "Aviso",
-							JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Selecciona un podcast", "Aviso",JOptionPane.WARNING_MESSAGE);
 				}else{
-					int opcion = JOptionPane.showConfirmDialog(null, "¿Borrar este podcast?", "Confirmar",
-							JOptionPane.YES_NO_OPTION);
+					int opcion = JOptionPane.showConfirmDialog(null, "¿Borrar este podcast?", "Confirmar",JOptionPane.YES_NO_OPTION);
 
 					if(opcion == JOptionPane.YES_OPTION){
 						try {
@@ -505,8 +509,7 @@ public class VentanaCRUDPodcast extends JFrame {
 								cargarPodcasts();
 								limpiarFormulario();
 							}else{
-								JOptionPane.showMessageDialog(null, "Error al borrar el podcast", "Error",
-										JOptionPane.ERROR_MESSAGE);
+								JOptionPane.showMessageDialog(null, "Error al borrar el podcast", "Error",JOptionPane.ERROR_MESSAGE);
 							}
 						} catch(NumberFormatException ex){
 							JOptionPane.showMessageDialog(null, "ID invalido", "Error", JOptionPane.ERROR_MESSAGE);
@@ -526,14 +529,14 @@ public class VentanaCRUDPodcast extends JFrame {
 	private boolean rellenarPodcast(Podcast podcast){
 		podcast.setTitulo(txtTitulo.getText().trim());
 		podcast.setImagen(txtImagen.getText().trim());
+		podcast.setArchivoAudio(txtArchivoAudio.getText().trim());
 		podcast.setColaboradores(txtColaboradores.getText().trim());
 
 		boolean duracionValida = true;
 		try{
 			podcast.setDuracion(Integer.parseInt(txtDuracion.getText().trim()));
 		} catch(NumberFormatException ex){
-			JOptionPane.showMessageDialog(this, "La duracion debe ser un numero entero", "Validacion",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this, "La duracion debe ser un numero entero", "Validacion",JOptionPane.WARNING_MESSAGE);
 			duracionValida = false;
 		}
 
@@ -547,13 +550,13 @@ public class VentanaCRUDPodcast extends JFrame {
 				podcast.setPodcaster(podcaster);
 				resultado = true;
 			}else{
-				JOptionPane.showMessageDialog(this, "Selecciona un podcaster", "Validacion",
-						JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(this, "Selecciona un podcaster", "Validacion",JOptionPane.WARNING_MESSAGE);
 				resultado = false;
 			}
 		}else{
 			resultado = false;
 		}
+		
 		return resultado;
 	}
 
@@ -566,10 +569,10 @@ public class VentanaCRUDPodcast extends JFrame {
 		boolean resultado = true;
 
 		if(txtTitulo.getText().trim().isEmpty()){
-			JOptionPane.showMessageDialog(this, "El titulo es obligatorio", "Validacion",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this, "El titulo es obligatorio", "Validacion",JOptionPane.WARNING_MESSAGE);
 			resultado = false;
 		}
+		
 		return resultado;
 	}
 

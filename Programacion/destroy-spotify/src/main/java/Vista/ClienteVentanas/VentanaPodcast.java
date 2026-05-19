@@ -41,7 +41,7 @@ public class VentanaPodcast extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Podcast");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 850, 750);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -156,9 +156,9 @@ public class VentanaPodcast extends JFrame {
 		listEpisodios.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listEpisodios.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		listEpisodios.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				
-				if(evento.getClickCount()== 2){
+				if(evento.getClickCount() == 2){
 					abrirPodcastSeleccionado();
 				}
 			}
@@ -253,8 +253,10 @@ public class VentanaPodcast extends JFrame {
 	 * @param lblImage label donde se muestra la imagen
 	 */
 	private void cargarImagenPodcaster(JLabel  lblImage) {
+		
 		if(podcaster !=null){
 			String ruta = "/images/podcasters/" + podcaster.getImagen();
+			
 			if(VentanaPodcast.class.getResource(ruta) !=null){
 				ImageIcon icon = new ImageIcon(VentanaPodcast.class.getResource(ruta));
 				Image img = icon.getImage();
@@ -274,8 +276,9 @@ public class VentanaPodcast extends JFrame {
 	private void abrirPodcastSeleccionado() {
 		int indice = listEpisodios.getSelectedIndex();
 
-		if(indice >= 0 && indice< lstPodcasts.size()){
-			VentanaReproduccionPodcast ventanaReproduccionPodcast = new VentanaReproduccionPodcast(controlador, new ArrayList<>(lstPodcasts), indice, podcaster);
+		if(indice >= 0 && indice < lstPodcasts.size()){
+			ArrayList<Podcast> copiaLista = new ArrayList<>(lstPodcasts);
+			VentanaReproduccionPodcast ventanaReproduccionPodcast = new VentanaReproduccionPodcast(controlador, copiaLista, indice, podcaster);
 			ventanaReproduccionPodcast.setVisible(true);
 			dispose();
 		}

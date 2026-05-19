@@ -25,8 +25,13 @@ public class VentanaAnuncio extends JFrame {
 	private Player player;
 	private Thread hiloAudio;
 
+	/**
+	 * Constructor con Anuncio. Inicializa la ventana, muestra la imagen y reproduce el audio.
+	 * La ventana se cierra automaticamente en 5 segundos.
+	 *
+	 * @param anuncio anuncio a mostrar
+	 */
 	public VentanaAnuncio(Anuncio anuncio) {
-
 		setTitle("Publicidad");
 		setSize(500, 400);
 		setLocationRelativeTo(null);
@@ -90,40 +95,29 @@ public class VentanaAnuncio extends JFrame {
 	 * @param anuncio anuncio que contiene el archivo de audio
 	 */
 	private void reproducirAudio(Anuncio anuncio) {
-
 		try {
-
-			if (anuncio != null && anuncio.getArchivoAudio() != null) {
-
+			if(anuncio != null && anuncio.getArchivoAudio() != null) {
 				String rutaAudio = "/audios/anuncios/" + anuncio.getArchivoAudio();
-
 				InputStream inputStream = getClass().getResourceAsStream(rutaAudio);
-
-				if (inputStream != null) {
-
+				
+				if(inputStream != null) {
 					player = new Player(inputStream);
-
 					hiloAudio = new Thread(new Runnable() {
 						@Override
 						public void run() {
 							try {
 								player.play();
-							} catch (Exception e) {
+							} catch(Exception e) {
 								System.out.println("Error reproduciendo anuncio: " + e.getMessage());
 							}
 						}
 					});
-
 					hiloAudio.start();
-
 				} else {
-
 					System.out.println("Audio de anuncio no encontrado: " + rutaAudio);
 				}
 			}
-
-		} catch (Exception e) {
-
+		} catch(Exception e) {
 			System.out.println("Error audio anuncio: " + e.getMessage());
 		}
 	}
@@ -132,15 +126,12 @@ public class VentanaAnuncio extends JFrame {
 	 * Detiene el audio del anuncio.
 	 */
 	private void pararAudio() {
-
+		
 		try {
-
-			if (player != null) {
+			if(player != null) {
 				player.close();
 			}
-
-		} catch (Exception e) {
-
+		} catch(Exception e) {
 			System.out.println("Error parando anuncio: " + e.getMessage());
 		}
 	}

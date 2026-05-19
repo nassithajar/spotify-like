@@ -2,12 +2,12 @@ package Modelo.POO.interfaces;
 
 import java.io.IOException;
 
+
 /**
  * Define la capacidad de importar y exportar a fichero.
- * Usado para Playlist según el enunciado:
- * "Importar las listas de reproducción de un fichero..."
- * "Exportar las listas y las canciones de cada una de ellas a un fichero."
+ * Usado para Playlist según el enunciado
  */
+
 public interface Exportable {
 
 	/**

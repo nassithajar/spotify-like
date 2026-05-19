@@ -85,7 +85,8 @@ public class VentanaGestionMusica extends JFrame {
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuAdmin(controlador).setVisible(true);
+				VentanaMenuAdmin ventanaMenuAdmin = new VentanaMenuAdmin(controlador);
+				ventanaMenuAdmin.setVisible(true);
 				dispose();
 			}
 		});
@@ -129,13 +130,17 @@ public class VentanaGestionMusica extends JFrame {
 		//CRUD Musico
 		JPanel panelMusico = new JPanel();
 		panelMusico.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaCRUDMusico(controlador).setVisible(true);
+				VentanaCRUDMusico ventanaCRUDMusico = new VentanaCRUDMusico(controlador);
+				ventanaCRUDMusico.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelMusico.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelMusico.setBackground(new Color(245, 255, 250));
 			}
@@ -164,13 +169,17 @@ public class VentanaGestionMusica extends JFrame {
 		//CRUD Album
 		JPanel panelAlbum = new JPanel();
 		panelAlbum.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaCRUDAlbum(controlador).setVisible(true);
+				VentanaCRUDAlbum ventanaCRUDAlbum = new VentanaCRUDAlbum(controlador);
+				ventanaCRUDAlbum.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelAlbum.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelAlbum.setBackground(new Color(245, 255, 250));
 			}
@@ -198,13 +207,17 @@ public class VentanaGestionMusica extends JFrame {
 		//CRUD Cancion
 		JPanel panelCancion = new JPanel();
 		panelCancion.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaCRUDCancion(controlador).setVisible(true);
+				VentanaCRUDCancion ventanaCRUDCancion = new VentanaCRUDCancion(controlador);
+				ventanaCRUDCancion.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelCancion.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelCancion.setBackground(new Color(245, 255, 250));
 			}

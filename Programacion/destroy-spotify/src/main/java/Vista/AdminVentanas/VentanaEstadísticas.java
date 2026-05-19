@@ -91,7 +91,8 @@ public class VentanaEstadísticas extends JFrame {
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuEstadisticas(controlador).setVisible(true);
+				VentanaMenuEstadisticas ventanaMenuEstadisticas = new VentanaMenuEstadisticas(controlador);
+				ventanaMenuEstadisticas.setVisible(true);
 				dispose();
 			}
 		});
@@ -190,6 +191,7 @@ public class VentanaEstadísticas extends JFrame {
 
 		JLabel lblExportar = new JLabel("Exportar a Fichero");
 		lblExportar.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent e) {
 				exportarTablaAFichero();
 			}
@@ -216,7 +218,7 @@ public class VentanaEstadísticas extends JFrame {
 		panelTabla.setLayout(new BorderLayout(0, 0));
 		panelCardsCenter.add(panelTabla);
 
-		String[] columnas = { "Posicion", "Artista", "Cancion", "Reproducciones" };
+		String[] columnas = { "Posicion", "Musico", "Cancion", "Reproducciones" };
 		modelo = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 			public boolean isCellEditable(int row, int column) {
@@ -285,11 +287,11 @@ public class VentanaEstadísticas extends JFrame {
 		if(controlador ==null){
 			modelo.addRow(new Object[] { "-", "Sin sesion", "-", "0" });
 		}else{
-			if(tipo.equals("Top Escuchados")){
+			if(tipo.equals("Top Canciones escuchadas")){
 				cargarTopCanciones();
-			}else if(tipo.equals("Top Podcast")){
+			}else if(tipo.equals("Top Podcasts Escuchados")){
 				cargarTopPodcasts();
-			}else if(tipo.equals("Top Musicos")){
+			}else if(tipo.equals("Top Musicos Escuchados")){
 				cargarTopMusicos();
 			}else if(tipo.equals("Top Playlist")){
 				cargarTopPlaylists();
@@ -306,16 +308,16 @@ public class VentanaEstadísticas extends JFrame {
 	private void actualizarCabeceras(String tipo) {
 		String[] cabeceras;
 
-		if(tipo.equals("Top Escuchados")){
-			cabeceras = new String[] { "Posicion", "Artista", "Cancion", "Reproducciones" };
-		}else if(tipo.equals("Top Podcast")){
+		if(tipo.equals("Top Canciones escuchadas")){
+			cabeceras = new String[] { "Posicion", "Musico", "Cancion", "Reproducciones" };
+		}else if(tipo.equals("Top Podcasts Escuchados")){
 			cabeceras = new String[] { "Posicion", "Podcaster", "Podcast", "Reproducciones" };
-		}else if(tipo.equals("Top Musicos")){
+		}else if(tipo.equals("Top Musicos Escuchados")){
 			cabeceras = new String[] { "Posicion", "Musico", "Genero", "Reproducciones" };
 		}else if(tipo.equals("Top Playlist")){
 			cabeceras = new String[] { "Posicion", "Usuario", "Playlist", "Nr canciones" };
 		}else{
-			cabeceras = new String[] { "Posicion", "Artista", "Cancion", "Reproducciones" };
+			cabeceras = new String[] { "Posicion", "Musico", "Cancion", "Reproducciones" };
 		}
 
 		modelo.setColumnIdentifiers(cabeceras) ;
@@ -662,67 +664,33 @@ public class VentanaEstadísticas extends JFrame {
 	 * Cada fila se escribe separada por punto y coma (formato CSV simple).
 	 */
 	private void exportarTablaAFichero() {
-		if(modelo ==null || modelo.getRowCount() ==0){
-			JOptionPane.showMessageDialog(this,"No hay datos en la tabla para exportar", "Exportar", JOptionPane.WARNING_MESSAGE);
-		}else{
-			JFileChooser selector = new JFileChooser();
-			selector.setDialogTitle("Guardar estadisticas");
+		
+		if(controlador == null) {
+			JOptionPane.showMessageDialog(this, "No hay sesion activa", "Error", JOptionPane.ERROR_MESSAGE);
+		} else if(modelo == null || modelo.getRowCount() == 0) {
+			JOptionPane.showMessageDialog(this, "No hay datos en la tabla para exportar", "Exportar", JOptionPane.WARNING_MESSAGE);
+		} else {
+			int numColumnas = modelo.getColumnCount();
+			String[] columnas = new String[numColumnas];
 			
-			String nombreSugerido;
-			if(tipoActual== null) {
-			    nombreSugerido = "estadisticas_datos_" + java.time.LocalDate.now() + ".txt";
-			} else{
-			    nombreSugerido = "estadisticas_" + tipoActual.replace(' ', '_') + "_" + java.time.LocalDate.now() + ".txt";
+			for(int col = 0; col < numColumnas; col++) {
+				columnas[col] = modelo.getColumnName(col);
 			}
 			
-			selector.setSelectedFile(new java.io.File(nombreSugerido));
-
-			int respuesta = selector.showSaveDialog(this);
-
-			if(respuesta == JFileChooser.APPROVE_OPTION){
-				java.io.File fichero = selector.getSelectedFile();
-				String ruta = fichero.getAbsolutePath();
-
-				if(!ruta.endsWith(".txt") && !ruta.endsWith(".csv")){
-					ruta += ".txt";
+			ArrayList<Object[]> filas = new ArrayList<>();
+			for(int fila = 0; fila < modelo.getRowCount(); fila++) {
+				Object[] filaDatos = new Object[numColumnas];
+				for(int col = 0; col < numColumnas; col++) {
+					filaDatos[col] = modelo.getValueAt(fila, col);
 				}
-
-				try(java.io.FileWriter fileWriter = new java.io.FileWriter(ruta)) {
-					fileWriter.write("# Estadistica: " + tipoActual + "\n");
-					fileWriter.write("# Fecha: " + java.time.LocalDate.now() + "\n");
-					
-					int numColumnas = modelo.getColumnCount();
-					for(int columna = 0; columna < numColumnas; columna++){
-						
-						if(columna > 0){
-							fileWriter.write(";");
-						}
-						fileWriter.write(String.valueOf(modelo.getColumnName(columna)));
-					}
-					
-					fileWriter.write("\n");
-					for (int fila = 0; fila < modelo.getRowCount(); fila++) {
-						for (int columna = 0; columna< numColumnas; columna++) {
-							
-							if(columna > 0){
-								fileWriter.write(";");
-							}
-							Object valor = modelo.getValueAt(fila, columna);
-							
-							if (valor ==null) {
-							    fileWriter.write("");
-							}else{
-							    fileWriter.write(valor.toString());
-							}
-						}
-						fileWriter.write("\n");
-					}
-					
-					JOptionPane.showMessageDialog(this, "Exportado correctamente a:\n" + ruta, "Exportar", JOptionPane.INFORMATION_MESSAGE);
-				
-				}catch(java.io.IOException ex) {
-					JOptionPane.showMessageDialog(this,"Error al exportar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-				}
+				filas.add(filaDatos);
+			}
+			try {
+				controlador.exportarEstadisticasAFichero(tipoActual, columnas, filas);
+				JOptionPane.showMessageDialog(this, "Fichero exportado correctamente en carpeta 'Fichero'",
+						"Exportar", JOptionPane.INFORMATION_MESSAGE);
+			} catch(Exception ex) {
+				JOptionPane.showMessageDialog(this, "Error al exportar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}

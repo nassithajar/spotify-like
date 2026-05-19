@@ -2,7 +2,7 @@ package Vista.ClienteVentanas;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.io.*;
+import java.io.InputStream;
 import java.util.*;
 import javax.swing.*;
 import javax.swing.Timer;
@@ -27,7 +27,7 @@ public class VentanaReproduccionCancion extends JFrame {
 	private JProgressBar progressBar;
 	private boolean isPlaying = false;
 	private JLabel lblPlay;
-	private ArrayList<Cancion> canciones;
+	private ArrayList<Cancion> lstCanciones;
 	private int posicionActual;
 	private Player player;
 	private Thread hiloAudio;
@@ -38,20 +38,14 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Crea la ventana de reproduccion de canciones.
 	 *
 	 * @param controlador    controlador de la aplicacion
-	 * @param canciones      lista de canciones disponibles
+	 * @param lstCanciones   lista de canciones disponibles
 	 * @param posicionActual posicion de la cancion seleccionada en la lista
 	 */
-	public VentanaReproduccionCancion(Controlador controlador, ArrayList<Cancion> canciones, int posicionActual) {
+	public VentanaReproduccionCancion(Controlador controlador, ArrayList<Cancion> lstCanciones, int posicionActual) {
 		this.controlador = controlador;
-		this.setCanciones(canciones);
+		this.setLstCanciones(lstCanciones);
 		this.setPosicionActual(posicionActual);
-		this.cancionSeleccionada = canciones.get(posicionActual);
-
-		if(controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
-			Random random = new Random();
-			this.posicionActual = random.nextInt(canciones.size());
-			cancionSeleccionada = canciones.get(this.posicionActual);
-		}
+		this.cancionSeleccionada = lstCanciones.get(posicionActual);
 
 		if(cancionSeleccionada !=null && cancionSeleccionada.getDuracion() > 0) {
 			this.duracionTotal = cancionSeleccionada.getDuracion();
@@ -62,7 +56,7 @@ public class VentanaReproduccionCancion extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaMenu.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Ventana Reproduccion");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 842, 807);
+		setBounds(100, 100, 800, 750);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -90,16 +84,16 @@ public class VentanaReproduccionCancion extends JFrame {
 		panelHeader.add(labelIconMusic, BorderLayout.WEST);
 
 		String nombreUsuario = "Usuario";
-			if (controlador.getUsuarioActivo() !=null) {
-				nombreUsuario = controlador.getUsuarioActivo().getNombre();
-			}
+		if(controlador.getUsuarioActivo() !=null) {
+			nombreUsuario = controlador.getUsuarioActivo().getNombre();
+		}
 
 		JLabel labelIconUser = new JLabel(nombreUsuario);
 		labelIconUser.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		labelIconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		labelIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 		panelHeader.add(labelIconUser, BorderLayout.EAST);
-		
+
 //FOOTER --------------------------------------------------------------------------
 		JPanel panelFooter = new JPanel();
 		panelFooter.setBackground(new Color(153, 204, 153));
@@ -146,8 +140,8 @@ public class VentanaReproduccionCancion extends JFrame {
 		btnPerfil.setIcon(new ImageIcon(VentanaMenu.class.getResource("/images/icones/profil.png")));
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelRight.add(btnPerfil);
-		
-		
+
+
 //CENTRO ------------------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(0, 0, 0, 0));
@@ -167,8 +161,7 @@ public class VentanaReproduccionCancion extends JFrame {
 			}
 		});
 		lblFichero.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		lblFichero.setIcon(
-				new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/exportar.png")));
+		lblFichero.setIcon(new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/exportar.png")));
 		lblFichero.setHorizontalAlignment(SwingConstants.LEFT);
 		lblFichero.setFont(new Font("Arial", Font.BOLD, 15));
 		lblFichero.setForeground(new Color(0, 100, 0));
@@ -182,8 +175,7 @@ public class VentanaReproduccionCancion extends JFrame {
 			}
 		});
 		lblFavorito.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		lblFavorito.setIcon(
-				new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/favorito.png")));
+		lblFavorito.setIcon(new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/favorito.png")));
 		lblFavorito.setHorizontalAlignment(SwingConstants.CENTER);
 		lblFavorito.setFont(new Font("Arial", Font.BOLD, 15));
 		lblFavorito.setForeground(new Color(0, 100, 0));
@@ -218,23 +210,27 @@ public class VentanaReproduccionCancion extends JFrame {
 		panelCardsCenter.add(panelImage);
 
 		JLabel lblImage = new JLabel("");
-		if (cancionSeleccionada !=null && cancionSeleccionada.getAlbum() !=null){
+		
+		if(cancionSeleccionada !=null && cancionSeleccionada.getAlbum() !=null){
 			String rutaImagen = "/images/albumes/" + cancionSeleccionada.getAlbum().getImagenPortada();
-			if(VentanaReproduccionCancion.class.getResource(rutaImagen) != null) {
+			
+			if(VentanaReproduccionCancion.class.getResource(rutaImagen) !=null) {
 				ImageIcon icon = new ImageIcon(VentanaReproduccionCancion.class.getResource(rutaImagen));
 				Image img = icon.getImage();
 				Image imgEscalada = img.getScaledInstance(220, 220, Image.SCALE_SMOOTH);
 				lblImage.setIcon(new ImageIcon(imgEscalada));
-			}else {
+			}else{
 				lblImage.setText("Imagen no disponible");
 			}
 		}
+		
 		lblImage.setPreferredSize(new Dimension(220, 220));
 		lblImage.setMaximumSize(new Dimension(220, 220));
 		panelImage.add(lblImage);
 
 		panelCardsCenter.add(Box.createVerticalStrut(20));
 
+		//Botones
 		JPanel panelPlay = new JPanel();
 		panelPlay.setBorder(new EmptyBorder(10, 10, 10, 10));
 		panelPlay.setBackground(new Color(240, 240, 240));
@@ -379,7 +375,6 @@ public class VentanaReproduccionCancion extends JFrame {
 		panelCardsCenter.add(progressBar);
 
 		timer = new Timer(1000, new ActionListener() {
-			@Override
 			public void actionPerformed(ActionEvent e) {
 				actualizarTiempoCancion();
 			}
@@ -405,7 +400,7 @@ public class VentanaReproduccionCancion extends JFrame {
 			tituloCancion = cancionSeleccionada.getTitulo();
 			if(cancionSeleccionada.getAlbum() !=null) {
 				tituloAlbum = cancionSeleccionada.getAlbum().getTitulo();
-				if (cancionSeleccionada.getAlbum().getMusico() !=null) {
+				if(cancionSeleccionada.getAlbum().getMusico() !=null) {
 					artista = cancionSeleccionada.getAlbum().getMusico().getNombre();
 				}
 			}
@@ -424,25 +419,26 @@ public class VentanaReproduccionCancion extends JFrame {
 			if(cancionSeleccionada !=null && cancionSeleccionada.getArchivoAudio() !=null) {
 				String ruta = "/audios/canciones/" + cancionSeleccionada.getArchivoAudio();
 				InputStream inputStream = VentanaReproduccionCancion.class.getResourceAsStream(ruta);
-				if (inputStream !=null) {
+				
+				if(inputStream !=null) {
 					player = new Player(inputStream);
 					hiloAudio = new Thread(new Runnable() {
 						@Override
 						public void run() {
 							try {
 								player.play();
-							} catch (Exception e) {
+							} catch(Exception e) {
 								System.out.println("Error reproduciendo audio: " + e.getMessage());
 							}
 						}
 					});
 					hiloAudio.start();
-				} else{
+				}else{
 					System.out.println("Audio no encontrado: " + ruta);
 				}
 			}
 		}catch(Exception e) {
-			 System.out.println("Error MP3: " + e.getMessage());
+			System.out.println("Error MP3: " + e.getMessage());
 		}
 	}
 
@@ -450,8 +446,8 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Para la reproduccion del mp3 actual.
 	 */
 	private void pararMP3() {
-		try {
-			if (player !=null) {
+		try{
+			if(player !=null) {
 				player.close();
 			}
 		}catch(Exception e) {
@@ -465,48 +461,46 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Si la cancion pertenece a un album, abre la ventana del album.
 	 * Si no hay album ni playlist de origen, vuelve al menu principal.
 	 */
-	
-	private void volverAtras() {
-	    if (playlistOrigen != null) {
-	        VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, playlistOrigen);
-	        ventanaPlaylist.setVisible(true);
-	    }else if (cancionSeleccionada != null && cancionSeleccionada.getAlbum() != null) {
-	        VentanaAlbum ventanaAlbum = new VentanaAlbum(controlador, cancionSeleccionada.getAlbum());
-	        ventanaAlbum.setVisible(true);
-	    }else{
-	        VentanaMenu ventanaMenu = new VentanaMenu(controlador);
-	        ventanaMenu.setVisible(true);
-	    }
-	    pararMP3();
-	    dispose();
+	private void  volverAtras() {
+		timer.stop();
+		pararMP3();
+		
+		if(playlistOrigen !=null) {
+			ArrayList<Podcast> lstPodcasts;
+			
+			if(playlistOrigen.getIdPlaylist() > 0) {
+				lstPodcasts = controlador.getPodcastsPlaylist(playlistOrigen.getIdPlaylist());
+			}else{
+				lstPodcasts = controlador.getPodcastsFavoritos();
+				playlistOrigen.setCanciones(new ArrayList<>(controlador.getCancionesFavoritas()));
+			}
+			VentanaPlaylist ventanaPlaylist = new VentanaPlaylist(controlador, playlistOrigen, lstPodcasts);
+			ventanaPlaylist.setVisible(true);
+			
+		}else if(cancionSeleccionada !=null && cancionSeleccionada.getAlbum() !=null) {
+			VentanaAlbum ventanaAlbum = new VentanaAlbum(controlador, cancionSeleccionada.getAlbum());
+			ventanaAlbum.setVisible(true);
+		}else{
+			VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+			ventanaMenu.setVisible(true);
+		}
+	dispose();
 	}
 
 	/**
 	 * Exporta la informacion de la cancion seleccionada a un fichero de texto.
 	 */
 	private void exportarCancionAFichero() {
-		try {
-			java.io.File carpeta = new java.io.File("Fichero");
-			if(!carpeta.exists()) {
-				carpeta.mkdirs();
+		
+		if(cancionSeleccionada !=null) {
+			try {
+				controlador.exportarCancionAFichero(cancionSeleccionada, duracionTotal);JOptionPane.showMessageDialog(null, "Fichero exportado correctamente en carpeta 'Fichero'",
+						"Exportar", JOptionPane.INFORMATION_MESSAGE);
+			}catch(Exception ex) {
+				JOptionPane.showMessageDialog(null, "Error exportando fichero: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
-			FileWriter fw = new FileWriter("Fichero/" + cancionSeleccionada.getTitulo() + ".txt");
-			fw.write("CANCION\n");
-			fw.write("-------------------\n");
-			fw.write("Titulo: " + cancionSeleccionada.getTitulo() + "\n");
-			
-			if(cancionSeleccionada.getAlbum() !=null) {
-				fw.write("Album: " + cancionSeleccionada.getAlbum().getTitulo() + "\n");
-				if (cancionSeleccionada.getAlbum().getMusico() !=null) {
-					fw.write("Artista: " + cancionSeleccionada.getAlbum().getMusico().getNombre() + "\n");
-				}
-			}
-			fw.write("Duracion: " + formatearTiempo(duracionTotal));
-			fw.close();
-			
-			JOptionPane.showMessageDialog(null, "Fichero exportado correctamente");
-		}catch(Exception ex) {
-			JOptionPane.showMessageDialog(null, "Error exportando fichero");
+		}else{
+			JOptionPane.showMessageDialog(null, "No hay cancion seleccionada", "Error", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
@@ -514,16 +508,19 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Anade la cancion seleccionada a favoritos del usuario activo.
 	 */
 	private void anadirCancionAFavoritos() {
-		if (controlador.getUsuarioActivo() !=null && cancionSeleccionada !=null) {
+		
+		if(controlador.getUsuarioActivo() !=null && cancionSeleccionada !=null) {
+			
 			int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
 			int idCancion = cancionSeleccionada.getIdAudio();
 			boolean anadido = controlador.marcarFavorito(idUsuario, idCancion);
-			if (anadido) {
+			
+			if(anadido) {
 				JOptionPane.showMessageDialog(null, "Cancion anadida a favoritos");
-			} else {
+			}else{
 				JOptionPane.showMessageDialog(null, "No se pudo anadir a favoritos");
 			}
-		} else {
+		}else{
 			JOptionPane.showMessageDialog(null, "No hay usuario o cancion seleccionada");
 		}
 	}
@@ -534,34 +531,37 @@ public class VentanaReproduccionCancion extends JFrame {
 	 */
 	private void anadirCancionAPlaylist() {
 		
-		if (controlador.getUsuarioActivo() !=null && cancionSeleccionada !=null) {
+		if(controlador.getUsuarioActivo() !=null && cancionSeleccionada !=null) {
 			ArrayList<Playlist> lstPlaylists = controlador.getPlaylistsUsuario();
-			
-			if (lstPlaylists ==null || lstPlaylists.isEmpty()) {
-				JOptionPane.showMessageDialog(null, "No tienes playlists creadas", "Playlist",JOptionPane.WARNING_MESSAGE);
+
+			if(lstPlaylists ==null || lstPlaylists.isEmpty()) {
+				JOptionPane.showMessageDialog(null, "No tienes playlists creadas", "Playlist", JOptionPane.WARNING_MESSAGE);
 			}else{
 				JComboBox<String> comboPlaylists = new JComboBox<String>();
-				
-				for (Playlist playlist : lstPlaylists) {
+
+				for(Playlist playlist : lstPlaylists) {
 					comboPlaylists.addItem(playlist.getTitulo());
 				}
-				int respuesta = JOptionPane.showConfirmDialog(null, comboPlaylists, "Selecciona una playlist",JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-				
-				if (respuesta ==JOptionPane.OK_OPTION) {
+				int respuesta = JOptionPane.showConfirmDialog(null, comboPlaylists, "Selecciona una playlist", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+				if(respuesta ==JOptionPane.OK_OPTION) {
 					String nombrePlaylist = (String) comboPlaylists.getSelectedItem();
-					if (nombrePlaylist != null && !nombrePlaylist.isEmpty()) {
+					
+					if(nombrePlaylist !=null && !nombrePlaylist.isEmpty()) {
 						int idUsuario = controlador.getUsuarioActivo().getIdUsuario();
 						int idCancion = cancionSeleccionada.getIdAudio();
-						boolean ok = controlador.anadirCancionPlaylistPorNombre(idUsuario, nombrePlaylist, idCancion);
-						if (ok) {
-							JOptionPane.showMessageDialog(null, "Cancion anadida a playlist");
-						} else {
-							JOptionPane.showMessageDialog(null, "Esta cancion ya esta anadida en esta playlist","Playlist", JOptionPane.WARNING_MESSAGE);
+						int resultado = controlador.anadirAudioPlaylistPorNombre(idUsuario, nombrePlaylist, idCancion);
+						if(resultado == 1){
+							JOptionPane.showMessageDialog(null, "Cancion anadida a la playlist", "Playlist", JOptionPane.INFORMATION_MESSAGE);
+						}else if(resultado == 0){
+							JOptionPane.showMessageDialog(null, "Esta cancion ya esta en esta playlist", "Playlist", JOptionPane.WARNING_MESSAGE);
+						}else{
+							JOptionPane.showMessageDialog(null, "No se pudo anadir la cancion", "Error", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				}
 			}
-		} else {
+		}else{
 			JOptionPane.showMessageDialog(null, "No hay usuario o cancion seleccionada");
 		}
 	}
@@ -571,21 +571,20 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Si el usuario es FREE, solo puede saltar cada 10 minutos.
 	 */
 	private void irCancionAnterior() {
-		boolean puedeSaltar =true;
-		
-		if (controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
+		boolean puedeSaltar = true;
+
+		if(controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
 			if(contadorSalto < TIEMPO_ENTRE_SALTOS_FREE) {
 				puedeSaltar = false;
-				JOptionPane.showMessageDialog(null,"Usuario FREE: tienes que esperar 10 minutos para saltar otra cancion");
+				JOptionPane.showMessageDialog(null, "Usuario FREE: tienes que esperar 10 minutos para saltar otra cancion");
 			}
 		}
-		if (puedeSaltar && posicionActual> 0) {
+		if(puedeSaltar && posicionActual > 0) {
 			contadorSalto = 0;
 			pararMP3();
-			VentanaReproduccionCancion ventanaReproduccion = new VentanaReproduccionCancion(controlador, canciones, posicionActual - 1);
-			ventanaReproduccion.setVisible(true);
+			VentanaReproduccionCancion ventanaReproduccionCancion = new VentanaReproduccionCancion(controlador, lstCanciones, posicionActual - 1);
+			ventanaReproduccionCancion.setVisible(true);
 			dispose();
-		
 		}
 	}
 
@@ -595,30 +594,29 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * y la siguiente cancion se elige aleatoriamente.
 	 */
 	private void irCancionSiguiente() {
-		boolean puedeSaltar =true;
-		
-		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
-			
-			if(contadorSalto< TIEMPO_ENTRE_SALTOS_FREE) {
+		boolean puedeSaltar = true;
+
+		if(controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
+			if(contadorSalto < TIEMPO_ENTRE_SALTOS_FREE) {
 				puedeSaltar = false;
-				JOptionPane.showMessageDialog(null,"Usuario FREE: tienes que esperar 10 minutos para saltar otra cancion");
+				JOptionPane.showMessageDialog(null, "Usuario FREE: tienes que esperar 10 minutos para saltar otra cancion");
 			}
 		}
-		if (puedeSaltar) {
+		if(puedeSaltar) {
 			int siguientePosicion;
-			
-			if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+
+			if(controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
 				Random random = new Random();
-				siguientePosicion = random.nextInt(canciones.size());
+				siguientePosicion = random.nextInt(lstCanciones.size());
 			}else{
 				siguientePosicion = posicionActual + 1;
 			}
-			
-			if(siguientePosicion< canciones.size() && siguientePosicion >= 0) {
+
+			if(siguientePosicion < lstCanciones.size() && siguientePosicion >= 0) {
 				contadorSalto = 0;
 				pararMP3();
-				VentanaReproduccionCancion ventanaReproduccion = new VentanaReproduccionCancion(controlador, canciones, siguientePosicion);
-				ventanaReproduccion.setVisible(true);
+				VentanaReproduccionCancion ventanaReproduccionCancion = new VentanaReproduccionCancion(controlador, lstCanciones, siguientePosicion);
+				ventanaReproduccionCancion.setVisible(true);
 				dispose();
 			}
 		}
@@ -629,12 +627,11 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * Tambien registra la reproduccion una sola vez.
 	 */
 	private void controlarPlayPause() {
-		
-		if (!isPlaying){
-			isPlaying =true;
+		if(!isPlaying){
+			isPlaying = true;
 			lblPlay.setText("Pause");
 			lblPlay.setIcon(new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/pause.png")));
-			
+
 			if(!reproduccionRegistrada) {
 				controlador.registrarReproduccion(cancionSeleccionada.getIdAudio());
 				reproduccionRegistrada = true;
@@ -658,11 +655,11 @@ public class VentanaReproduccionCancion extends JFrame {
 		contadorSalto++;
 		lblContador.setText(formatearTiempo(segundosActuales) + " / " + formatearTiempo(duracionTotal));
 		progressBar.setValue(segundosActuales);
-		
-		if(segundosActuales>= duracionTotal) {
+
+		if(duracionTotal > 0 && segundosActuales >= duracionTotal) {
 			timer.stop();
 			pararMP3();
-			isPlaying =false;
+			isPlaying = false;
 			mostrarAnuncioFree();
 			lblPlay.setText("Play");
 			lblPlay.setIcon(new ImageIcon(VentanaReproduccionCancion.class.getResource("/images/icones/play.png")));
@@ -676,20 +673,19 @@ public class VentanaReproduccionCancion extends JFrame {
 	 * @return texto con formato m:ss
 	 */
 	private String formatearTiempo(int segundos) {
-	    int minutos = segundos / 60;
-	    int seg = segundos % 60;
-	    String tiempoFormateado = minutos + ":" + String.format("%02d", seg);
-	  return tiempoFormateado;
+		int minutos = segundos / 60;
+		int seg = segundos % 60;
+		String tiempoFormateado = minutos + ":" + String.format("%02d", seg);
+		return tiempoFormateado;
 	}
-	
+
 	/**
 	 * Muestra un anuncio aleatorio para usuarios FREE al terminar la cancion.
 	 */
 	private void mostrarAnuncioFree() {
-		
-		if (controlador.getUsuarioActivo().getTipo() == TipoUsuario.FREE) {
+		if(controlador.getUsuarioActivo().getTipo() ==TipoUsuario.FREE) {
 			Anuncio anuncio = controlador.getAnuncioAleatorio();
-			if (anuncio !=null){
+			if(anuncio !=null){
 				VentanaAnuncio ventanaAnuncio = new VentanaAnuncio(anuncio);
 				ventanaAnuncio.setVisible(true);
 			}
@@ -737,17 +733,17 @@ public class VentanaReproduccionCancion extends JFrame {
 	 *
 	 * @return lista de canciones
 	 */
-	public ArrayList<Cancion> getCanciones() {
-		return canciones;
+	public ArrayList<Cancion> getLstCanciones() {
+		return lstCanciones;
 	}
 
 	/**
 	 * Establece la lista de canciones disponibles.
 	 *
-	 * @param canciones lista de canciones a establecer
+	 * @param lstCanciones lista de canciones a establecer
 	 */
-	public void setCanciones(ArrayList<Cancion> canciones) {
-		this.canciones = canciones;
+	public void setLstCanciones(ArrayList<Cancion> lstCanciones) {
+		this.lstCanciones = lstCanciones;
 	}
 
 	/**
@@ -786,7 +782,7 @@ public class VentanaReproduccionCancion extends JFrame {
 	public void setPlaylistOrigen(Playlist playlistOrigen) {
 		this.playlistOrigen = playlistOrigen;
 	}
-	
+
 	/**
 	 * Muestra el perfil del Usuario activo.
 	 */
@@ -796,13 +792,13 @@ public class VentanaReproduccionCancion extends JFrame {
 		int tipo;
 
 		Cliente cliente = controlador.getClienteActivo();
-		if(cliente == null){
+		if(cliente ==null){
 			mensaje = "Perfil de Administrador\nUsuario: " + controlador.getUsuarioActivo().getUsername();
 			titulo = "Perfil";
 			tipo = JOptionPane.INFORMATION_MESSAGE;
 		}else{
 			String tipoCliente = "FREE";
-			if(cliente.getTipo() == TipoUsuario.PREMIUM){
+			if(cliente.getTipo() ==TipoUsuario.PREMIUM){
 				tipoCliente = "PREMIUM";
 			}
 			mensaje = "Nombre: " + cliente.getNombre() + " " + cliente.getApellido() + "\n"

@@ -1,15 +1,17 @@
 package Modelo.POO.excepciones;
 
+
 /**
- * Excepción que se lanza cuando el login falla
- * (usuario no existe o contraseña incorrecta).
+ * Excepcion que se lanza cuando el login falla
+ * (usuario no existe o contrasena incorrecta)
  */
+
 public class LoginIncorrectoException extends Exception {
 
 	private static final long serialVersionUID = 1L;
 
 	public LoginIncorrectoException() {
-		super("Usuario o contraseña incorrectos");
+		super("Usuario o contrasena incorrectos");
 	}
 
 	public LoginIncorrectoException(String mensaje) {

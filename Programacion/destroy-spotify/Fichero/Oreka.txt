@@ -3,4 +3,5 @@ CANCION
 Titulo: Oreka
 Album: Jaio.Musika.Hil
 Artista: Berri Txarrak
+Reproducciones: 41
 Duracion: 3:30

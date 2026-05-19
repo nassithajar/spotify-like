@@ -46,13 +46,17 @@ public class VentanaRegistro extends JFrame {
 
 	private boolean premiumComprado = false;
 
+	/**
+	 * Constructor con Controlador. Inicializa y construye todos los componentes visuales del formulario de registro.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public VentanaRegistro(Controlador controlador) {
 		this.controlador = controlador;
 
 		setFont(new Font("Dialog", Font.BOLD, 14));
 		setForeground(new Color(0, 102, 0));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(
-				VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaRegistro.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Registro de Usuario");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 800, 720);
@@ -79,9 +83,9 @@ public class VentanaRegistro extends JFrame {
 		JLabel lblIconMusic = new JLabel("");
 		lblIconMusic.setHorizontalAlignment(SwingConstants.CENTER);
 		lblIconMusic.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		try {
+		try{
 			lblIconMusic.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/music.png")));
-		} catch(Exception e) {
+		}catch(Exception e){
 			lblIconMusic.setText("");
 		}
 		panelHeader.add(lblIconMusic, BorderLayout.WEST);
@@ -89,9 +93,9 @@ public class VentanaRegistro extends JFrame {
 		JLabel lblIconUser = new JLabel("");
 		lblIconUser.setHorizontalAlignment(SwingConstants.CENTER);
 		lblIconUser.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		try {
+		try{
 			lblIconUser.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/profil.png")));
-		} catch(Exception e) {
+		}catch(Exception e){
 			lblIconUser.setText("");
 		}
 		panelHeader.add(lblIconUser, BorderLayout.EAST);
@@ -109,6 +113,7 @@ public class VentanaRegistro extends JFrame {
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
+		//Atras
 		btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -119,9 +124,9 @@ public class VentanaRegistro extends JFrame {
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setPreferredSize(new Dimension(135, 35));
 		btnAtras.setHorizontalAlignment(SwingConstants.LEFT);
-		try {
+		try{
 			btnAtras.setIcon(new ImageIcon(VentanaRegistro.class.getResource("/images/icones/iconAtras (1).png")));
-		} catch(Exception e) {
+		}catch(Exception e){
 
 		}
 		panelLeft.add(btnAtras);
@@ -131,6 +136,7 @@ public class VentanaRegistro extends JFrame {
 		panelRight.setLayout(new FlowLayout(FlowLayout.RIGHT, 15, 10));
 		panelFooter.add(panelRight, BorderLayout.EAST);
 
+		//Botones
 		btnComprarPremium = new JButton("Comprar Premium");
 		btnComprarPremium.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -185,9 +191,7 @@ public class VentanaRegistro extends JFrame {
 
 		txtNombre = new JTextField();
 		txtNombre.setPreferredSize(campoDimension);
-		txtNombre.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtNombre.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelNombre.add(txtNombre, BorderLayout.CENTER);
 
 		// Apellido
@@ -204,9 +208,7 @@ public class VentanaRegistro extends JFrame {
 
 		txtApellido = new JTextField();
 		txtApellido.setPreferredSize(campoDimension);
-		txtApellido.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtApellido.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelApellido.add(txtApellido, BorderLayout.CENTER);
 
 		// Usuario
@@ -223,9 +225,7 @@ public class VentanaRegistro extends JFrame {
 
 		txtUsuario = new JTextField();
 		txtUsuario.setPreferredSize(campoDimension);
-		txtUsuario.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtUsuario.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelUsuario.add(txtUsuario, BorderLayout.CENTER);
 
 		// Password
@@ -242,9 +242,7 @@ public class VentanaRegistro extends JFrame {
 
 		txtPassword = new JPasswordField();
 		txtPassword.setPreferredSize(campoDimension);
-		txtPassword.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtPassword.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelPassword.add(txtPassword, BorderLayout.CENTER);
 
 		// Confirmar
@@ -261,9 +259,7 @@ public class VentanaRegistro extends JFrame {
 
 		txtConfirmar = new JPasswordField();
 		txtConfirmar.setPreferredSize(campoDimension);
-		txtConfirmar.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtConfirmar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelConfirmar.add(txtConfirmar, BorderLayout.CENTER);
 
 		// Fecha nacimiento
@@ -281,9 +277,7 @@ public class VentanaRegistro extends JFrame {
 		txtFechaNacimiento = new JTextField();
 		txtFechaNacimiento.setToolTipText("yyyy-mm-dd");
 		txtFechaNacimiento.setPreferredSize(campoDimension);
-		txtFechaNacimiento.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtFechaNacimiento.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelFechaNacimiento.add(txtFechaNacimiento, BorderLayout.CENTER);
 
 		// Fecha registro
@@ -304,9 +298,7 @@ public class VentanaRegistro extends JFrame {
 		txtFechaRegistro.setBackground(new Color(220, 220, 220));
 		txtFechaRegistro.setForeground(Color.GRAY);
 		txtFechaRegistro.setPreferredSize(campoDimension);
-		txtFechaRegistro.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtFechaRegistro.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelFechaRegistro.add(txtFechaRegistro, BorderLayout.CENTER);
 
 		// Premium hasta
@@ -326,9 +318,7 @@ public class VentanaRegistro extends JFrame {
 		txtFechaPremium.setBackground(new Color(220, 220, 220));
 		txtFechaPremium.setForeground(Color.GRAY);
 		txtFechaPremium.setPreferredSize(campoDimension);
-		txtFechaPremium.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtFechaPremium.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelPremium.add(txtFechaPremium, BorderLayout.CENTER);
 
 		// Idioma
@@ -343,11 +333,9 @@ public class VentanaRegistro extends JFrame {
 		lblIdioma.setPreferredSize(labelDimension);
 		panelIdioma.add(lblIdioma, BorderLayout.WEST);
 
-		cmbIdioma = new JComboBox<String>(new String[] {"Euskara", "Castellano", "English"});
+		cmbIdioma = new JComboBox<String>(new String[] {"Euskara", "Español", "English"});
 		cmbIdioma.setPreferredSize(campoDimension);
-		cmbIdioma.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		cmbIdioma.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelIdioma.add(cmbIdioma, BorderLayout.CENTER);
 
 		cmbIdioma.addActionListener(new ActionListener() {
@@ -376,14 +364,16 @@ public class VentanaRegistro extends JFrame {
 		txtTipoCuenta.setBackground(new Color(220, 220, 220));
 		txtTipoCuenta.setForeground(Color.GRAY);
 		txtTipoCuenta.setPreferredSize(campoDimension);
-		txtTipoCuenta.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtTipoCuenta.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelTipo.add(txtTipoCuenta, BorderLayout.CENTER);
 
 		aplicarIdioma();
 	}
 
+	/**
+	 * Recoge los datos del formulario, los valida y registra al usuario en el sistema.
+	 * Muestra mensajes de error si algun campo es invalido o las contrasenas no coinciden.
+	 */
 	private void doGuardar() {
 		String nombre = txtNombre.getText().trim();
 		String apellido = txtApellido.getText().trim();
@@ -397,61 +387,56 @@ public class VentanaRegistro extends JFrame {
 		LocalDate fechaNacimiento = null;
 		LocalDate fechaPremium = null;
 
-		if(nombre.isEmpty() || apellido.isEmpty() || usuario.isEmpty() || password.isEmpty()
-				|| confirmar.isEmpty() || fechaNacimientoTexto.isEmpty()){
-			JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.campos"),
-					IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
+		if(nombre.isEmpty() || apellido.isEmpty() || usuario.isEmpty() || password.isEmpty()|| confirmar.isEmpty() || fechaNacimientoTexto.isEmpty()){
+			JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.campos"),IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
 			correcto = false;
 		}
 
 		if(correcto && !password.equals(confirmar)){
-			JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.password"),
-					IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.password"),IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
 			correcto = false;
 		}
 
 		if(correcto){
-			try {
+			try{
 				fechaNacimiento = LocalDate.parse(fechaNacimientoTexto);
-			} catch(Exception e) {
-				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.fechaNacimiento"),
-						IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
+			}catch(Exception e){
+				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.fechaNacimiento"),IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
 				correcto = false;
 			}
 		}
 
 		if(correcto && premiumComprado){
-			try {
+			try{
 				fechaPremium = LocalDate.parse(txtFechaPremium.getText().trim());
-			} catch(Exception e) {
-				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.fechaPremium"),
-						IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
+			}catch(Exception e){
+				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.fechaPremium"),IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
 				correcto = false;
 			}
 		}
 
 		if(correcto){
-			try {
+			try{
 				if(premiumComprado){
 					controlador.registrarPremium(nombre, apellido, idioma, usuario, password, fechaNacimiento, fechaPremium);
 				}else{
 					controlador.registrarFree(nombre, apellido, idioma, usuario, password, fechaNacimiento);
 				}
 
-				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.registroOk"),
-						IdiomaManager.getTexto("mensaje.registro"), JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(this, IdiomaManager.getTexto("mensaje.registroOk"),IdiomaManager.getTexto("mensaje.registro"), JOptionPane.INFORMATION_MESSAGE);
 				volverLogin();
 
-			} catch(RegistroInvalidoException ex) {
-				JOptionPane.showMessageDialog(this, ex.getMessage(),
-						IdiomaManager.getTexto("mensaje.errorRegistro"), JOptionPane.ERROR_MESSAGE);
-			} catch(Exception ex) {
-				JOptionPane.showMessageDialog(this, "Error inesperado: " + ex.getMessage(),
-						IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
+			}catch(RegistroInvalidoException ex){
+				JOptionPane.showMessageDialog(this, ex.getMessage(),IdiomaManager.getTexto("mensaje.errorRegistro"), JOptionPane.ERROR_MESSAGE);
+			}catch(Exception ex){
+				JOptionPane.showMessageDialog(this, "Error inesperado: " + ex.getMessage(),IdiomaManager.getTexto("mensaje.error"), JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
 
+	/**
+	 * Aplica los textos del idioma seleccionado a todos los componentes de la ventana.
+	 */
 	private void aplicarIdioma() {
 		lblTitulo.setText(IdiomaManager.getTexto("registro.titulo"));
 		lblNombre.setText(IdiomaManager.getTexto("registro.nombre"));
@@ -472,15 +457,29 @@ public class VentanaRegistro extends JFrame {
 		setTitle(IdiomaManager.getTexto("registro.titulo"));
 	}
 
+	/**
+	 * Cierra la ventana actual y vuelve a la pantalla de login.
+	 */
 	private void volverLogin() {
-		new VentanaLogin(controlador).setVisible(true);
+		VentanaLogin ventanaLogin = new VentanaLogin(controlador);
+		ventanaLogin.setVisible(true);
 		dispose();
 	}
 
+	/**
+	 * Devuelve el controlador asociado a esta ventana.
+	 *
+	 * @return controlador compartido
+	 */
 	public Controlador getControlador() {
 		return controlador;
 	}
 
+	/**
+	 * Establece el controlador asociado a esta ventana.
+	 *
+	 * @param controlador controlador compartido
+	 */
 	public void setControlador(Controlador controlador) {
 		this.controlador = controlador;
 	}

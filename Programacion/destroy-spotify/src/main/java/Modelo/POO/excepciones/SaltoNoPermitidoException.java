@@ -1,8 +1,8 @@
 package Modelo.POO.excepciones;
 
 /**
- * Excepción que se lanza cuando un cliente FREE intenta saltar
- * una canción antes de que pasen los 10 minutos requeridos.
+ * Excepcion que se lanza cuando un cliente FREE intenta saltar
+ * una cancion antes de que pasen los 10 minutos requeridos.
  */
 public class SaltoNoPermitidoException extends Exception {
 

@@ -15,10 +15,10 @@ public class VentanaCRUDAlbum extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane ;
-	private JTextField textid;
+	private JTextField txtId;
 	private JTextField txtGenero ;
 	private JTextField txtImagenPortada;
-	private JTextField textTitulo;
+	private JTextField txtTitulo;
 	private JTextField txtAnio ;
 	private JTextArea  txtDescripcion;
 	private JComboBox<String> cmbArtista;
@@ -68,7 +68,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-// CABESERA --------------------------------------------------------
+//CABECERA --------------------------------------------------------
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(new Color(46, 139, 87));
 		panelHeader.setPreferredSize(new Dimension(0, 70));
@@ -105,7 +105,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		panelFooter.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
 		panelFooter.setLayout(new BorderLayout(0, 0));
 
-		// Atras
+		//Atras
 		JPanel panelFooterLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooterLeft.setOpaque(false);
 		panelFooter.add(panelFooterLeft, BorderLayout.WEST);
@@ -135,7 +135,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		btnPerfil.setPreferredSize(new Dimension(135, 35));
 		panelFooterRight.add(btnPerfil);
 
-// CENTRO -----------------------------------------------------------------------------
+//CENTRO -----------------------------------------------------------------------------
 		JPanel panelCentro = new JPanel(new BorderLayout(0, 0));
 		panelCentro.setBackground(new Color(240, 255, 240));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
@@ -181,14 +181,13 @@ public class VentanaCRUDAlbum extends JFrame {
 		lblID.setFont(new Font("Arial", Font.BOLD, 14));
 		panelID.add(lblID, BorderLayout.WEST);
 
-		textid = new JTextField();
-		textid.setForeground(Color.GRAY);
-		textid.setFont(new Font("Arial", Font.PLAIN, 13));
-		textid.setEditable(false);
-		textid.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-		textid.setBackground(new Color(220, 220, 220));
-		panelID.add(textid, BorderLayout.CENTER);
+		txtId = new JTextField();
+		txtId.setForeground(Color.GRAY);
+		txtId.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtId.setEditable(false);
+		txtId.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtId.setBackground(new Color(220, 220, 220));
+		panelID.add(txtId, BorderLayout.CENTER);
 
 		//Titulo
 		JPanel panelTitulo = new JPanel((LayoutManager) null);
@@ -202,11 +201,10 @@ public class VentanaCRUDAlbum extends JFrame {
 		lblTitulo_1.setFont(new Font("Arial", Font.BOLD, 14));
 		panelTitulo.add(lblTitulo_1, BorderLayout.WEST);
 
-		textTitulo = new JTextField();
-		textTitulo.setFont(new Font("Arial", Font.PLAIN, 13));
-		textTitulo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-		panelTitulo.add(textTitulo, BorderLayout.CENTER);
+		txtTitulo = new JTextField();
+		txtTitulo.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtTitulo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		panelTitulo.add(txtTitulo, BorderLayout.CENTER);
 
 		//Genero
 		JPanel panelGenero = new JPanel((LayoutManager) null);
@@ -222,8 +220,7 @@ public class VentanaCRUDAlbum extends JFrame {
 
 		txtGenero = new JTextField();
 		txtGenero.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtGenero.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtGenero.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelGenero.add(txtGenero, BorderLayout.CENTER);
 
 		//Anio
@@ -240,8 +237,7 @@ public class VentanaCRUDAlbum extends JFrame {
 
 		txtAnio = new JTextField();
 		txtAnio.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtAnio.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtAnio.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelAnio.add(txtAnio, BorderLayout.CENTER);
 
 		//Combo Artista
@@ -258,8 +254,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		cmbArtista.setFont(new Font("Arial", Font.BOLD, 13));
 		cmbArtista.setForeground(new Color(51, 153, 102));
 		cmbArtista.setPreferredSize(new Dimension(220, 30));
-		cmbArtista.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),
-				BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		cmbArtista.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelArtista.add(cmbArtista, BorderLayout.CENTER);
 		panelForm.add(panelArtista);
 
@@ -277,8 +272,7 @@ public class VentanaCRUDAlbum extends JFrame {
 
 		txtImagenPortada = new JTextField();
 		txtImagenPortada.setFont(new Font("Arial", Font.PLAIN, 13));
-		txtImagenPortada.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtImagenPortada.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelImg.add(txtImagenPortada, BorderLayout.CENTER);
 
 		//Descripcion
@@ -295,8 +289,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtDescripcion.setLineWrap(true);
 		txtDescripcion.setWrapStyleWord(true);
-		txtDescripcion.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtDescripcion.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelDesc.add(new JScrollPane(txtDescripcion), BorderLayout.CENTER);
 		panelForm.add(panelDesc);
 
@@ -379,15 +372,14 @@ public class VentanaCRUDAlbum extends JFrame {
 			configurarEventos();
 	}
 
-	// ---------------------------------------------------------------------------------------
-
 	/**
 	 * Configura los eventos basicos de la ventana (btnAtras y btnLimpiar).
 	 */
 	private void configurarEventos() {
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaGestionMusica(controlador).setVisible(true);
+				VentanaGestionMusica ventanaGestionMusica = new VentanaGestionMusica(controlador);
+				ventanaGestionMusica.setVisible(true);
 				dispose();
 			}
 		});
@@ -402,8 +394,8 @@ public class VentanaCRUDAlbum extends JFrame {
 	 * Vacia el formulario y deselecciona la lista.
 	 */
 	private void limpiarFormulario() {
-		textid.setText("");
-		textTitulo.setText("");
+		txtId.setText("");
+		txtTitulo.setText("");
 		txtGenero.setText("");
 		txtAnio.setText("");
 		txtImagenPortada.setText("");
@@ -419,12 +411,14 @@ public class VentanaCRUDAlbum extends JFrame {
 	private void cargarMusicosCombo() {
 		
 		if (controlador !=null){
+			
 			cmbArtista.removeAllItems();
 			cmbArtista.addItem("-- Seleccionar musico --");
 			musicosCombo.clear();
 			ArrayList< Musico> lstMusicos = controlador.getMusicos();
 			
 			if(lstMusicos !=null){
+				
 				for (Musico musico : lstMusicos) {
 					musicosCombo.add(musico);
 					cmbArtista.addItem(musico.getIdArtista() + " - " + musico.getNombre());
@@ -439,6 +433,7 @@ public class VentanaCRUDAlbum extends JFrame {
 	private void cargarAlbumes() {
 		
 		if(controlador != null){
+			
 			modeloAlbumes.clear();
 			albumesCargados.clear();			
 			ArrayList<Album> lstAlbumes = controlador.getTodosAlbumes();
@@ -477,6 +472,7 @@ public class VentanaCRUDAlbum extends JFrame {
 	private void configurarEventosCRUD() {
 		
 		listaAlbumes.addListSelectionListener(new ListSelectionListener() {
+			@Override
 			public void valueChanged(ListSelectionEvent e) {
 				
 				if(!e.getValueIsAdjusting()){
@@ -484,16 +480,16 @@ public class VentanaCRUDAlbum extends JFrame {
 					
 					if(indice >=0 && indice< albumesCargados.size()){
 						Album album = albumesCargados.get(indice);
-						textid.setText(String.valueOf(album.getIdAlbum())) ;
+						txtId.setText(String.valueOf(album.getIdAlbum())) ;
 						
 						if(album.getTitulo() != null){
-							textTitulo.setText(album.getTitulo());
+							txtTitulo.setText(album.getTitulo());
 						} else {
-							textTitulo.setText("");
+							txtTitulo.setText("");
 						}
 						if (album.getGenero() != null){
 							txtGenero.setText(album.getGenero()) ;
-						} else {
+						} else{
 							txtGenero.setText("");
 						}
 						txtAnio.setText(String.valueOf(album.getAnioPublicacion())) ;
@@ -519,8 +515,9 @@ public class VentanaCRUDAlbum extends JFrame {
 		//Boton Nuevo
 		btnNuevo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				if(validarFormulario()) {
+					
 					Album album = new Album() ;
 					boolean albumRellenado = rellenarAlbum(album);
 					
@@ -528,12 +525,12 @@ public class VentanaCRUDAlbum extends JFrame {
 						boolean albumCreado = controlador.crearAlbum(album);
 						
 						if(albumCreado){
+							
 							JOptionPane.showMessageDialog(null, "Album creado correctamente") ;
 							cargarAlbumes();
 							limpiarFormulario() ;
 						} else{
-							JOptionPane.showMessageDialog(null, "Error al crear el album", "Error",
-									JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(null, "Error al crear el album", "Error",JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				}
@@ -543,14 +540,15 @@ public class VentanaCRUDAlbum extends JFrame {
 		//Boton Modificar
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
-				if(textid.getText().trim().isEmpty()) {
+
+				if(txtId.getText().trim().isEmpty()) {
 					JOptionPane.showMessageDialog(null, "Selecciona un album", "Aviso", JOptionPane.WARNING_MESSAGE);
 				}else{
+					
 					if (validarFormulario()){
 						try {
 							Album album = new Album();
-							album.setIdAlbum(Integer.parseInt(textid.getText().trim())) ;
+							album.setIdAlbum(Integer.parseInt(txtId.getText().trim())) ;
 							boolean albumRellenado = rellenarAlbum(album);
 							
 							if(albumRellenado){
@@ -560,9 +558,9 @@ public class VentanaCRUDAlbum extends JFrame {
 									JOptionPane.showMessageDialog(null, "Album modificado correctamente") ;
 									cargarAlbumes();
 									limpiarFormulario();
+									
 								}else{
-									JOptionPane.showMessageDialog(null, "Error al modificar el album", "Error",
-											JOptionPane.ERROR_MESSAGE) ;
+									JOptionPane.showMessageDialog(null, "Error al modificar el album", "Error",JOptionPane.ERROR_MESSAGE) ;
 								}
 							}
 						}catch(NumberFormatException ex) {
@@ -576,17 +574,15 @@ public class VentanaCRUDAlbum extends JFrame {
 		//Boton Eliminar
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
-				if(textid.getText().trim().isEmpty()){
+
+				if(txtId.getText().trim().isEmpty()){
 					JOptionPane.showMessageDialog(null, "Selecciona un album", "Aviso", JOptionPane.WARNING_MESSAGE);
 				}else{
-					int opcion = JOptionPane.showConfirmDialog(null,
-							"¿Borrar este album? Tambien se borraran sus canciones", "Confirmar",
-							JOptionPane.YES_NO_OPTION) ;
+					int opcion = JOptionPane.showConfirmDialog(null,	"¿Borrar este album? Tambien se borraran sus canciones", "Confirmar",JOptionPane.YES_NO_OPTION) ;
 					
 					if(opcion == JOptionPane.YES_OPTION) {
 						try {
-							int id = Integer.parseInt(textid.getText().trim()) ;
+							int id = Integer.parseInt(txtId.getText().trim()) ;
 							boolean albumBorrado = controlador.borrarAlbum(id);
 							
 							if (albumBorrado){
@@ -608,9 +604,9 @@ public class VentanaCRUDAlbum extends JFrame {
 		//Campo Imagen (pulsar Enter para cargar portada)
 		txtImagenPortada.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e) {
-				cargarPortada(txtImagenPortada.getText()) ;
+				cargarPortada(txtImagenPortada.getText());
 			}
-		}) ;
+		});
 	}
 
 	/**
@@ -620,7 +616,7 @@ public class VentanaCRUDAlbum extends JFrame {
 	 * @return true si los datos son validos, false en caso contrario
 	 */
 	private boolean rellenarAlbum( Album album) {
-		album.setTitulo(textTitulo.getText().trim());
+		album.setTitulo(txtTitulo.getText().trim());
 		album.setGenero(txtGenero.getText().trim()) ;
 		album.setDescripcion(txtDescripcion.getText().trim());
 		album.setImagenPortada(txtImagenPortada.getText().trim()) ;
@@ -634,6 +630,7 @@ public class VentanaCRUDAlbum extends JFrame {
 				anio = Integer.parseInt(anioTexto);
 			}
 			album.setAnioPublicacion(anio);
+			
 		}catch(NumberFormatException ex) {
 			JOptionPane.showMessageDialog(this, "El anio debe ser un numero entero", "Validacion",
 					JOptionPane.WARNING_MESSAGE);
@@ -641,6 +638,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		}
 
 		boolean resultado = false;
+		
 		if (anioValido){
 			int indiceCombo = cmbArtista.getSelectedIndex();
 			boolean musicoSeleccionado =(indiceCombo > 0);
@@ -649,6 +647,7 @@ public class VentanaCRUDAlbum extends JFrame {
 				Musico musico =musicosCombo.get(indiceCombo - 1);
 				album.setMusico(musico);
 				resultado = true;
+				
 			}else {
 				JOptionPane.showMessageDialog(this, "Selecciona un musico", "Validacion", JOptionPane.WARNING_MESSAGE);
 				resultado = false;
@@ -656,6 +655,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		}else{
 			resultado = false;
 		}
+		
 		return resultado;
 	}
 
@@ -667,10 +667,11 @@ public class VentanaCRUDAlbum extends JFrame {
 	private boolean validarFormulario(){
 		boolean resultado = true;
 		
-		if(textTitulo.getText().trim().isEmpty()){
+		if(txtTitulo.getText().trim().isEmpty()){
 			JOptionPane.showMessageDialog( this, "El titulo es obligatorio", "Validacion", JOptionPane.WARNING_MESSAGE);
 			resultado = false ;
 		}
+		
 		return resultado;
 	}
 
@@ -687,6 +688,7 @@ public class VentanaCRUDAlbum extends JFrame {
 			int indiceSeleccionado = 0;
 			
 			for (int i = 0; i< musicosCombo.size(); i++){
+				
 				if(musicosCombo.get(i).getIdArtista() == musico.getIdArtista()){
 					indiceSeleccionado = i + 1;
 					break;
@@ -708,6 +710,7 @@ public class VentanaCRUDAlbum extends JFrame {
 		if(imagenVacia){
 			lblPortada.setIcon(null );
 			lblPortada.setText("Sin imagen") ;
+			
 		}else {
 			String soloNombre = nombreImagen.trim();
 			int barra = Math.max(soloNombre.lastIndexOf('/'), soloNombre.lastIndexOf('\\'));

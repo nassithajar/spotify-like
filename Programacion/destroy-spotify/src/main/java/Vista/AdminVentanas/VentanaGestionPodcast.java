@@ -86,10 +86,11 @@ public class VentanaGestionPodcast extends JFrame {
 		JButton btnAtras = new JButton("Atras");
 		btnAtras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuAdmin(controlador).setVisible(true);
+				VentanaMenuAdmin ventanaMenuAdmin = new VentanaMenuAdmin(controlador);
+				ventanaMenuAdmin.setVisible(true);
 				dispose();
 			}
-		});	
+		});
 		btnAtras.setFont(new Font("Arial", Font.BOLD, 11));
 		btnAtras.setForeground(new Color(51, 153, 0));
 		btnAtras.setIcon(new ImageIcon(
@@ -131,13 +132,17 @@ public class VentanaGestionPodcast extends JFrame {
 		//CRUD Podcaster
 		JPanel panelPodcasters = new JPanel();
 		panelPodcasters.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaCRUDPodcaster(controlador).setVisible(true);
+				VentanaCRUDPodcaster ventanaCRUDPodcaster = new VentanaCRUDPodcaster(controlador);
+				ventanaCRUDPodcaster.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelPodcasters.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelPodcasters.setBackground(new Color(245, 255, 250));
 			}
@@ -167,13 +172,17 @@ public class VentanaGestionPodcast extends JFrame {
 		//CRUD Podcast
 		JPanel panelPodcasts = new JPanel();
 		panelPodcasts.addMouseListener(new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent evento) {
-				new VentanaCRUDPodcast(controlador).setVisible(true);
+				VentanaCRUDPodcast ventanaCRUDPodcast = new VentanaCRUDPodcast(controlador);
+				ventanaCRUDPodcast.setVisible(true);
 				dispose();
 			}
+			@Override
 			public void mouseEntered(MouseEvent evento) {
 				panelPodcasts.setBackground(new Color(220, 245, 220));
 			}
+			@Override
 			public void mouseExited(MouseEvent evento) {
 				panelPodcasts.setBackground(new Color(245, 255, 250));
 			}
@@ -201,8 +210,6 @@ public class VentanaGestionPodcast extends JFrame {
 
 	}
 
-//------------------------------------------------------------------------------------------	
-	
 	/**
 	 * Muestra el perfil del administrador activo.
 	 */

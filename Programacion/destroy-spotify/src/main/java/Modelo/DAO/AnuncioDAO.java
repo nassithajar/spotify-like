@@ -11,18 +11,18 @@ public class AnuncioDAO {
 	 *
 	 * @return anuncio aleatorio o null si no existe
 	 */
-	public Anuncio obtenerAleatorio() {
+	public Anuncio  obtenerAleatorio() {
 		Anuncio anuncio = null;
-		Connection con = null;
+		Connection con =null;
 		PreparedStatement st = null;
-		ResultSet rs = null;
+		 ResultSet rs = null;
 
 		try {
 			con = DBUtils.getConnection();
 			st = con.prepareStatement(SQL_Queries.SELECT_ANUNCIO_ALEATORIO);
-			rs = st.executeQuery();
+			rs =st.executeQuery();
 
-			if(rs.next()){
+			if (rs.next()){
 				anuncio = new Anuncio();
 				anuncio.setIdAnuncio(rs.getInt("id_anuncio"));
 				anuncio.setTitulo(rs.getString("titulo"));
@@ -31,10 +31,10 @@ public class AnuncioDAO {
 				anuncio.setArchivoAudio(rs.getString("archivo_audio"));
 			}
 
-		}catch(Exception e){
+		}catch (Exception e) {
 			System.out.println("Error AnuncioDAO obtenerAleatorio: " + e.getMessage());
-		}finally{
-			cerrar(con, st, rs);
+		} finally{
+		 cerrar(con, st, rs);
 		}
 
 		return anuncio;
@@ -48,8 +48,20 @@ public class AnuncioDAO {
 	 * @param rs  resultado a cerrar
 	 */
 	private void cerrar(Connection con, Statement st, ResultSet rs) {
-		try { if(rs != null) rs.close(); } catch(Exception e) {}
-		try { if(st != null) st.close(); } catch(Exception e) {}
-		try { if(con != null) con.close(); } catch(Exception e) {}
+		try {
+			if (rs != null)
+				rs.close();
+		} catch(Exception e) {
+		}
+		try {
+			if (st != null)
+				st.close();
+		} catch (Exception e) {
+		}
+		try {
+			if (con != null)
+				con.close();
+		} catch (Exception e) {
+		}
 	}
 }

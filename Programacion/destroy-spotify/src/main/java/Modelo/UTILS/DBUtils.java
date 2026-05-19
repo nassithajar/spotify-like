@@ -12,8 +12,9 @@ public class DBUtils {
 	private static boolean config = false;
 
 	public static Connection getConnection() {
-		if (!config) {
+		if (!config){
 			leerFichero();
+			
 			config = true;
 		}
 		try {

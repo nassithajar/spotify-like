@@ -5,7 +5,10 @@ import Modelo.POO.enums.TipoMusico;
 
 
 public class Musico extends Artista{
+	
 private TipoMusico tipomusic;	
+
+
 	public Musico() {
 		super();
 		this.tipo=TipoArtista.MUSICO;
@@ -23,7 +26,5 @@ private TipoMusico tipomusic;
 	public void setTipomusic(TipoMusico tipomusic) {
 		this.tipomusic = tipomusic;
 	}
-	
-	
 
 }

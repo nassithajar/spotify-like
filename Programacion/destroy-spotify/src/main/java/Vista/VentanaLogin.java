@@ -12,7 +12,6 @@ import Vista.AdminVentanas.VentanaMenuAdmin;
 import Vista.ClienteVentanas.VentanaMenu;
 import Vista.ClienteVentanas.VentanaRegistro;
 
-//Usuario => koldo, password => 123
 public class VentanaLogin extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -24,7 +23,7 @@ public class VentanaLogin extends JFrame {
 	private JButton btnRegistrar;
 	private Controlador controlador;
 
-	
+
 	/**
 	 * Constructor con Controlador. Inicializa y construye todos los componentes visuales.
 	 *
@@ -37,7 +36,7 @@ public class VentanaLogin extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(VentanaLogin.class.getResource("/images/icones/iconoMusic.png")));
 		setTitle("Inicio de Sesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 650, 550);
+		setBounds(100, 100, 600, 550);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -81,6 +80,7 @@ public class VentanaLogin extends JFrame {
 		panelLeft.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 		panelFooter.add(panelLeft, BorderLayout.WEST);
 
+		//Botones
 		btnLogin = new JButton("Login");
 		btnLogin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -148,7 +148,7 @@ public class VentanaLogin extends JFrame {
 		txtUsuario = new JTextField();
 		txtUsuario.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtUsuario.setPreferredSize(campoDimension);
-		txtUsuario.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtUsuario.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelUsuario.add(txtUsuario, BorderLayout.CENTER);
 
 		// Contrasena
@@ -166,7 +166,7 @@ public class VentanaLogin extends JFrame {
 		txtPassword = new JPasswordField();
 		txtPassword.setFont(new Font("Arial", Font.PLAIN, 13));
 		txtPassword.setPreferredSize(campoDimension);
-		txtPassword.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		txtPassword.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelPassword.add(txtPassword, BorderLayout.CENTER);
 
 		//Tipo
@@ -184,7 +184,7 @@ public class VentanaLogin extends JFrame {
 		cmbTipo = new JComboBox<>(new String[] { "Cliente", "Admin" });
 		cmbTipo.setFont(new Font("Arial", Font.BOLD, 13));
 		cmbTipo.setForeground(new Color(51, 153, 102));
-		cmbTipo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)),BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+		cmbTipo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(51, 153, 102)), BorderFactory.createEmptyBorder(2, 5, 2, 5)));
 		panelTipo.add(cmbTipo, BorderLayout.CENTER);
 	}
 
@@ -212,9 +212,11 @@ public class VentanaLogin extends JFrame {
 					limpiarCampos();
 				}else{
 					if(esAdmin){
-						new VentanaMenuAdmin(controlador).setVisible(true);
+						VentanaMenuAdmin ventanaMenuAdmin = new VentanaMenuAdmin(controlador);
+						ventanaMenuAdmin.setVisible(true);
 					}else{
-						new VentanaMenu(controlador).setVisible(true);
+						VentanaMenu ventanaMenu = new VentanaMenu(controlador);
+						ventanaMenu.setVisible(true);
 					}
 					dispose();
 				}
